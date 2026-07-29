@@ -241,7 +241,7 @@ obligation, discharged here by an inhabitant that is simultaneously ledger-valid
 Conway-redeemer-exact in BOTH directions, redeemer-covered, and accepted by the
 production bytecode.
 
-The class-level statement that does exist is N3's, over the SUBSET B1RG/B1RS
+The class-level statement that does exist is the one over the SUBSET B1RG/B1RS
 (`WSC.baseR_class_covered`, `✅ Valid` for both tags): every context of those
 sub-shapes is redeemer-covered.  §5's inclusion is what makes that a statement
 about B1W inhabitants. -/

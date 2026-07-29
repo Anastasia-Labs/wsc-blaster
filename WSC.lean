@@ -228,8 +228,8 @@ import WSC.Props.Shaped.ShapeRealizability
 -- ── THE NODE-REALIZABLE RE-CUT OF THE GLOBAL VALIDATOR'S SHAPES, and
 -- P1/P5/P6 re-proved over them.  The realizability finding above says the
 -- shaped classes are EMPTY as classes of ledger transactions; these modules fix
--- that for the global (transfer) validator by giving each shape a redeemer map that COVERS every
--- script witness the transaction needs — a `Spending` entry per
+-- that for the global (transfer) validator by giving each shape a redeemer map
+-- that COVERS every script witness the transaction needs — a `Spending` entry per
 -- script-payment-credential input, a `Rewarding` entry per script withdrawal, a
 -- `Minting` entry per minted policy — at the measured sizes of the real accepting
 -- goldens.  Six re-cut shapes (G1R, G6R, T1R, T2R, T6R, T7R), six preps, five
@@ -334,8 +334,8 @@ import WSC.Props.Shaped.RealizableLeaves
 -- ═══════════════════════════════════════════════════════════════════════════
 -- §10 of `RealizableLeaves.lean` measures the question the previous block
 -- leaves open, and answers it the honest way round: `p2` is NOT vacuous over
--- `T1RShape`, because SHAPE T1R's SECOND script withdrawal `w1` is free and `WSC.Deployed` is opaque, so
--- nothing says the deployment's seize credential is not it.  The smallest honest
+-- `T1RShape`, because SHAPE T1R's SECOND script withdrawal `w1` is free and
+-- `WSC.Deployed` is opaque, so nothing says the deployment's seize credential is not it.  The smallest honest
 -- variant adds ONE decidable conjunct about the transaction —
 -- `NoSeizeWdrl` : the seize credential is not in `txInfoWdrl` — over which `p2`
 -- is discharged BY THE SHAPE + the ledger rule (`validScriptInfo`'s rewarding

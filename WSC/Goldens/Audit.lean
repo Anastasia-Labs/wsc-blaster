@@ -213,7 +213,7 @@ theorem fail_mint_local_empty_withdrawals_REJECT :
   native_decide
 
 /-- `programmableTokenMinting.mint-burnonly` (ACCEPTING) — **clean, and this is
-the one that mattered most.**  It needed BOTH repairs: Z1's `ltScriptPurpose` fix
+the one that mattered most.**  It needed BOTH repairs: CLAB's `ltScriptPurpose` fix
 (D1, its `Spending`-before-`Minting` order is the ledger's) and the harness fee
 fix (A1).  `validMintingContext` is now satisfiable on P4/P4a/P2′'s target class,
 so those theorems are no longer vacuous where they are supposed to bite. -/

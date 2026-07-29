@@ -23,7 +23,7 @@ invented abstraction):
    read on 2026-07-25 (line numbers in older WSC docs drift by ~2; the numbers
    here are what that file actually contains).  The bytecode this library is
    verified against is the LATER `2306678`, so these line numbers do NOT apply to
-   it — that staleness is exactly what the R1 retraction above records.
+   it — that staleness is exactly what the retraction above records.
 2. `perror` is modelled by `Option.none`, and it PROPAGATES: the validator's
    `plet`s are strict (a `plet` compiles to an applied lambda, and the CEK
    machine is strict in applications), so an error anywhere in the value

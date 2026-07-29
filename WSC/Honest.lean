@@ -1168,7 +1168,7 @@ why `LR_BUDGET_global` is `K`-parametric.
   (`ctx_valid`), accepted at 1600 on the UNSHAPED bytecode
   (`exec_accepts_at_1600_unshaped`).
 * NON-VACUITY THEOREM: `WSC.NonVacuity.globalNonVacuous_at_1600`. This
-  CLOSES audit finding **F7**. Note that A1's discharge is strictly cleaner than
+  CLOSES audit finding **F7**. Note that this discharge is strictly cleaner than
   the one F7 pointed at (`ShapeBridge.G1NonVacuity.globalNonVacuous_at_1600`, a
   `blaster` verdict on `appliedGlobal1600.prop`, hence `sorryAx`): stated on
   `Runs.globalRun 1600` the obligation is closed by `native_decide` on the real
@@ -1264,7 +1264,7 @@ accepting run costing 784 steps. So the statement was FALSE and
 DISCHARGED at BOTH published budgets:
 * `K_mint = 900` — `WSC.Composition.mintingNonVacuous`, from the concrete
   `BurnOnly` witness `WSC.P4Witness` (`ctx_valid` + `exec_accepts_at_900`, both
-  `native_decide`). Also free of `sorryAx` after A1, for the same reason
+  `native_decide`). Also free of `sorryAx` after the run-form restatement, for the same reason
   `baseNonVacuous` is: the old proof used `blaster` on `appliedMinting900.prop`.
 * `K_mint_custody = 2500` — `WSC.NonVacuity.mintingNonVacuous_at_2500`, from
   `WSC.P4LocalShapedWitness` (SHAPE L1, K = 1681). NEW; there was previously no

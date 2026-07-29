@@ -954,7 +954,8 @@ clause could be widened to `WSC.K_mint_custody = 2500`: the bridge exists there
 (`WSC.LR_BUDGET_minting` is `K`-parametric over `Runs.mintingRun K`) and its
 non-vacuity hypothesis is proved (`WSC.NonVacuity.mintingNonVacuous_at_2500`,
 SHAPE L1, K = 1681). It could not be widened before the run-form restatement,
-for lack of any term at 2500 — no unshaped `#prep_uplc` there is affordable. Widening it ADMITS more
+for lack of any term at 2500 — no unshaped `#prep_uplc` there is affordable.
+Widening it ADMITS more
 transactions into `HonestTx`, i.e. STRENGTHENS `preservation`/`top_claim` and
 correspondingly HARDENS the open `LeafSet` fields; that is a change to the
 composition's core transaction class, and is deliberately out of scope here.
@@ -2566,7 +2567,7 @@ proved anywhere.
 | `covering_excludes_ledger_registration` (this file) | **PROVED** from `DIRWF_L` |
 | `mintOf_nonpos_of_not_mintPos`, `nonEscape_of_noEscape`, `valueOf_zero_of_not_hasCS`, the sum lemmas | **PROVED**, ordinary Lean |
 | `baseNonVacuous` (`WSC.BaseNonVacuous K_base`) | **PROVED** from `WSC.P3Witness`, by `exec_accepts` (`native_decide`), so **no `sorryAx`** |
-| `mintingNonVacuous` (`WSC.MintingNonVacuous K_mint`) | **PROVED** from `WSC.P4Witness`; after A1 by `exec_accepts_at_900` (`native_decide`) instead of `blaster` on `appliedMinting900.prop`, so **no `sorryAx`** |
+| `mintingNonVacuous` (`WSC.MintingNonVacuous K_mint`) | **PROVED** from `WSC.P4Witness`, by `exec_accepts_at_900` (`native_decide`) instead of `blaster` on `appliedMinting900.prop`, so **no `sorryAx`** |
 | `WSC.MintingNonVacuous K_mint_custody` (2500) | **PROVED** — `WSC.NonVacuity.mintingNonVacuous_at_2500`, SHAPE L1, K = 1681 |
 | `WSC.GlobalNonVacuous` at 1600 / 3300 / 4400 | **PROVED** — `WSC.NonVacuity.globalNonVacuous_at_{1600,3300,4400}` from SHAPES G1 / G6 / T1 (K = 1541 / 2837 / 2603). Closes audit **F7**; was STILL-OPEN at every budget |
 | `WSC.SeizeNonVacuous K_seize` (3800) | **PROVED** — `WSC.NonVacuity.seizeNonVacuous_at_3800`, SHAPE S1, K = 3004. Was recorded MEASURED FALSE at every affordable prep budget |
