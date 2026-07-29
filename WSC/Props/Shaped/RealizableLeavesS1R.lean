@@ -555,7 +555,7 @@ theorem no_tokens_outside_mini_ledger_on_seize_class
 
 /-! ## §5 THE SEIZE CLASS IS NOT EMPTY
 
-`WSC.P2RWitness.ctxAccept` is the SHAPE-S1R instance task C2 certified: it
+`WSC.P2RWitness.ctxAccept` is the certified SHAPE-S1R instance: it
 satisfies `validRewardingContext`, both halves of Conway's `redeemersExactAllPlutus`, and
 is ACCEPTED by the real compiled `programmableSeize` in 3,004 CEK steps
 (`WSC.s1r_realizable`, `WSC.NonVacuity.seizeNonVacuous_at_3800`). Its leaves make

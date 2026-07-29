@@ -21,12 +21,12 @@ verdict", and there is a third rung that did not exist before:
 | 2 — SHAPE B1, the OLD cut (`WSC/Shaped/BaseShaped.lean`) | 2 script wdrl, 1 redeemer entry, redeemer `Data.I red` | vacuously true | **`Valid`** — the accept class is EMPTY | 5.1 s |
 | 3 — SHAPES B1RG/B1RS, the NEW cut (`WSC/Shaped/BaseShapedR.lean`) | 2 script wdrl, 3 redeemer entries, redeemer `Constr tag [I red]`, `red` symbolic | **`✅ Valid`** | **`✅ Expected Falsified`** | < 2 s |
 
-Rung 2 is the module below, and it is the one measurement in this campaign where
+Rung 2 is the module below, and it is the one measurement in this library where
 a vacuity probe returning `Valid` is the INTENDED result: SHAPE B1's redeemer is
 a bare `Data.I`, the post-#112 validator opens the redeemer with `pasConstr`,
 and `pasConstr` on a `Data.I` errors. So nothing of that shape can be accepted,
 and everything ever proved over `appliedBaseShaped` is now VACUOUSLY true —
-exactly the failure mode this campaign's four-point bar exists to catch.
+exactly the failure mode this library's four-point bar exists to catch.
 
 The live rung-3 results are in `WSC/Props/Shaped/P3ShapedR.lean` (which carries
 the same emptiness result as its §5 retirement notice, since that is where a

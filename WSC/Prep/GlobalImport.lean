@@ -4,7 +4,7 @@ WSC/Prep/GlobalImport.lean — the DECODE-ONLY module for the production
 (PR #112).
 
 ════════════════════════════════════════════════════════════════════════════
-WHY THIS MODULE EXISTS (2026-07-28) — it unblocks defect D8
+WHY THIS MODULE EXISTS — it unblocks defect D8
 ════════════════════════════════════════════════════════════════════════════
 Before this split, `WSC/Prep/Global1600.lean` did TWO things in one module:
 

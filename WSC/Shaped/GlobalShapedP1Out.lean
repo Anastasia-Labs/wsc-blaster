@@ -4,8 +4,8 @@ WSC/Shaped/GlobalShapedP1Out.lean — **SHAPE T6 / T7**: SHAPE T1 / T2 grown alo
 the OUTPUT-side aggregation dimension — TWO mini-ledger outputs, so containment
 must AGGREGATE across them.
 
-WHY THIS DIMENSION, AND NOT THE INPUT SIDE. The task's preferred growth step was
-two mini-ledger INPUTS. That is UNREACHABLE with the current substrate: two
+WHY THIS DIMENSION, AND NOT THE INPUT SIDE. The natural growth step would have
+been two mini-ledger INPUTS. That is UNREACHABLE with the current substrate: two
 contributing inputs put `pvalueFromCred` into its PHASE 3 `goBuiltin`
 (ProgrammableLogicBase.hs:446-458), whose accumulator is the CIP-153 builtin
 `punionValue`, and `#prep_uplc` then emits a KERNEL-ILL-TYPED term. Measured and

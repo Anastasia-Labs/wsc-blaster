@@ -1,7 +1,7 @@
 /-
 WSC/Shaped/GlobalShapedP1SOwnPrep.lean — the SHAPED `#prep_uplc` over
 **SHAPE T8R (script-OWNED mini-ledger input)**, at CEK step budget **4400**
-(task N4, PR #112).
+(wsc-poc main @ 2306678, PR #112).
 
 The shape and the reason it exists: WSC/Shaped/GlobalShapedR.lean §7. In one
 line: it is the only prep in this library that drives PR #112's new INDEXED

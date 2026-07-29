@@ -1,6 +1,6 @@
 -- ⚠️ MIXED PROVENANCE — READ PER SECTION. A blanket "PRE-#112, do not quote"
 -- notice this file used to carry was too coarse and is replaced by the precise
--- version below, because task H1 lands a POST-#112 result here (`t8R_*`).
+-- version below, because this module also holds a POST-#112 result (`t8R_*`).
 --
 -- WHAT IS POST-#112 (quotable as a statement about production, wsc-poc main @ 2306678):
 --   * every THEOREM in this file. §2/§2b are statements about `Data` skeletons and
@@ -63,7 +63,7 @@ made the old classes EMPTY: nothing in the ledger's redeemer bookkeeping exclude
 these transactions, and the strongest ledger predicate CLAB offers accepts a
 concrete member of each class.
 
-COORDINATION WITH TASK C3 — DONE, NOT DEFERRED. C3 landed the rule itself while
+THE CLAB-SIDE RULE. CLAB landed the rule itself while
 this unit was in flight (canonical HEAD 7174e3d): CLAB now has
 `scriptPurposesWitnessed` (the `scriptsNeeded` transcription over all six
 sources), `redeemerCoverageAllPlutus`, `noExtraRedeemersAllPlutus` and `redeemersExactAllPlutus`
@@ -102,7 +102,7 @@ open PlutusCore.Data (Data)
 open PlutusCore.ByteString (ByteString)
 open PlutusCore.Integer (Integer)
 open PlutusCore.UPLC.Utils (isSuccessful)
--- task C3 landed the Conway MissingRedeemers/ExtraRedeemers rule in CLAB itself;
+-- CLAB carries the Conway MissingRedeemers/ExtraRedeemers rule itself;
 -- §2b below states the class-level coverage in ITS vocabulary.
 open CardanoLedgerApi.V3.Contexts (redeemerCoverageAllPlutus noExtraRedeemersAllPlutus redeemersExactAllPlutus
                                    coveredBy scriptPurposesWitnessed
@@ -535,9 +535,9 @@ theorem t8R_class_covered
   · intro c hc
     simp [p1SOwnCtx, hasCurrencySymbol] at hc
 
-/-! # §2b THE SAME, IN CLAB'S OWN LEDGER VOCABULARY (task C3's `redeemerCoverageAllPlutus`)
+/-! # §2b THE SAME, IN CLAB'S OWN LEDGER VOCABULARY (`redeemerCoverageAllPlutus`)
 
-Task C3 landed Conway UTXOW's `MissingRedeemers` / `ExtraRedeemers` rule inside
+CLAB carries Conway UTXOW's `MissingRedeemers` / `ExtraRedeemers` rule inside
 CLAB (`CardanoLedgerApi/V3/Contexts.lean`: `scriptPurposesWitnessed` transcribes
 `scriptsNeeded` over all SIX sources, `redeemerCoverageAllPlutus` is the coverage half,
 `redeemersExactAllPlutus` both halves) and assumed the coverage half in
@@ -765,7 +765,7 @@ Each theorem below packages three facts about ONE concrete context of the shape:
 * it satisfies `validRewardingContext` — the strongest ledger-normalization
   predicate CLAB offers, and the hypothesis of the corresponding P-theorem;
 * it satisfies CLAB's `redeemersExactAllPlutus` — **BOTH halves** of Conway UTXOW's
-  `hasExactSetOfRedeemers` (`MissingRedeemers` AND `ExtraRedeemers`, task C3's
+  `hasExactSetOfRedeemers` (`MissingRedeemers` AND `ExtraRedeemers`, CLAB's
   transcription): every needed script has an entry AND no entry names a purpose
   the transaction does not need. Machine-checked by `native_decide`;
 * it is `RedeemerCovered` — the ∀-form of the condition whose failure made the
@@ -921,7 +921,7 @@ theorem t7R_realizable :
       (ByteString.mk "DIRNODE") (ByteString.mk "DIRCS") (ByteString.mk "NODETOK") 100 1 (ByteString.mk "MMM") (ByteString.mk "ZZZ") (ByteString.mk "TLS") (ByteString.mk "ILS") (ByteString.mk "GS") (ByteString.mk "GLOBAL") (ByteString.mk "TLS") 0 0 77 99 88 50),
    P1RShapedWitness.exec_accepts_T7R_burn_at_4400⟩
 
-/-- **SHAPE T8R IS REALIZABLE** — task H1, the second half of audit finding
+/-- **SHAPE T8R IS REALIZABLE** — the second half of audit finding
 **F23**. This is the shape that exists to say something about PR #112's own new
 line, and until now it was the only shape in the library with no inhabitant at
 all. Budget 4400, witness K = **2288** (`P1RShapedWitness.K_T8R_is_2288`, pinned
@@ -1001,7 +1001,7 @@ open ShapeRealizability (RedeemerCoverageAllPlutus empty_of_uncovered_wdrl
 `ScriptCredential w1` and the one-entry redeemer map covers only `Rewarding w0`,
 so Conway's `MissingRedeemers` excludes the whole class. When
 `ShapeRealizability.lean` was written this needed its local `RedeemerCoverageAllPlutus`
-`Prop` as a hypothesis; task C3 has since landed the rule as
+`Prop` as a hypothesis; CLAB has since landed the rule as
 `WSC.LR_REDEEMER_COVERAGE` (LR-CTX audit row S) with the ready-made corollary
 `WSC.redeemerCoverageAllPlutus_wdrl`, so the statement is now unconditional — this is the
 first shape-emptiness result to use it. (`w0 ≠ w1` is forced by

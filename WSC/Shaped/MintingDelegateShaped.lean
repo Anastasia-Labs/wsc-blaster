@@ -1,7 +1,7 @@
 /-
 WSC/Shaped/MintingDelegateShaped.lean — SHAPED preps of the production issuance
-policy on its two DELEGATING custody arms, at CEK step budget **2500** (task V3
-rungs 2 and 3):
+policy on its two DELEGATING custody arms, at CEK step budget **2500**
+(shaping rungs 2 and 3):
 
 * **SHAPE DT1** — the `DelegateTransfer` arm (Issuance.hs:200-219);
 * **SHAPE DS1** — the `DelegateSeize` arm (Issuance.hs:221-245).

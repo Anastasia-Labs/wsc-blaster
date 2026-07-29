@@ -89,7 +89,7 @@ FIXED BY AN UPSTREAM TOOL LIMITATION, not by choice — see DEFECT D4 below:
 * both carry `txOutReferenceScript := none`, so `pairPreserved`'s
   reference-script clause is true by construction at this shape.
 
-WHY THOSE THREE, PRECISELY — **DEFECT D4** (new, measured this session): the
+WHY THOSE THREE, PRECISELY — **DEFECT D4** (measured): the
 `#prep_uplc` residual builder mis-types the else-branch of `Blaster.dite'`
 whenever the branch condition is a COMPOUND `Bool` it cannot normalize to a
 `Prop` equality. `Blaster/Optimize/Rewriting/OptimizePropNot.lean:53` rewrites

@@ -1,5 +1,5 @@
 /-
-WSC/Shaped/Probe/L2Probe.lean — task V3 LOOSENING RUNG, with its measured
+WSC/Shaped/Probe/L2Probe.lean — the SHAPE L2 LOOSENING RUNG, with its measured
 outcome.  SHAPE L2 (WSC/Shaped/MintingLocalShapedIdx.lean) is SHAPE L1 with the
 `Local` arm's REGISTRATION reference-input index left SYMBOLIC.
 

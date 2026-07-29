@@ -163,13 +163,21 @@ traps, both of which have produced published errors here:**
   genuinely axiom-free declaration prints `'NAME' does not depend on any axioms` — **no
   brackets**. A bracket-only parser silently drops those.
 
-Both traps must be handled together. The decomposition below was last taken at the
-pre-#112 tree — **172 `#print axioms` results, 37 carrying `sorryAx`, 70 using
-`native_decide`, 122 carrying zero project axioms** — and has **not** been re-decomposed
-since; the current tree emits 221. The per-theorem project-axiom counts in
-[`RESULTS.md`](RESULTS.md) §5 *are* current. Treat the 37/122 split as a stale
-decomposition, quoted here because it is the last one that was actually measured, and
-re-measure it before publishing it.
+Both traps must be handled together. Measured at the current revision with a parser that
+handles both, over a clean-room `lake build WSC WSC.ShapeBridge`:
+
+| | |
+|---|---|
+| `#print axioms` results | **220** — 213 bracketed + **7** bracketless |
+| carrying `sorryAx` | **53** |
+| using `native_decide` | **93** |
+| carrying **zero** project axioms | **171** |
+
+A line-oriented `grep -c 'depends on axioms'` returns **214** and a bracket-only parser
+returns 213, against a true 220 — both wrong, in the two different ways described above.
+Read those figures as what the current build emits, not as a stable constant: they move
+whenever a `#print axioms` line is added. The **load-bearing** numbers are the per-theorem
+project-axiom counts in [`RESULTS.md`](RESULTS.md) §5, and those are measured by name.
 
 ---
 

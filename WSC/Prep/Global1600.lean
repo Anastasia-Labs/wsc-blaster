@@ -12,7 +12,7 @@ against a NON-VACUOUS prep. The 600 module is left intact: it is cited by the
 CIP-153 decode gate and by the vacuity characterization in
 WSC/goldens/K-MEASUREMENTS.md §4.
 
-WHY EXACTLY 1600 (WSC/goldens/K-MEASUREMENTS.md, task X1 measurements):
+WHY EXACTLY 1600 (WSC/goldens/K-MEASUREMENTS.md):
 * The CHEAPEST accepting golden of this validator is
   `programmableLogicGlobal.transfer-nonmember-covering-node` at **K = 1554**
   CEK steps (K-MEASUREMENTS §3) — and that golden is precisely P5's subject

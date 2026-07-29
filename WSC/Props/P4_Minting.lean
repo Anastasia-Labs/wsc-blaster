@@ -166,7 +166,7 @@ set_option maxHeartbeats 0
 /-! ## SOLVER COST — why P4/P4a are STATED here but not CLOSED here
 
 This is the honest headline of this file, and it is a *measured* result, not a
-guess. Splitting `#prep_uplc` cost from SMT cost (both timed this session on the
+guess. Splitting `#prep_uplc` cost from SMT cost (both timed on the
 32-core box, warm `.lake`, `maxHeartbeats 0`, under `lake build` so Blaster runs
 from its precompiled `libBlaster.so`):
 
@@ -542,8 +542,8 @@ records that the minting golden could not carry a witness against a 600-step
 prep, and that is now fixed.
 
 NO LONGER WEAKER: the golden now satisfies `validMintingContext` OUTRIGHT. It
-took both repairs — task Z1's `ltScriptPurpose` fix (defect D1) on the CLAB side,
-and task Z5's harness fix (a positive, balanced fee) on the wsc-poc side. So this
+took both repairs — the `ltScriptPurpose` fix (defect D1) on the CLAB side,
+and the harness fix (a positive, balanced fee) on the wsc-poc side. So this
 REAL, off-chain-produced minting transaction certifies BOTH jobs at once: the
 bytecode accepts it inside 900 steps (non-vacuity of the budget) AND it satisfies
 the theorems' stated hypothesis verbatim. The hand-built `P4Witness` remains as

@@ -8,7 +8,7 @@ failures, all of them real behaviour changes and not bit-rot:
 
 * `P2a_shaped_structure`  ❌ Falsified — #112 deliberately legalised an ada
   top-up on the continuing output (`adaToppedUp`), so "every non-seized policy
-  equal, ada included" is false of production.  Task N5 found the same thing at
+  equal, ada included" is false of production.  The same was found at
   SHAPE S1R and restated the conjunct there
   (`WSC.P2a_R_structure` over `seizeStructurePreservedAdaTopUp`, plus
   `WSC.P2a_R_ada_only_tops_up` proving the relaxation is one-directional).
@@ -19,7 +19,7 @@ failures, all of them real behaviour changes and not bit-rot:
 
 The module is therefore superseded by `WSC/Props/Shaped/P2ShapedR.lean` over the
 node-realizable SHAPE S1R and was deleted rather than repaired: repairing it
-would mean redoing task N5's work at a shape that audit finding **F2** already
+would mean redoing that work at a shape that audit finding **F2** already
 showed is NOT node-realizable.
 
 WHAT SURVIVES, and is here: the four concrete SHAPE-S1 contexts.  Their ONE
@@ -31,7 +31,7 @@ against the post-#112 tree).
 
 WHAT IS NOT CARRIED FORWARD, deliberately: the old K measurement and the
 `appliedSeizeShaped3800.exec` acceptance witnesses.  Both are about the
-superseded shape; the live seize step counts are task N5's
+superseded shape; the live seize step counts are
 (`WSC.P2RWitness.K_is_2301_and_2412`) and the goldens'.
 -/
 import WSC.Shaped.SeizeShaped

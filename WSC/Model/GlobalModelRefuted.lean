@@ -2,14 +2,14 @@
 WSC/Model/GlobalModelRefuted.lean — **THE RETRACTION CERTIFICATE for
 `WSC.Model.globalModel_faithful`** (wsc-poc main `2306678`, PR #112).
 
-WHAT THIS MODULE IS.  Until task R1 `WSC/Props/P1_Transfer.lean` carried an
+WHAT THIS MODULE IS.  `WSC/Props/P1_Transfer.lean` used to carry an
 axiom
 
     globalModel_faithful :
       ∀ ppCS ctx, globalModel ppCS ctx = true ↔ isSuccessful (appliedGlobal1600.prop ppCS ctx)
 
 described in its own docstring as "the single trust delta of the B3 route".  It
-is FALSE.  Task R1 deleted it and everything that rested on it; this module is
+is FALSE.  It was deleted, with everything that rested on it; this module is
 the machine-checked record of WHY, so that the deletion is a measurement in the
 build and not a claim in a changelog.
 

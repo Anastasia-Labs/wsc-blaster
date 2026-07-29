@@ -205,7 +205,7 @@ the two very different causes found in this suite:
 
 * a pair at a PURPOSE-KIND boundary, e.g. `(Spending, Minting)`, would mean CLAB's
   order disagrees with `cardano-ledger`'s — a CLAB defect, not a defect of the
-  transaction.  That WAS the case (`docs/RESULTS.md` D1) and task Z1 fixed
+  transaction.  That WAS the case (`docs/RESULTS.md` D1) and CLAB was fixed
   `ltScriptPurpose`; `Audit.no_purpose_kind_order_violation_remains` now checks
   that no golden exhibits such a pair;
 * a `(Rewarding c₁, Rewarding c₂)` pair with both credentials being script
@@ -273,7 +273,7 @@ READ THE DIRECTION OF THIS REPAIR CAREFULLY (it differs per failure class, see
   CLAB's order — not the transaction — was the wrong one: `cardano-ledger` emits
   `txInfoRedeemers` in `ConwayPlutusPurpose AsIx` order
   (`ConwaySpending < ConwayMinting < …`) and does not re-sort.  That was CLAB
-  defect D1, and task Z1 FIXED it in `ltScriptPurpose`, so those two goldens are
+  defect D1, since FIXED in `ltScriptPurpose`, so those two goldens are
   now already sorted and this function is a NO-OP on them.  Nothing here moves any
   context away from reality any more. -/
 def canonicaliseOrder (ctx : ScriptContext) : ScriptContext :=

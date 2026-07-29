@@ -1,4 +1,4 @@
-/- Task V3 probe: concrete accepting instances of SHAPE DT1 / SHAPE DS1, their
+/- Probe: concrete accepting instances of SHAPE DT1 / SHAPE DS1, their
 ledger validity, their arm postconditions and their exact CEK step counts. -/
 import WSC.Shaped.MintingDelegateShaped
 import WSC.Spec

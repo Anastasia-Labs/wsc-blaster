@@ -1,7 +1,7 @@
 -- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P6Bridge.lean — connects the shaped P6 theorem to the
-COMPOSITION layer's vocabulary (task V4, `WSC/Composition.lean`), which landed in
+COMPOSITION layer's vocabulary (`WSC/Composition.lean`), which landed in
 parallel.
 
 WHY THIS FILE. The two tasks independently defined the same two ground-truth

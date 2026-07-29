@@ -6,7 +6,7 @@
 -- discharged.
 /-
 WSC/Goldens/RedeemerGate.lean — the ADDENDUM E8 golden-CBOR gate on the redeemer
-and datum mirrors (task Y4 RESULT C; REWRITTEN for wsc-poc main
+and datum mirrors (REWRITTEN for wsc-poc main
 @ 2306678, i.e. after PR #112 "Seize path: per-pair value delta via CIP-153
 builtins, witnessed base delegation").
 
@@ -46,7 +46,7 @@ PR #112 changed two redeemer TYPES:
   (`ProgrammableLogicBase.hs:1046-1052`), so it has five fields, not four:
   `transferProofs, transferWdrlIdxs, ownerWdrlIdxs, mintProofs, paramsRefIdx`.
 
-Both re-cuts landed in `WSC/Redeemer.lean` in task N1's re-base
+Both re-cuts landed in `WSC/Redeemer.lean` in the PR #112 re-base
 (`BaseSpendRedeemer` :99-111, five-field `PLGRedeemer.TransferAct` :205-219),
 and THIS MODULE GATES THOSE — see §1 on why it must not define its own.
 
@@ -104,10 +104,10 @@ distinction is the whole value of this module: a gate that defined its own
 `IsData` instances would prove those instances correct and say nothing about the
 ones every redeemer-conditioned theorem in the library actually reads.
 
-An earlier revision of this file (before merging task N1's re-base) DID
+An earlier revision of this file, written before the PR #112 re-base landed, DID
 define local post-#112 mirrors, because `WSC/Redeemer.lean` still carried the
 pre-#112 shapes and widening it would have broken ~20 modules under `WSC/Shaped`
-and `WSC/Props` at once.  Task N1 has since re-cut `WSC/Redeemer.lean` against
+and `WSC/Props` at once.  `WSC/Redeemer.lean` has since been re-cut against
 2306678 — `BaseSpendRedeemer` at :99-111 and the five-field
 `PLGRedeemer.TransferAct` at :205-219 — so the local copies were DELETED and
 every clause below now names `WSC.BaseSpendRedeemer` / `WSC.PLGRedeemer`

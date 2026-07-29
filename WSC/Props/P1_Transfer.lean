@@ -2,7 +2,7 @@
 /-
 WSC/Props/P1_Transfer.lean — P1 (containment) on the source model of the global
 transfer validator.  **The faithfulness axiom that used to
-connect the model to the production bytecode (step 4) was RETRACTED
+connect the model to the production bytecode was RETRACTED
 because it is FALSE** — see the retraction block below, and
 `WSC/Model/GlobalModelRefuted.lean` for the two machine-checked refutations.
 What remains is a pre-#112 transcription plus the specification vocabulary the
@@ -23,7 +23,7 @@ ScriptContext comes back Undetermined even with 3,300 s of Z3
 (`WSC/Props/P5_NonMember.lean`).  `docs/METHOD.md` §2 B3 was the sanctioned
 fallback, with **one** explicit `_faithful` axiom and golden cross-checks — which
 is what this file used to ship.  **That premise is now obsolete and the route is
-dead.**  Shaped-context UPLC (task V1 onward) broke the wall it was a fallback
+dead.**  Shaped-context UPLC broke the wall it was a fallback
 from: P1 is proved against the real compiled bytecode over named node-realizable
 shapes at budget 4400 with no faithfulness axiom.  B3's axiom then turned out to
 be false on top of that, so the route lost both its motivation and its
@@ -172,7 +172,7 @@ equality, :648-674) both depend on LEDGER CANONICITY of the output values —
   the aggregate sum.
 
 Both are stated below as `Prop` definitions with their status recorded; neither is
-proved in this session (see OBLIGATION STATUS). -/
+proved here (see OBLIGATION STATUS). -/
 
 /-- **L1.1a (Path A is containment-sound)** — STATED, NOT PROVED (see OBLIGATION
 STATUS §A).  Hypotheses are exactly the ledger canonicity `validRewardingContext`
@@ -233,10 +233,10 @@ def coveringNodeExists (dirCS : CurrencySymbol) (cs : CurrencySymbol) :
        | _ => false)
       || coveringNodeExists dirCS cs rest
 
-/-- **⚠️ SUPERSEDED (task U3 audit, 2026-07-25) — the finding below WAS acted on;
+/-- **⚠️ SUPERSEDED — the finding below WAS acted on;
 this `Prop` is kept only as the historical record of the gap.**
 
-WHAT CHANGED. Task V4 added the missing INTERVAL conjunct as `DirWF`'s **fourth**
+WHAT CHANGED. The missing INTERVAL conjunct was added as `DirWF`'s **fourth**
 conjunct (`WSC/Honest.lean`, ADDENDUM E4), and the bridge that consumes it is now
 a PROVED THEOREM, not an obligation:
 
@@ -245,7 +245,7 @@ a PROVED THEOREM, not an obligation:
   a kernel-checked consequence of the strengthened `DirWF`;
 * `WSC.Composition.covering_excludes_ledger_registration`
   (`WSC/Composition.lean:1105`) — the ledger-level half, from `DIRWF_L`;
-* `WSC.Composition.coveringRaw_false_of_registered` (task U2, §7.1) — closes the
+* `WSC.Composition.coveringRaw_false_of_registered` (§7.1) — closes the
   gap in the exact RAW vocabulary the theorems below use
   (`Model.coveringNodeExists`), at a cost of `WSC.TS3` and the two ledger axioms
   `LedgerStep` / `lr_inputs_in_ledger`, and NOT `WSC.TS5`.
@@ -481,7 +481,7 @@ theorem P1_negative_control_model_rejects_violation :
 
 /-! ## OBLIGATION STATUS (read before citing anything above)
 
-**PROVED in this session, no `sorry`, no `blaster`, no `native_decide`:**
+**PROVED here, no `sorry`, no `blaster`, no `native_decide`:**
 
 | # | Result | Where |
 |---|---|---|

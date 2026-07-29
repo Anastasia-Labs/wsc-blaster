@@ -13,7 +13,7 @@ SHAPES T4/T5 exercise INPUT-SIDE aggregation: two mini-ledger inputs, so
 `¬(A ∧ B)` rather than T3's `¬(true = b)`, which is why the pair is worth
 keeping: they cover the two DISTINCT normalisations that trigger the defect.
 
-**D6 IS FIXED** (Blaster `wsc-d6-dite-branch-retype` @ `4d320dd`, task N5:
+**D6 IS FIXED** (Blaster `wsc-d6-dite-branch-retype` @ `4d320dd`:
 `optimizeDITE` rebuilds both branch binder types from the final condition).
 MEASURED at that commit, warm: `lake build WSC.Shaped.Probe.T4PrepFAILS` →
 **exit 0, 0 errors, 9.4 s**, both `#prep_uplc` commands completing.

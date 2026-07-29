@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P6Vocab.lean — P6's GROUND-TRUTH vocabulary, split out of
-`WSC/Props/Shaped/P6Shaped.lean` (task N4, PR #112).
+`WSC/Props/Shaped/P6Shaped.lean` when SHAPE G6 was re-cut for PR #112.
 
 WHY THE SPLIT. `P6Shaped` states P6 over SHAPE G6, the pre-re-cut shape whose
 class is EMPTY (two script withdrawals, one redeemer entry). `P6ShapedR` states

@@ -87,7 +87,7 @@ def globalShapedCtxIdx
 
 /-- **REDUCTION: SHAPE G2 AT `(pIdx, nIdx) = (0, 1)` *IS* SHAPE G1, DEFINITIONALLY.**
 
-Added at the G stage (2026-07-25) to answer audit finding **F22**, which observed
+Added (2026-07-25) to answer audit finding **F22**, which observed
 that `ShapeBridge.bridge_GIdx` / `bridge_GNIdx` were the ONLY results over
 `appliedGlobalShapedIdx1600` / `appliedGlobalShapedNIdx1600`, that this module
 contained **defs only and no theorems**, and that an `↔` between two unsatisfiable

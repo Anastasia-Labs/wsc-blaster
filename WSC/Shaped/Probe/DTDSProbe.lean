@@ -1,4 +1,4 @@
-/- Task V3 probe: the SHAPE DT1 and SHAPE DS1 arm obligations + vacuity probes. -/
+/- Probe: the SHAPE DT1 and SHAPE DS1 arm obligations + vacuity probes. -/
 import WSC.Shaped.MintingDelegateShaped
 import WSC.Spec
 import Blaster

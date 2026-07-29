@@ -56,7 +56,7 @@ is not checked at all. `make check` does exactly the above plus the census.
 | `error:` lines | **0** (hard requirement) |
 | `declaration uses 'sorry'` | **20** — 19 in `WSC/ShapeBridge.lean`, 1 pre-existing in `PlutusCore/UPLC/CekMachine.lean`. **NOT a census — see §4** |
 | `unused variable` | **5**, all at `WSC/Composition.lean:2442-2446` |
-| WSC modules elaborated | **107** |
+| WSC modules elaborated | **106** |
 | wall clock | **not an instrument.** `WSC.Prep.Global1600` alone has elaborated in 271 s and in 594 s on the same box and dominates the total; observed end-to-end 4:29 warm-dependency, 11:35 fully cold on a 32-core box. CI allows 90 minutes as a hang guard |
 
 That fits a GitHub-hosted `ubuntu-latest` runner (4 vCPU / 16 GB / 14 GB SSD / 6 h) with
@@ -106,9 +106,11 @@ recipe reads the line the *log* points at rather than grepping the source.
 
 `#print axioms` output **wraps across log lines**, and it has **two output forms** —
 `'NAME' depends on axioms: [ … ]` and, for a genuinely axiom-free declaration,
-`'NAME' does not depend on any axioms` with **no brackets**. A line-oriented grep
-undercounts `sorryAx` as 17 where the truth is 37; a bracket-only parser silently drops the
-axiom-free results. Parse across newlines **and** for both forms.
+`'NAME' does not depend on any axioms` with **no brackets**. A line-oriented grep and a
+bracket-only parser are both wrong, in different directions. At the current revision a
+two-form parser reading across newlines finds **220** results (213 bracketed + 7
+bracketless), **53** carrying `sorryAx`, **93** using `native_decide`, **171** with zero
+project axioms — where `grep -c 'depends on axioms'` reports 214.
 
 The counts that matter, by name:
 

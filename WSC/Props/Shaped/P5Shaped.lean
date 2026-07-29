@@ -86,7 +86,7 @@ claim in WSC/Prep/Global1600.lean and `docs/RESULTS.md` that this golden "is exa
 P5's subject shape" is too strong: it witnesses accept-within-1600, not
 satisfiability of P5's hypotheses. SHAPE G1's concrete instance below is the
 first witness that does both, and it satisfies `validRewardingContext` with ZERO
-failing conjuncts. (When this was written no golden did — defect D3. Task Z5 has
+failing conjuncts. (When this was written no golden did — defect D3, since
 since fixed the upstream builder and CLOSED D3, so the accepting goldens now
 qualify too; the mint-side point above is unaffected, because no golden exercises
 the mint walk's `PNonMember` branch at all.)

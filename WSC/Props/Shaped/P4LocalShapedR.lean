@@ -681,7 +681,7 @@ one stanza the re-cut cannot inherit from anywhere: neither SHAPE L1R's probe (a
 different prep term, a different class) nor SHAPE L2's (a different, proved-EMPTY
 withdrawal/redeemer shape) covers it. Freeing the registration index while ALSO
 shrinking the withdrawal map is exactly the combination that could have produced an
-accept-UNSAT class, and SHAPE G6 at budget 2500 is the campaign's proof that this
+accept-UNSAT class, and SHAPE G6 at budget 2500 is this library's proof that this
 happens silently and that only the probe catches it. "No accepting shape-L2R
 context exists within 2500 CEK steps" must be FALSIFIED. -/
 def P4_local_RIdx_vacuity_probe : Prop :=

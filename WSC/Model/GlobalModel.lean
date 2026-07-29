@@ -1,7 +1,7 @@
 -- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Model/GlobalModel.lean — SOURCE MODEL of the `TransferAct` path of
-`mkProgrammableLogicGlobal` (task Z4, `docs/METHOD.md` §2 route B3).
+`mkProgrammableLogicGlobal` (`docs/METHOD.md` §2 route B3).
 
 WHY THIS FILE EXISTS.  P1 (containment) and P6 (Member self-penalization) live
 on the global transfer validator, whose accepting runs cost 3,262 / 3,726 CEK

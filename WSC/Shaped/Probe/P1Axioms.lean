@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 SHAPES (T1/T2/T6/T7): superseded as RESULTS by the re-cut T1R/T2R/T6R/T7R. The censuses below are still the record that the shaped route never carried `globalModel_faithful` — which task R1 later deleted as FALSE. See `docs/RESULTS.md` §7 and WSC/Model/GlobalModelRefuted.lean.
+-- ⚠️ PRE-#112 SHAPES (T1/T2/T6/T7): superseded as RESULTS by the re-cut T1R/T2R/T6R/T7R. The censuses below are still the record that the shaped route never carried `globalModel_faithful` — the source-model faithfulness axiom that was later refuted and deleted. See `docs/RESULTS.md` §7 and WSC/Model/GlobalModelRefuted.lean.
 /-
 WSC/Shaped/Probe/P1Axioms.lean — AXIOM AUDIT of every shaped P1 theorem.
 

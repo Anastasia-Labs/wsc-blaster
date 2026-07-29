@@ -25,7 +25,7 @@ import WSC.Honest
 import WSC.Props.P3_Base
 -- P3 restated with its accept hypothesis on `Runs.baseRun K_base` instead of
 -- `appliedBase.prop`, with its OWN vacuity probe at the run term.  This is what
--- WSC/Composition.lean's `p3_lifted` consumes after task A1, so no `#prep_uplc`
+-- WSC/Composition.lean's `p3_lifted` consumes this, so no `#prep_uplc`
 -- output appears on the composition's keystone path and `PropExecFaithful` is off
 -- it.  Also records, with its health warning, the prop↔run equivalence at this
 -- prep.
@@ -74,7 +74,7 @@ import WSC.Props.P5_NonMember
 --
 -- These modules hand-transcribe the PRE-#112 `mkProgrammableLogicGlobal` and
 -- `mkProgrammableSeize`.  They were the fallback for a wall that no longer
--- exists: shaped contexts (task V1/Z6, re-cut at N5/H2) put P1, P2, P5 and P6 at
+-- exists: shaped contexts, and their node-realizable re-cuts, put P1, P2, P5 and P6 at
 -- UPLC against the compiled production program.  Each model carried ONE
 -- faithfulness axiom bridging it to the bytecode; **BOTH AXIOMS ARE FALSE AND
 -- BOTH WERE RETRACTED**, together with every declaration that rested
@@ -129,7 +129,7 @@ import WSC.Shaped.GlobalShaped
 import WSC.Props.Shaped.P4Shaped
 import WSC.Props.Shaped.P4ShapedIdx
 import WSC.Props.Shaped.P5Shaped
--- ── P1 (CONTAINMENT) AT UPLC, task V1 ───────────────────────────────────────
+-- ── P1 (CONTAINMENT) AT UPLC ────────────────────────────────────────────────
 -- The central property: "when the global validator accepts a transfer, no
 -- registered programmable token can leave or vanish from the mini-ledger",
 -- in the SIGNED form `outAtBase ≥ inAtBase + mintOf`.  Previously recorded as
@@ -187,7 +187,7 @@ import WSC.Props.Shaped.P4LocalShaped
 import WSC.Props.Shaped.P4DelegateShaped
 import WSC.Props.Shaped.P6Shaped
 -- Bridge from the shaped P6 theorem to WSC/Composition.lean's vocabulary (the two
--- tasks defined the same two ground-truth quantities independently; the bridge is
+-- layers defined the same two ground-truth quantities independently; the bridge is
 -- two `rfl`-style inductions and adds no trust).
 import WSC.Props.Shaped.P6Bridge
 -- ── every non-vacuity obligation of WSC/Honest.lean, DISCHARGED ─────────────
@@ -199,12 +199,12 @@ import WSC.Props.Shaped.P6Bridge
 -- cannot import the witnesses (they import it) — the P6Bridge precedent.
 -- With Composition's `baseNonVacuous`/`mintingNonVacuous` the set is complete.
 import WSC.Props.Shaped.NonVacuity
--- ── the SHAPE BRIDGE, added to the default target by the U3 audit ───────────
+-- ── the SHAPE BRIDGE, part of the default build target ──────────────────────────────
 -- `isSuccessful (appliedXShaped.prop args) ↔ isSuccessful (appliedX.prop (shapedCtx
 -- args))` for all 16 shaped preps, plus the kernel-checked `exec`-level form
--- (`XRun K`, no optimizer, `rfl`).  It was NOT in this root module when U1 landed
--- it, so `lake build WSC` did not check it; the U3 clean-room rebuild measured the
--- cost of including it at 36 s and 25 of the 98 solver verdicts, so it is imported
+-- (`XRun K`, no optimizer, `rfl`).  It was once left out of this root module, so
+-- `lake build WSC` did not check it; a clean-room rebuild measured the cost of
+-- including it at 36 s and 25 of the 98 solver verdicts, so it is imported
 -- here rather than left to a separate invocation.  READ §5 of `docs/METHOD.md` §4
 -- before quoting Tier B rows: they are stated against `Runs.XRun K`, and the
 -- residual `PropExecFaithful` is NOT discharged.
@@ -226,7 +226,7 @@ import WSC.ShapeBridge
 -- `WSC/Composition.lean` §11 (`containedLeaves`).
 import WSC.Props.Shaped.ShapeRealizability
 -- ── THE NODE-REALIZABLE RE-CUT OF THE GLOBAL VALIDATOR'S SHAPES, and
--- P1/P5/P6 re-proved over them.  The A2 finding above says the shaped classes are
+-- P1/P5/P6 re-proved over them.  The realizability finding above says the shaped classes are
 -- EMPTY as classes of ledger transactions; these modules fix that for the global
 -- (transfer) validator by giving each shape a redeemer map that COVERS every
 -- script witness the transaction needs — a `Spending` entry per
@@ -282,13 +282,13 @@ import WSC.Props.Shaped.P1ShapedBC
 -- every witness K unchanged (784 / 1681 / 1257 / 1466 / 3004+3328), each still
 -- matching its production golden's measured step count where one exists.
 -- WSC/Realizability.lean is the missing LR-CTX row as a decidable predicate (a
--- DEFINITION, not an axiom; C3 owns the CLAB-side row).
+-- DEFINITION, not an axiom; the CLAB-side row lives in CLAB itself).
 -- READ WSC/Props/Shaped/RealizableShapes.lean FIRST: it holds the before/after
--- table, the per-shape realizability theorems that are C2's acceptance criterion,
+-- table, the per-shape realizability theorems that are the acceptance criterion,
 -- the machine-checked `redeemerCovered = false → true` flip for every pre-re-cut
 -- witness, the axiom census, and the one shape NOT re-cut (L2).
 --
--- STAGE 11 / TASK G1 UPDATE: L2 **is** now re-cut. `WSC.Shaped.MintingLocalShapedRIdx`
+-- UPDATE: SHAPE L2 **is** now re-cut. `WSC.Shaped.MintingLocalShapedRIdx`
 -- (SHAPE L2R) closes audit finding F19, and its four-item bar lives at the foot of
 -- `WSC/Props/Shaped/P4LocalShapedR.lean`. `RealizableShapes.lean`'s "one shape NOT
 -- re-cut" row is therefore stale — read `P4LocalShapedR.lean`'s header for the
@@ -308,9 +308,9 @@ import WSC.Props.Shaped.P2ShapedR
 import WSC.Props.Shaped.RealizableShapes
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- TASK C4 — a `LeafSet` over a shape class that is NOT EMPTY (audit F1).
+-- A `LeafSet` OVER A SHAPE CLASS THAT IS NOT EMPTY (audit F1).
 -- ═══════════════════════════════════════════════════════════════════════════
--- C1/C2 made the shape classes node-realizable; this is what that buys at the
+-- The re-cuts above made the shape classes node-realizable; this is what that buys at the
 -- composition.  `WSC/Props/Shaped/RealizableLeaves.lean` builds the SHAPE-T1R
 -- shape bridge (`exec_T1R` by `rfl`, `bridge_T1R` by `blaster`), instantiates
 -- `Shape := T1RShape hp`, and discharges THREE of the four `LeafSet` fields:
@@ -329,10 +329,10 @@ import WSC.Props.Shaped.RealizableShapes
 import WSC.Props.Shaped.RealizableLeaves
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- TASK E1 — the LAST leaf hypothesis removed, and one composed result PER
+-- THE LAST LEAF HYPOTHESIS REMOVED, and one composed result PER
 -- PURPOSE FAMILY (audit F1 → N = 0).
 -- ═══════════════════════════════════════════════════════════════════════════
--- §10 of `RealizableLeaves.lean` measures the question C4 left open and answers
+-- §10 of `RealizableLeaves.lean` measures the question §11 above leaves open and answers
 -- it the honest way round: `p2` is NOT vacuous over `T1RShape`, because SHAPE
 -- T1R's SECOND script withdrawal `w1` is free and `WSC.Deployed` is opaque, so
 -- nothing says the deployment's seize credential is not it.  The smallest honest
@@ -352,13 +352,13 @@ import WSC.Props.Shaped.RealizableLeaves
 import WSC.Props.Shaped.RealizableLeavesS1R
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- TASK E4 — THE SHAPE-COVERAGE QUESTION, stated and answered NEGATIVELY (F2).
+-- THE SHAPE-COVERAGE QUESTION, stated and answered NEGATIVELY (audit F2).
 -- ═══════════════════════════════════════════════════════════════════════════
 -- `WSC/Coverage.lean` writes down what it would MEAN for a finite family of
 -- shapes to cover all transactions of a bounded size (`Covers`), and then
--- refutes it for the twelve node-realizable shapes of C1/C2 — at SHAPE T1R's
+-- refutes it for the twelve node-realizable shapes — at SHAPE T1R's
 -- OWN size — with three machine-checked witnesses that are
---   * `validRewardingContext` AND `redeemersExactAllPlutus` (the campaign's own bar),
+--   * `validRewardingContext` AND `redeemersExactAllPlutus` (this library's own bar),
 --   * ACCEPTED by the production `programmableLogicGlobal` bytecode, and
 --   * halting in exactly 2,603 CEK steps, i.e. indistinguishable from the
 --     shape's own certified inhabitant by the machine.
@@ -369,7 +369,7 @@ import WSC.Props.Shaped.RealizableLeavesS1R
 import WSC.Coverage
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- TASK R1 — THE TWO RETRACTION CERTIFICATES.
+-- THE TWO RETRACTION CERTIFICATES.
 -- ═══════════════════════════════════════════════════════════════════════════
 -- Imported LAST because they are stated against the SHAPED results above (the
 -- global one needs `WSC.P1RShapedWitness.ctxSOwnMisindexed`).  Between them they

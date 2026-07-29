@@ -133,19 +133,19 @@ ExBudget from the ledger evaluator; `K` from `K-MEASUREMENTS.md` §2.
 | programmableTokenMinting.mint-burnonly | yes | 14,213,355 / 43,421 | 784 | `BurnOnly 1`, burn −1 alongside global TransferAct |
 | programmableTokenMinting.mint-delegate-transfer-topup | yes | 26,453,981 / 69,372 | 1,257 | `DelegateTransfer 1 0 1 0`, top-up mint delegated to global |
 | programmableTokenMinting.mint-local-empty-withdrawals-REJECT | no | — | 1,627 | Local-arm ctx with `txInfoWdrl := []` |
-| programmableSeize.seize-1-input | yes | 51,415,864 / 126,764 | **BLOCKED** | `SeizeAct 1 [0] 0 1 0 0`, 1 seized input |
-| programmableSeize.seize-2-inputs-partial-with-noise | yes | 72,531,075 / 159,980 | **BLOCKED** | 2 seized inputs, partial seize, non-programmable noise tokens preserved |
-| programmableSeize.seize-1-input-missing-residual-output-REJECT | no | — | **BLOCKED** | residual (seized-tokens) output removed — it is the SECOND-to-last output, the last being the balancing change output |
+| programmableSeize.seize-1-input | yes | 51,415,864 / 126,764 | 2,305 | `SeizeAct 1 [0] 0 1 0 0`, 1 seized input |
+| programmableSeize.seize-2-inputs-partial-with-noise | yes | 72,531,075 / 159,980 | 2,905 | 2 seized inputs, partial seize, non-programmable noise tokens preserved |
+| programmableSeize.seize-1-input-missing-residual-output-REJECT | no | — | 1,677 | residual (seized-tokens) output removed — it is the SECOND-to-last output, the last being the balancing change output |
 | programmableLogicGlobal.transfer-member-single-policy | yes | 56,258,707 / 151,501 | 2,782 | `TransferAct [1] [1] [] [] 0`, registered policy, 2 base outputs |
 | programmableLogicGlobal.transfer-nonmember-covering-node | yes | 27,817,781 / 80,469 | 1,453 | non-programmable policy exits via covering (does-not-exist) node proof |
 | programmableLogicGlobal.transfer-mixed-many-policies | yes | 74,010,662 / 188,987 | 3,441 | 3 registered + 2 unregistered policies, proofs `[1,2,3,1,4]` |
 | programmableLogicGlobal.transfer-containment-violation-REJECT | no | — | 2,370 | base output holding 3 of 5 programmable tokens removed |
 
-`BLOCKED` = PlutusCoreBlaster @ `9f9ca8c` cannot DECODE the post-#112 seize
-script (CIP-153 builtin `ScaleValue`, flat tag 100, absent from PCB's
-`builtinTable`). The ledger evaluator has no such problem, which is why the
-ExBudget column is populated and the K column is not. Full diagnosis and fix
-recipe: `K-MEASUREMENTS.md` §7.
+The three seize rows were `BLOCKED` when this manifest was first written:
+PlutusCoreBlaster could not DECODE the post-#112 seize script, because it uses the
+CIP-153 builtin `ScaleValue` (flat tag 100). The ledger evaluator had no such
+problem, which is why the ExBudget column was populated and the K column was not.
+Fixed in PlutusCoreBlaster `3fdd3fb`; diagnosis in `K-MEASUREMENTS.md` §7.1.
 
 ## Lean bridge
 
@@ -194,14 +194,15 @@ golden.
 computation the ledger ran.
 
 Re-verified by `KVerify.lean.disabled` + `verify-applied.py`:
-`ALL-MATCH (of 10 decodable; 3 BLOCKED)`. For each of the 10, the `Apply`
+`ALL-MATCH (of 13 decodable; 0 BLOCKED)` on the current substrate — it was
+`(of 10 decodable; 3 BLOCKED)` before the `ScaleValue` fix. For each one, the `Apply`
 spine after the script's own top-level `Force`/let application carries exactly
 `paramsHex… ++ [scriptContextHex]`, byte-identical after re-serialisation with
-PCB's `PlutusCore.Cbor.encodeData`. None is a bare top-level lambda, so no
-measurement is arity-vacuous. The 3 seize flats are BLOCKED for the reason above
-— they are WRITTEN and are ledger-deserialisable at PV11 (the golden driver
-round-trips each one through the written file and re-runs it), they simply
-cannot be read by PCB.
+PCB's `PlutusCore.Cbor.encodeData`. None is a bare top-level lambda, so **no
+measurement is arity-vacuous**. The three seize flats were WRITTEN and
+ledger-deserialisable at PV11 all along (the golden driver round-trips each one
+through the written file and re-runs it); they simply could not be read by
+PlutusCoreBlaster until `3fdd3fb`.
 
 ## Notes / open issues
 
@@ -216,6 +217,7 @@ cannot be read by PCB.
   fell (208 → 194). These goldens have 2- and 3-entry withdrawal maps, which is
   not where #112's claimed ~4.2M base saving lives. A golden with a large
   withdrawal map would settle it; none exists. See `K-MEASUREMENTS.md` §3.
-- **Superseded numbers.** The pre-#112 table and its correction history are in
-  `K-MEASUREMENTS.md` below its "EVERYTHING BELOW IS SUPERSEDED" banner; the
-  pre-#112 vectors themselves are in `pre-112/`.
+- **Superseded vectors.** The pre-#112 generation is in `pre-112/` and the
+  pre-builder-fix generation before that in `pre-fix/`, both kept so the
+  before/after of a correction stays re-checkable. `K-MEASUREMENTS.md` §3 is the
+  before/after step-count table.

@@ -190,7 +190,7 @@ Lean dependencies are pinned in `lakefile.lean` by full commit SHA and are fetch
 | `⚠️ Undetermined` / `❌ Falsified` / `error:` | **0 / 0 / 0** |
 | `declaration uses 'sorry'` | 20 (expected — `blaster` closes by `admit`) |
 | `unused variable` | 5, all in `WSC/Composition.lean` |
-| WSC modules | 107 |
+| WSC modules elaborated | 106 |
 | peak RSS | ≈ 4.35 GB (essentially all of it in one module, `WSC.Prep.Global1600`) |
 | wall clock | **highly variable — not an instrument.** `WSC.Prep.Global1600` alone has been measured at 271 s and at 594 s on the same box, and it dominates the total; observed end-to-end **4:29 warm-dependency, 11:35 fully cold** on a 32-core box |
 

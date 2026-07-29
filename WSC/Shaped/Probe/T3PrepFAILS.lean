@@ -66,7 +66,7 @@ Counted from the builder:
 
 So a P1 theorem at T3 today would live over an EMPTY class of node-realizable
 transactions and would be worth nothing — which is precisely the trap the re-cut
-campaign exists to avoid.
+library exists to avoid.
 
 **THE HONEST STATUS OF PATHS B/C** was therefore: *no longer blocked by the
 substrate; blocked only by the absence of a re-cut.* — **AND THAT RE-CUT NOW

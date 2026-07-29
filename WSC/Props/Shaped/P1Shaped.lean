@@ -58,7 +58,7 @@ task: **0.97 s at budget 2700 and 1.00 s at budget 4400**. The prep barrier is
 gone, and the theorems below are the first statements of P1 that hold **against
 the production bytecode with NO faithfulness axiom** — `#print axioms` in
 WSC/Shaped/Probe/P1Axioms.lean confirmed `globalModel_faithful` was absent from
-them even before task R1 deleted it outright.
+them even before it was deleted outright.
 
 ════════════════════════════════════════════════════════════════════════════
 SCOPE — EVERY FIXED DIMENSION, NAMED

@@ -22,7 +22,7 @@ Lean interpreter**. `Blaster`'s lakefile sets `precompileModules := true`
 (.lake/packages/Blaster/lakefile.lean:5,10), so under `lake build` the same prep
 runs against `libBlaster.so` — and it is an order of magnitude cheaper.
 
-Measured this session on the same 32-core box, warm `.lake`, `maxHeartbeats 0`:
+Measured on the same 32-core box, warm `.lake`, `maxHeartbeats 0`:
 
 | budget | `lake build` (native) | `lake env lean` (interpreted) |
 |---|---|---|

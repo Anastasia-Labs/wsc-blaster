@@ -578,12 +578,12 @@ containment theorem depends on any of these — nothing in `WSC/Composition.lean
 consumes a `*_under_coverage` theorem or `g6_class_is_empty`. What the downgrade
 costs is the strength of the JUSTIFICATION for retiring the pre-re-cut shapes: it is
 now "empty unless witnessed by a native timelock" rather than "empty". The
-re-cut shapes' realizability, which is what the campaign's results actually rest
+re-cut shapes' realizability, which is what this library's results actually rest
 on, is a positive claim and is unaffected. -/
 
 /-! # §3 THE VACUOUS `LeafSet` AT SHAPE T1 — built, and labelled
 
-Task A2 asked for a `LeafSet` term. Here is the one the shaped route yields, so that
+Here is the `LeafSet` term the shaped route yields, so that
 nobody has to take §1 on trust: all four fields hold, by `absurd` on §1's emptiness
 proof, and `WSC/Composition.lean`'s `top_claim` instantiates at it. **It is worth
 NOTHING**, and `t1_no_honest_step` is the proof of that: no `Reachable.step` can
@@ -658,7 +658,7 @@ theorem t1_top_claim_is_vacuous (hp : WSC.HonestParams) (hdep : WSC.Deployed hp)
 
 /-! # §5 THE CLAB-FIDELITY COROLLARY — why every witness looked ledger-legal
 
-`WSC.P1ShapedWitness.ctxOk` is the accepting SHAPE-T1 witness the P1 campaign is
+`WSC.P1ShapedWitness.ctxOk` is the accepting SHAPE-T1 witness the P1 proofs is
 calibrated on: `validRewardingContext ctxOk = true` (`native_decide`, zero failing
 conjuncts) and the real CEK machine halts on it in 2,603 steps. It is also, by §1,
 NOT the context of any on-chain transaction of a deployment whose base credential is
@@ -674,7 +674,7 @@ transaction needs — and `WSC/Honest.lean`'s LR-CTX audit table has no row for 
 
 This is not a criticism of the witnesses: they were built to satisfy the strongest
 ledger predicate the substrate offers, and they do. It is the reason a whole layer of
-the campaign could be built on unrealizable contexts without any check firing. -/
+this library could be built on unrealizable contexts without any check firing. -/
 
 /-- **CLAB's ledger predicate cannot see the defect.** The library's own accepting
 SHAPE-T1 witness passes `validRewardingContext` and is nevertheless unrealizable. -/

@@ -22,7 +22,7 @@ concrete witness can discharge it by `native_decide`, and `RedeemerCoverageAllPl
 do not have to import the whole composition) is the hypothesis under which the
 old shapes are provably empty.
 
-**COORDINATION WITH C3 — RESOLVED, and the two predicates agree.** Task C3 landed
+**THE CLAB-SIDE PREDICATE — and the two agree.** CLAB has since landed
 the rule on the CLAB side while this was being written
 (`CardanoLedgerApi/V3/Contexts.lean`, commit `755d75e`): `scriptPurposesWitnessed`
 (the six-source `getConwayScriptsNeeded`), `redeemerCoverageAllPlutus`, `noExtraRedeemersAllPlutus`,
@@ -35,7 +35,7 @@ RealizableShapes.lean` §4). The two definitions are independent transcriptions 
 the same Conway rule and they agree on all 12 witnesses tested, which is a
 cross-check worth having.
 
-Neither is a conjunct of `validScriptContext`, and C3's section header explains
+Neither is a conjunct of `validScriptContext`, and CLAB's own section header explains
 why that is deliberate rather than an omission: the ledger filters `scriptsNeeded`
 to non-native scripts (`Alonzo/Rules/Utxow.hs:247-251`) and `TxInfo` does not
 record a script's language, so a coverage CONJUNCT would be over-strong. Nothing
@@ -119,7 +119,7 @@ golden `ScriptContext` and counting gives
 and the decoded purpose kinds match the predicted multiset in every case (e.g.
 `mint-burnonly` = `[Spending, Minting, Rewarding, Rewarding, Rewarding]`). So the
 predicate below is not a guess at the rule: it reproduces the real node's output
-on every vector this campaign measured. It also shows the goldens carry NO extra
+on every vector this library measured. It also shows the goldens carry NO extra
 redeemer, which is the other half of the Conway rule (`ExtraRedeemers`) — the
 re-cut shapes are built to hit the count EXACTLY, so they satisfy both
 directions.
@@ -303,7 +303,7 @@ def Realizable (ctx : ScriptContext) : Prop :=
 /-! ## §5 The STRONGER form, against C3's CLAB predicate
 
 `Realizable` checks the `MissingRedeemers` half against this module's own
-transcription. `RealizableExact` additionally demands C3's `redeemersExactAllPlutus`, i.e.
+transcription. `RealizableExact` additionally demands CLAB's `redeemersExactAllPlutus`, i.e.
 **both** halves of Conway's `hasExactSetOfRedeemers` — no needed script without an
 entry AND no entry without a needed script — measured against CLAB's independent
 six-source `scriptPurposesWitnessed`. The C2 shapes are cut to hit the count

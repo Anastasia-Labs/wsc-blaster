@@ -60,7 +60,7 @@ on `appliedXShaped.prop`.  `WSC/Props/P3_BaseRun.lean` demonstrates by
 measurement that `blaster` closes a keystone-grade goal stated directly on the
 RUN form (3.7 s, `✅ Valid`, vacuity probe `✅ Expected Falsified` at the run term).
 Restating the shaped P-theorems the same way would delete `PropExecFaithful` from
-the campaign entirely.  That is real proving work (14 theorem groups + 14 vacuity
+this library entirely.  That is real proving work (14 theorem groups + 14 vacuity
 probes, each needing re-measurement), and it is NOT claimed here.
 
 PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`; `prog.script` is the same projection `#prep_uplc` uses

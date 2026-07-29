@@ -1,6 +1,6 @@
 -- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
-WSC/Props/Shaped/RealizableShapes.lean — **the task-C2 acceptance ledger: every
+WSC/Props/Shaped/RealizableShapes.lean — **the re-cut acceptance ledger: every
 re-cut minting/seize shape's realizability theorem in one place, next to the
 machine-checked failure of the shape it replaces.**
 
@@ -25,7 +25,7 @@ THE BEFORE / AFTER, MACHINE-CHECKED
 the library already had, `Realizability.redeemerCovered` is **`false`**; for each
 re-cut shape's witness it is **`true`**, and the withdrawal/spending/mint coverage
 holds at EVERY member of the re-cut class — twice over: §2 in this task's own
-∀-form vocabulary, and **§2c in CLAB's, i.e. task C3's
+∀-form vocabulary, and **§2c in CLAB's own, i.e.
 `CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus` over all six `scriptsNeeded`
 sources**. §4 adds `redeemersExactAllPlutus` (BOTH halves of Conway's
 `hasExactSetOfRedeemers`) at every witness. All of it is `native_decide` /
@@ -112,7 +112,7 @@ open PlutusCore.Integer (Integer)
 /-! # §1 BEFORE / AFTER, in one theorem per validator
 
 Each statement pairs the OLD shape's own accepting witness — the one its P-theorem
-campaign was calibrated on — with the NEW shape's, and shows the coverage bit
+library was calibrated on — with the NEW shape's, and shows the coverage bit
 flipping from `false` to `true`. The `false` half is the machine-checked form of
 audit F2; the `true` half is the machine-checked form of its repair. -/
 
@@ -141,7 +141,7 @@ theorem delegateSeize_before_after :
     Realizability.redeemerCovered WSC.DelegateRWitness.ctxDS = true := by native_decide
 
 /-- **SEIZE.** All four SHAPE-S1 instances are uncovered; all four SHAPE-S1R
-instances are covered — including the two the campaign needs to be REJECTED, which
+instances are covered — including the two this library needs to be REJECTED, which
 is what upgrades them from "a context the bytecode refuses" to "a transaction an
 attacker could really build and the bytecode refuses". -/
 theorem seize_before_after :
@@ -172,7 +172,7 @@ theorem m2r_realizable : Realizability.Realizable WSC.M2RWitness.ctx :=
 theorem l1r_realizable : Realizability.Realizable WSC.L1RWitness.ctx :=
   WSC.L1RWitness.ctx_realizable
 
-/-- **SHAPE L2R** (`Local`, REGISTRATION index symbolic) — added at the G stage so
+/-- **SHAPE L2R** (`Local`, REGISTRATION index symbolic) — added later so
 that the roster is 13 of 13 and no re-cut shape is missing from it.
 
 A plain alias of `WSC.L2RWitness.ctx_realizable`
@@ -212,7 +212,7 @@ theorem s1r_residual_realizable : Realizability.Realizable WSC.P2RWitness.ctxRes
 /-! # §2c THE SAME COVERAGE, AT CLASS LEVEL, IN CLAB'S OWN VOCABULARY
 
 §2's coverage theorems are stated with this task's `Realizability.*Covered`
-predicates. The six below say the same thing with task C3's
+predicates. The six below say the same thing with CLAB's
 `CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus`, i.e. against CLAB's own
 transcription of `scriptsNeeded` over ALL SIX sources — so the certificate, vote
 and proposal arms are discharged too (empty in every shape here), and the
@@ -457,7 +457,7 @@ theorem s1r_class_coverage
 
 /-! # §4 AGAINST C3's CLAB PREDICATE — the SECOND, INDEPENDENT transcription
 
-Task C3 landed Conway's `hasExactSetOfRedeemers` inside CLAB while C2 was cutting
+Conway's `hasExactSetOfRedeemers` landed inside CLAB while these shapes were being cut
 the shapes (`CardanoLedgerApi/V3/Contexts.lean`): `scriptPurposesWitnessed` is the
 six-source `getConwayScriptsNeeded` (spending inputs at script addresses,
 script-credential withdrawals, EVERY mint policy, script-witnessed certificates,
@@ -499,7 +499,7 @@ predicate while passing Conway. The five witnesses' uncovered purposes are
 `Rewarding` purposes at free symbolic hashes, nothing pins them to Plutus
 scripts, so the unrealizability reading needs a non-native side condition — see
 `WSC/Props/Shaped/ShapeRealizability.lean` §2.3, last row. Nothing in the
-campaign's positive results depends on this theorem. -/
+library's positive results depends on this theorem. -/
 theorem all_old_witnesses_fail_c3_coverage :
     CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus WSC.P4ShapedWitness.ctx.scriptContextTxInfo = false ∧
     CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus

@@ -50,7 +50,7 @@ package name once, at first encounter.  Requiring our pinned `Blaster` before
 
 Time with `lake build`, never `lake env lean` — the latter omits `--load-dynlib`,
 runs the solver interpreted and is 15–50× slower.  That artefact is the entire
-content of audit finding F5 and it once caused a task to skip work as
+content of audit finding F5, and it once caused work to be skipped as
 "unaffordable".
 -/
 

@@ -16,7 +16,7 @@ worth:
   defining property is that nothing leaves the mini-ledger by construction. Real,
   but it uses **no UPLC result** and its acceptance hypotheses are provably unused.
 
-Task C1 re-cut the global validator's shapes to be node-realizable, so a third
+The global validator's shapes were re-cut to be node-realizable, so a third
 option exists for the first time: a `Shape` class that is (a) inhabited by a
 transaction a node would accept, and (b) one over which a **bytecode** theorem
 about the production validator discharges a leaf. That is this module.
@@ -34,7 +34,7 @@ deployment's credentials" — the `LeafSet` fields stand as follows:
 
 So **N = 1**: `containment_on_realizable_class_of_p2` (§7) is the top claim over
 this class carrying `p2` — the seize-validator leaf — as its single remaining
-hypothesis. That is the smallest honest gap this campaign can currently state, and
+hypothesis. That is the smallest honest gap this library can currently state, and
 §7.3 says precisely why `p2` cannot be closed here: P2 is proved at SHAPE **S1R**,
 a seize-transaction shape, and a T1R transaction is not an S1R transaction. Closing
 it needs a `Shape` that is the UNION of the twelve re-cut shapes and a P2 discharge
@@ -617,7 +617,7 @@ transcribing Conway's rewarding `scriptsNeeded`
 runs **only** for a credential the transaction actually withdraws at. So for a
 transaction with no seize withdrawal, `WSC.LR_CTX` at the re-purposed context
 `ctx'` is already a contradiction — the node cannot have run the seize validator
-on it. NOTE that this consumes `WSC.OnChain ctx'`, the hypothesis task A2 added to
+on it. NOTE that this consumes `WSC.OnChain ctx'`, the hypothesis added to
 the field precisely so a shaped discharge could pin `ctx'`; without it the leaf
 would still be open. -/
 

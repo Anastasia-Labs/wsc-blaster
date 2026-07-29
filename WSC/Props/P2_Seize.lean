@@ -33,14 +33,14 @@ HOW TO READ THIS FILE (the honest summary, first, before any theorem):
   faithfulness axiom, bounded by budget 3800 and SHAPE S1R.
 
 WHY THE SOURCE-MODEL ROUTE AT ALL — a premise that has since EXPIRED.  When this
-file was written P2 was measured out of reach at UPLC; shaped contexts (task Z6,
-re-cut at N5) broke that wall, and `WSC/Props/Shaped/P2ShapedR.lean` now proves
+file was written P2 was measured out of reach at UPLC; shaped contexts, and
+their node-realizable re-cut, broke that wall, and `WSC/Props/Shaped/P2ShapedR.lean` now proves
 both conjuncts against the compiled program.  The paragraph below is kept as the
 record of why the model was built:
 cheapest accepting seize run 2,570 CEK steps; `#prep_uplc` at 2,000 unfinished
 in 77 min and at 9,000 unfinished in 62 min; the budgets whose prep DOES
 complete (600, 1,000) have vacuity probes returning `Valid` for "no accepting
-context exists"; and task Y1 showed the binding wall is Z3 SEARCH over a fully
+context exists"; and the binding wall was shown to be Z3 SEARCH over a fully
 symbolic `Data` context, not prep (`WSC/goldens/K-MEASUREMENTS.md` §5.1/§5.2,
 `docs/RESULTS.md` P2 row).
 
@@ -543,7 +543,7 @@ forbids.
 **THE COST, STATED PLAINLY.**  The library loses its only UNBOUNDED
 (non-shape-limited, non-budget-limited) statement about the seize path.  That
 loss is real and is not repaired here.  It was already recorded as a loss at task
-N5; task R1 only stops the false axiom from being the thing that carries it.
+the refutation only stops the false axiom from being the thing that carries it.
 
 **WHAT REPLACES IT.**  `WSC/Props/Shaped/P2ShapedR.lean` proves BOTH conjuncts of
 P2 against the real compiled `programmableSeize`, at budget 3800 over SHAPE S1R,

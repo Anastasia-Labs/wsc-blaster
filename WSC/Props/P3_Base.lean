@@ -1,6 +1,6 @@
 /-
 WSC/Props/P3_Base.lean — P3, the KEYSTONE property (arch §3-P3, unit U1),
-**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112)**.
+**STATED AGAINST wsc-poc `main` @ 2306678 (PR #112)**.
 
 Plain English, unchanged in meaning: you cannot spend a mini-ledger UTxO unless
 the global (transfer) or seize validator runs in the same transaction — which
@@ -26,7 +26,7 @@ forces the containment checks (P1 or P2) on every exit from the mini-ledger.
 PRE-#112 the base validator ignored its redeemer and SCANNED `txInfoWdrl` with
 a `pfix` loop (`ProgrammableLogicBase.hs:722-730` at `f918ec6`). `blaster`
 closed the unshaped P3 goal — over a FULLY SYMBOLIC `ScriptContext` — in
-seconds. That made P3 the ONE property in this campaign needing no coverage
+seconds. That made P3 the ONE property in this library needing no coverage
 argument at all (`WSC/Coverage.lean` §7).
 
 POST-#112 the validator reads a constructor tag and an `Integer` INDEX out of
@@ -145,7 +145,7 @@ literal in this library had to be re-checked for that, and the two here were
 re-cut to `Data.Constr 0 [Data.I 0]` / `Data.Constr 1 [Data.I 1]`.
 
 The seize arm (`ctxS`) is new. It exists because **no golden vector exercises
-`SpendViaSeize`** — task N2 §5 records that gap explicitly, tag 1 being pinned
+`SpendViaSeize`** — the golden manifest records that gap explicitly, tag 1 being pinned
 only negatively there — so without `ctxS` the library would have no positive
 evidence at all about that arm. -/
 

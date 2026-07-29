@@ -44,7 +44,7 @@ set_option maxHeartbeats 0
 /-- Parameter evidence for `programmableTokenMinting` — 2 parameters, then ctx.
 Identical to `WSC/Prep/Minting.lean`'s `mintingPolicyInputs` (re-declared here
 only to keep the two preps in independent modules); citations updated to the
-line numbers actually read in the source this session:
+line numbers actually read in the source:
 
 1. `protocolParamsCS : PAsData PCurrencySymbol` — protocol-params NFT policy id.
 2. `mintingLogicHash : PAsData PScriptHash` — token-specific minting-logic

@@ -91,7 +91,7 @@ def transferMintProofs (r : Data) : Option (List MintProof) :=
   -- FOUR wildcards, not three: PR #112 gave `TransferAct` a THIRD field of
   -- five, `ownerWdrlIdxs` (`ProgrammableLogicBase.hs:1046`,
   -- `WSC/Redeemer.lean`), so `mintProofs` is now the FOURTH positional field.
-  -- Applied (identified and left unapplied by N1 to avoid three
+  -- Applied (identified earlier and left unapplied to avoid three
   -- parallel units colliding on one line); N5 reached the same line
   -- independently and made the identical code change, so the two agree.
   | some (.TransferAct _ _ _ ms _) => some ms

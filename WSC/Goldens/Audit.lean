@@ -1,7 +1,7 @@
 -- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
 WSC/Goldens/Audit.lean — machine-checked backing for `docs/METHOD.md` §7
-(task Y4 RESULT A; ADDENDUM E5 axiom LR-CTX).
+(ADDENDUM E5 axiom LR-CTX).
 
 E5 posits: *for every real script invocation, the ledger-constructed
 `ScriptContext` satisfies the matching `validXContext`.*  Every P-theorem takes
@@ -104,9 +104,9 @@ theorem bridge_is_faithful :
 `validXContext` HOLDS.  `failingConjuncts v` names exactly which clauses of
 `validScriptContext` fail, in source order (`some []` = none of them).
 
-**UPDATED: the three HARNESS artifacts are fixed too.**  Z1 fixed
-CLAB's side (D1/D2, see the UPDATE in the module header); the wsc-poc side has now
-been fixed as well, in
+**UPDATED: the three HARNESS artifacts are fixed too.**  CLAB's side was
+repaired first (D1/D2, see the UPDATE in the module header); the wsc-poc side
+has now been fixed as well, in
 `ProgrammableTokens.Test.ScriptContext.Builder.buildLedgerShapedScriptContext`:
 
 * **A1** — a positive fee (`defaultBalancedTxFee`), balanced against the change
@@ -119,7 +119,8 @@ been fixed as well, in
 
 These goldens were re-dumped from the fixed builder and re-verified against the
 prod-exported scripts at PV11 (all 9 accepting → accept, all 4 rejecting →
-reject).  The pre-fix JSONs are kept under `WSC/goldens/pre-fix/`.
+reject).  The superseded pre-fix vectors are not carried in this tree; what each
+of them showed is recorded in the SUPERSEDED CLAIMS list of `WSC/Honest.lean`.
 
 **With both sides fixed, 10 of the 13 goldens satisfy their matching
 `validXContext` OUTRIGHT, and every one of the 9 ACCEPTING goldens does.**  The

@@ -53,7 +53,7 @@ quantities). Neither P1 nor P2 is proved at UPLC — see the OBLIGATION STATUS
 blocks in WSC/Props/P1_Transfer.lean and WSC/Props/P2_Seize.lean, which record
 what is proved on the SOURCE MODELS and what is missing.
 
-Consequence for the campaign: **`Local` (P4LocalShaped.lean) is the only arm whose
+Consequence for this library: **`Local` (P4LocalShaped.lean) is the only arm whose
 no-escape guarantee is presently a theorem about bytecode rather than a forward
 reference.** That asymmetry is the single most important thing to carry out of
 this module.

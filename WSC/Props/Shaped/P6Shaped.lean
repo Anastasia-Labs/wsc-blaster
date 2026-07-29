@@ -58,7 +58,7 @@ output/input `Value`s, and `txInfoMint`. Nothing refers to the validator's
 computed quantity.
 
 **WHY THE SIGNED FORM, NOT `≥ mintPos`.** ARCHITECTURE §3-P6 writes
-`outAtBase ≥ mintPos`. Task Z5's Stage-5 correction (a) established that the
+`outAtBase ≥ mintPos`. An earlier correction (a) established that the
 `mintPos` form is **REFUTED for burns** — with `inSum = 5` and `mintOf = −3` the
 validator's expected value is `filterPos(5 − 3) = 2 < 5` — and that the inequality
 which actually holds, and which the composition consumes, is the SIGNED
@@ -190,7 +190,7 @@ open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 /-! ## Ground-truth vocabulary for the containment inequality
 
 These two belong in `WSC/Spec.lean` alongside `outAtBase` / `inAtBase` / `mintOf`;
-they live here for this stage only, to avoid cross-agent edit collisions in the
+they live here rather than in the
 shared spec module. They mention nothing but ledger data. -/
 
 /-- AUDIT (published scope, not a hidden assumption): SHAPE G6 has NO mini-ledger

@@ -25,7 +25,7 @@ wsc-poc main `2306678`) dispatches containment THREE ways:
   finds no mini-ledger output at all (the `pelimList` base case, :644).
 
 `docs/METHOD.md` Tier 3.1 requires each of the three to independently imply the
-aggregate bound. Until task H2 only PATH A was reachable at UPLC: SHAPES
+aggregate bound. Until these two shapes existed only PATH A was reachable at UPLC: SHAPES
 T1R/T2R/T6R/T7R/T8R all carry a single-token expected value.
 
 SHAPE T3 (`WSC/Shaped/GlobalShapedP1.lean:416-500`) was cut for exactly this

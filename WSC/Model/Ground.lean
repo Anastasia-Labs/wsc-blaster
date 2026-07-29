@@ -1,4 +1,4 @@
--- ✅ LIVE, and NOT a source model. This module is GROUND-TRUTH VOCABULARY over `ScriptContext` fields only (`docs/METHOD.md` D3 / Tier 0.1); it is consumed by the UPLC-level shaped theorems and by WSC/Composition.lean. Task R1 cut its `import WSC.Model.GlobalModel` so that nothing live depends, even transitively, on the retracted pre-#112 transcription.
+-- ✅ LIVE, and NOT a source model. This module is GROUND-TRUTH VOCABULARY over `ScriptContext` fields only (`docs/METHOD.md` D3 / Tier 0.1); it is consumed by the UPLC-level shaped theorems and by WSC/Composition.lean. Its `import WSC.Model.GlobalModel` was cut deliberately, so that nothing live depends — even transitively — on the retracted pre-#112 transcription.
 /-
 WSC/Model/Ground.lean — GROUND-TRUTH vocabulary and the ledger-canonicity
 toolkit that the model-level P1/P6 proofs need.

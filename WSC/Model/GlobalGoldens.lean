@@ -86,7 +86,7 @@ theorem globals_covers_all :
     globals.all (fun v => v.validator == "programmableLogicGlobal") = true := by
   native_decide
 
-/-! ## Per-golden results (ADDENDUM E9 / task Z4 step 2: report per golden) -/
+/-! ## Per-golden results (ADDENDUM E9: report per golden) -/
 
 /-- **ACCEPTING 1 / 3 — `transfer-member-single-policy`.**  The catalogue's
 `globalTransferCtx` with redeemer `TransferAct [1] [1] [] 0`: one registered

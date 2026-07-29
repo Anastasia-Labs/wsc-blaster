@@ -66,7 +66,7 @@ Two different residuals, and they must not be confused:
 1. **Tier A — shapes whose validator HAS an unshaped prep at the SAME budget K.**
    B1@600 (`appliedBase`, and `K_base = 600`), M1/M2@900 (`appliedMinting900`,
    `K_mint = 900`), G1/GIdx/GNIdx@1600 (`appliedGlobal1600`, `K_global_nonmember = 1600`
-   after task U2 republished `K_global` to 4400).
+   after `K_global` was republished to 4400).
    For these the FULL prop-level bridge
 
        isSuccessful (appliedXShaped.prop leaves)
@@ -80,13 +80,13 @@ Two different residuals, and they must not be confused:
    These are exactly the budgets `WSC/Honest.lean` publishes as `K_base` (600),
    `K_mint` (900) and `K_global_nonmember` (1600), i.e. exactly the preps
    `LR_BUDGET_base` / `LR_BUDGET_minting` / `LR_BUDGET_global`-at-1600 name after
-   task U2's hygiene repairs.  `K_global` itself is now 4400 and has NO unshaped
+   the hygiene repairs.  `K_global` itself is now 4400 and has NO unshaped
    prep — see §UNSHAPED-PREP-REACH and `docs/METHOD.md` §4
 
 2. **Tier B — shapes at budgets where NO unshaped prep exists** (2500 minting,
    3300/4400 global, 3800 seize; see §UNSHAPED-PREP-REACH for why one cannot be
    built).  For these the bridge lands on the RAW metered run
-   (`Runs.baseRun`/`Runs.mintingRun`/`Runs.globalRun`/`Runs.seizeRun`, task A1's
+   (`Runs.baseRun`/`Runs.mintingRun`/`Runs.globalRun`/`Runs.seizeRun`, the
    leaf module `WSC/Runs.lean`), which mentions no optimizer:
 
        isSuccessful (appliedXShaped.prop leaves)
@@ -98,7 +98,7 @@ Two different residuals, and they must not be confused:
    DETERMINISTIC and IDEMPOTENT, not independent evidence that it is FAITHFUL.
    The precisely-stated residual is `PropExecFaithful` (§RESIDUAL) — deliberately
    a `Prop`-valued `def` and **NOT an axiom**, because it is a pre-existing,
-   previously unnamed dependency of the whole campaign (every P-theorem is about
+   previously unnamed dependency of this whole library (every P-theorem is about
    `.prop`; every executable witness runs `.exec`), not something U1 introduced.
 
 **UPDATE — the Tier A / Tier B split no longer matters for the LEDGER
@@ -116,7 +116,7 @@ proves P3 with its accept hypothesis on `Runs.baseRun K_base`, so
 `Composition.p3_lifted` no longer mentions `.prop` at all.  That module also
 MEASURES that the same restatement is feasible for the P-theorems generally
 (`✅ Valid` in 3.7 s, with a `✅ Expected Falsified` vacuity probe at the run
-term), which is the identified route to deleting `PropExecFaithful` campaign-wide.
+term), which is the identified route to deleting `PropExecFaithful` library-wide.
 It is NOT done, and no claim here depends on it being done.
 
 ## §NOT ESTABLISHED HERE — SHAPE COVERAGE
@@ -125,9 +125,9 @@ The bridge says "shaped theorem ⟹ statement about the `ScriptContext`s the sha
 denotes".  It says NOTHING about which transactions the shapes cover.  §COVERAGE
 records what a coverage argument would require and does not invent one.
 
-WORKSPACE / PROVENANCE: task U1, branch `wsc-containment-proofs`, canonical HEAD
+PROVENANCE: branch `wsc-containment-proofs`, canonical HEAD
 at start `0e2a99d`.  Probes retained under `WSC/Shaped/Probe/BridgeProbe*.lean`.
-Task A1 moved §RUN's four definitions to `WSC/Runs.lean` and repointed the
+§RUN's four definitions have since moved to `WSC/Runs.lean`, and repointed the
 `LR_BUDGET_*` axioms at them; the 25 verdicts of this module are unchanged in
 statement (they name the same constants under their new home) and were re-run.
 -/
@@ -183,7 +183,7 @@ does not. -/
 `inputs_<S>` : the shaped inputs function is the unshaped one at `σ leaves`.
 `exec_<S>`   : hence the shaped applied term IS the raw metered run on `σ leaves`.
 
-Both are `rfl`.  Sixteen shaped preps, i.e. every shaped prep in the campaign. -/
+Both are `rfl`.  Sixteen shaped preps, i.e. every shaped prep in this library. -/
 
 /-! ### SHAPE B1 — `appliedBaseShaped`, budget 600 -/
 
@@ -1239,7 +1239,7 @@ tree was first rebuilt against the new flat: an `iff` between two propositions
 that are both identically false is Valid whatever the perturbation, so the
 control can no longer discriminate anything.  Keeping them would have left a
 green `bridge_B1` sitting next to controls that certify nothing — exactly the
-"green tick over nothing" this campaign is supposed to catch.  `bridge_B1` itself
+"green tick over nothing" this library is supposed to catch.  `bridge_B1` itself
 is kept below with a VACUITY WARNING in its docstring for the same reason: it is
 true, and it is true vacuously.
 
@@ -1321,7 +1321,7 @@ def control_T1_polarity : Prop :=
 
 The task's rung: take a shaped theorem's accepting witness, build the
 corresponding `ScriptContext`, and check that BOTH sides accept.  SHAPE M1's
-witness is used because it is the campaign's only concrete accepting instance
+witness is used because it is this library's only concrete accepting instance
 that is also `validMintingContext`-true (`WSC/Props/Shaped/P4Shaped.lean:294`).
 
 The four corners are: shaped `exec`, raw `Runs.mintingRun` on the denoted
@@ -1415,11 +1415,11 @@ end Witness
 /-! ## §BONUS — `GlobalNonVacuous appliedGlobal1600.prop`, DISCHARGED
 
 Not part of the bridge, but found while building it and directly unblocking task
-U2's first `LR_BUDGET_global` instantiation.
+the first `LR_BUDGET_global` instantiation.
 
-`WSC/Honest.lean`'s `GlobalNonVacuous globalProp` (U2's prep-parametric form) is
+`WSC/Honest.lean`'s `GlobalNonVacuous globalProp` (the prep-parametric form) is
 `∃ pcs ctx, validRewardingContext ctx = true ∧ isSuccessful (globalProp pcs ctx)`.
-U2 records it as **NOT DISCHARGED at any global prep**, on the grounds that the
+It was recorded as **NOT DISCHARGED at any global prep**, on the grounds that the
 SYMBOLIC vacuity probe over `appliedGlobal1600.prop` returned no verdict in 87
 minutes and that "`exec` acceptance does not transfer to `prop`"
 (`WSC/Honest.lean` §GlobalNonVacuous; `WSC/Composition.lean` §9.5b).
@@ -1545,7 +1545,7 @@ the verdict is real evidence that the optimizer is DETERMINISTIC and IDEMPOTENT 
 and that is exactly what the Tier-B bridges need in practice — but it is NOT
 independent evidence of faithfulness, and this module does not pretend otherwise.
 
-WHY IT IS NOT A NEW ASSUMPTION.  The whole campaign already depends on it and
+WHY IT IS NOT A NEW ASSUMPTION.  The whole library already depends on it and
 never named it: every `P*` theorem is about `.prop`, while every executable
 witness, every measured `K`, and every golden replay runs `.exec`
 (`WSC/Props/P3_Base.lean:202` vs `:209`; `WSC/Goldens/Witnesses.lean:143` vs
@@ -1568,7 +1568,7 @@ WHAT WOULD DISCHARGE IT.  Substrate work, in decreasing order of preference:
     a certificate-producing optimizer and is a small change to
     `PreProcess.lean:36-58`;
 (ii) verify `Optimize.main` once and for all against a reified rewrite relation;
-(iii) restrict the campaign to Tier-A budgets, where the bridge needs no such
+(iii) restrict this library to Tier-A budgets, where the bridge needs no such
     property at all (see `bridge_B1`/`bridge_M1`/`bridge_M2`/`bridge_G1`).
 
 Tier A does NOT depend on this: `bridge_B1`, `bridge_M1`, `bridge_M2`,
@@ -1590,7 +1590,7 @@ def PropExecFaithful_global : Prop := PropExecFaithful @appliedGlobal1600.prop @
 /-! ## §UNSHAPED-PREP-REACH — why Tier B is Tier B
 
 The Tier-A form of the bridge needs an UNSHAPED `#prep_uplc` at the shape's own
-budget.  Measured cost of building one (this session unless stated):
+budget.  Measured cost of building one:
 
 | validator | budget | unshaped symbolic prep | verdict |
 |---|---|---|---|
@@ -1680,7 +1680,7 @@ Measured output (this build):
 |---|---|---|
 | `inputs_M1` | *none at all* | pure `δ`-equality |
 | `exec_M1`, `exec_T1` | `propext, Classical.choice, Quot.sound` | Lean's standard three — **no `sorryAx`** |
-| `bridge_M1`, `bridge_T1` | `… + sorryAx` | `blaster` closes via `admit` (campaign-wide idiom) |
+| `bridge_M1`, `bridge_T1` | `… + sorryAx` | `blaster` closes via `admit` (library-wide idiom) |
 | `Witness.corner2_ledger_run` | `… + Lean.ofReduceBool, Lean.trustCompiler` | `native_decide` |
 | `Witness.corner4_unshaped_prop` | `… + sorryAx` | `blaster` on a closed goal |
 -/

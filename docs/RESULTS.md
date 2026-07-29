@@ -221,7 +221,7 @@ Clean-room, `rm -rf .lake/build` first, `lake build WSC WSC.ShapeBridge`:
 | `⚠️ Undetermined` / `❌` / `error:` | 0 / 0 / 0 |
 | `declaration uses 'sorry'` | 20 — 19 blaster `admit` in `ShapeBridge`, 1 pre-existing in PlutusCoreBlaster's `CekMachine.lean` |
 | `unused variable` | 5, all at `WSC/Composition.lean:2442-2446` |
-| WSC modules elaborated | 107 |
+| WSC modules elaborated | 106 |
 | `axiom` declarations under `WSC/` | 45 |
 | `axiom` declarations under `WSC/Prep`, `WSC/Shaped`, `WSC/Props/Shaped` | **0** |
 | peak RSS | ≈ 4.35 GB, almost all in `WSC.Prep.Global1600` |

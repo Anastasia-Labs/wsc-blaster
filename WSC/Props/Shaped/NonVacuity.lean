@@ -6,7 +6,7 @@ DISCHARGED** (audit finding **F7** and the `SeizeNonVacuous` /
 
 WHAT THIS MODULE IS FOR.  `WSC/Honest.lean`'s four `LR_BUDGET_*` axioms are each
 gated on a non-vacuity hypothesis: *some ledger-normalized context is accepted by
-`Runs.XRun K`*.  Before task A1 two of the four were recorded OPEN in that file
+`Runs.XRun K`*.  Before that restatement two of the four were recorded OPEN in that file
 (`GlobalNonVacuous` at every global budget; `SeizeNonVacuous` at every affordable
 one, where it was MEASURED FALSE) and one budget had no statement at all (minting
 at 2500, for P4's three custody arms).  All of them are theorems below.
@@ -154,7 +154,7 @@ theorem globalNonVacuous_at_1600 : WSC.GlobalNonVacuous WSC.K_global_nonmember :
 `P6ShapedWitness.ctx`, `validRewardingContext` in full, measured K = 2837.
 
 Read the margin: 3300 − 2837 = 463 steps.  It is DELIBERATELY tight-ish and it is
-the reason the constant is 3300 and not 2500 — task V3 first stated P6 at 2500,
+the reason the constant is 3300 and not 2500 — P6 was first stated at 2500,
 got `✅ Valid`, and the mandatory vacuity probe then revealed the accept class was
 UNSAT, i.e. the theorem was EMPTY (`WSC/Shaped/Probe/G6Vacuous2500.lean`).  A
 non-vacuity theorem at the published budget is exactly the artifact that makes
@@ -194,7 +194,7 @@ FULL including `isBalanced` (`WSC.P2RWitness.all_four_valid`, first conjunct).
 
 **RE-POINTED FROM SHAPE S1 TO SHAPE S1R.**  It used to name
 `WSC.P2ShapedWitness.ctxAccept` and `…exec_accepts_at_3800` from
-`WSC/Props/Shaped/P2Shaped.lean`, which task N6 DELETED: that module is refuted at
+`WSC/Props/Shaped/P2Shaped.lean`, since DELETED: that module is refuted at
 wsc-poc `main` @ 2306678 (PR #112) — `P2a_shaped_structure` `❌ Falsified` on the
 ada top-up #112 legalised, and its K measurement `native_decide`-false because the
 seize step counts moved.  `WSC/Shaped/S1Witnesses.lean` records the deletion and

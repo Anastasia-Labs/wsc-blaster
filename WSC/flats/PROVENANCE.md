@@ -142,54 +142,29 @@ is confirmed by the same check — every deployment parameter is still a lambda
 and is supplied Lean-side, so no theorem can quietly be about a partially
 applied term.
 
-## The substrate pin, and what the new flats do to it — MEASURED, 2026-07-28
+## What these flats need from the substrate
 
-The decode depends on an unpushed local branch. `lakefile.lean` requires
-PlutusCoreBlaster from the absolute local path
-`Anastasia-Labs/PlutusCoreBlaster`, and `lake-manifest.json` records
-`"type": "path"` with **no revision at all** — `lake` cannot express one for a
-path dependency. The substrate actually used:
+Two of the four do not DECODE without the pinned PlutusCoreBlaster revision, so the
+pin is part of the provenance chain and not a convenience:
 
-| | |
-|---|---|
-| path | `Anastasia-Labs/PlutusCoreBlaster` |
-| branch | `cip153-value-builtins` (**unpushed**) |
-| commit | `9f9ca8c76baf3b5efdb63c33ca0091efa606b474` |
-| working tree | clean at the last check (2026-07-25) |
+* **`programmableSeize`** — PR #112's seize path calls `pscaleValue`, i.e.
+  `punsafeBuiltin PLC.ScaleValue`, a PV11 `Value` builtin at flat tag **100**.
+  PlutusCoreBlaster's `builtinTable` stopped at `(99, .UnValueData)`, so the tag was
+  read successfully and the table lookup then failed the whole program decode. Added
+  in PCB `3fdd3fb`, with the tag read off plutus-core's `instance Flat DefaultFun`
+  and **not guessed**.
+* **`programmableLogicGlobal`** — needs the six earlier CIP-153 `Value` builtins
+  (tags 94–99). The negative control is on the record: against stock PCB the global
+  flat fails with *"Decoding error … Could not decode program!"*, recorded at
+  `WSC/Prep/Global.lean:10-13`.
 
-**Against that pin, the new flats behave as follows.** Each row was measured by
-`lake build` in the N1 workspace copy at this revision, not inferred:
+A third dependency is not about decoding but about elaboration: without the Blaster
+`4d320dd` fix, `WSC/Prep/Global1600.lean` runs for minutes and then fails in the
+**kernel** with `application type mismatch` on a `Blaster.dite'` whose discriminant
+is `Bool.true = eqDataMap …` while the branch supplied has type
+`Bool.false = eqDataMap … → State` — a polarity mismatch produced by the
+elaboration-time optimizer on the post-#112 bytecode. That blocks every global
+shaped prep, since all of `WSC/Shaped/Global*` import `WSC.Prep.Global1600`.
 
-| flat | `#import_uplc` decode | `#prep_uplc` |
-|---|---|---|
-| `programmableLogicBase` | ✅ `Successfully decoded double CBOR hex …` | ✅ `appliedBase` at 600 — `WSC.Prep.Base` builds (22.8 s cold) |
-| `programmableLogicGlobal` | ✅ `Successfully decoded …` | ✅ at 600 (`WSC.Prep.Global`, 2.5 s) / ❌ at 1600 — see below |
-| `programmableSeize` | ❌ **`Decoding error in 'WSC/flats/programmableSeize.flat': Could not decode program!`** | n/a — `unknown constant 'programmableSeize'` |
-| `programmableTokenMinting` | ✅ (bytes unchanged) | ✅ (unchanged) |
-
-Two NEW blockers, both in the substrate rather than in this library, both handed
-to the reprove units and recorded in `docs/RESULTS.md` §7:
-
-* **The new seize flat does not decode at all.** PR #112's seize path calls
-  `pscaleValue`, which is `punsafeBuiltin PLC.ScaleValue`
-  (`Plutarch/Builtin/Value.hs:164-167` in the pinned plutarch source), i.e. a
-  PV11 `Value` builtin that is **not in PlutusCoreBlaster's `builtinTable`** —
-  that table stops at `(99, .UnValueData)`
-  (`PlutusCore/UPLC/FlatEncoding/Basic.lean:296-311`). Adding `ScaleValue`, with
-  its flat tag read off plutus-core's `instance Flat DefaultFun` and NOT
-  guessed, plus a CEK denotation for it, is a precondition for ANY seize result
-  at `2306678`.
-* **The new global flat decodes but does not prep at 1600.**
-  `WSC/Prep/Global1600.lean` runs 8 m 9 s and then fails in the KERNEL, twice,
-  with `(kernel) application type mismatch` on a `Blaster.dite'` whose
-  discriminant is `Bool.true = eqDataMap …` while the branch supplied has type
-  `Bool.false = eqDataMap … → State` — a polarity mismatch produced by Blaster's
-  elaboration-time optimizer on the new bytecode. The 600 prep is unaffected.
-  This is a Blaster/PCB defect, not a WSC one, and it blocks every global shaped
-  prep, since all of `WSC/Shaped/Global*` import `WSC.Prep.Global1600`.
-
-Negative control, still on the record: against PCB `main` @ `4ef4860` the global
-flat fails with *"Decoding error … Could not decode program!"*
-(`WSC/Prep/Global.lean:10-13`). So **every** P1/P5/P6 "proved against production
-bytecode" claim inherits this pin; publish the branch before quoting the
-campaign outside it.
+All three are pinned by full 40-hex SHA in `lakefile.lean`; see `docs/METHOD.md` §8
+and `docs/REPRODUCE.md` §0.

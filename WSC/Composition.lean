@@ -117,7 +117,7 @@ import WSC.Props.P4_Minting
 -- `PlutusCore.Value.Algebra` — no `#prep_uplc`, no `blaster`, no `WSC.Honest`.
 import WSC.Model.Ground
 -- The GROUND-TRUTH-vocabulary import above used to pull `WSC/Model/GlobalModel.lean`
--- in transitively; task R1 cut that edge so nothing depends on the retracted
+-- in transitively; that edge was cut so nothing depends on the retracted
 -- transcription by accident. This file does need TWO raw `Data` decoders that live
 -- there — `WSC.Model.dirNodeFields` and `WSC.Model.hasCSH`, used by §7.1's
 -- `authenticDirNode_of_hasCSH` / `coveringIn_of_coveringRaw` — so the dependency is
@@ -898,7 +898,7 @@ acceptance — and NOT by any prepped term.
 
 ORIGINAL REASON: there was no published `K_seize`, and every affordable prep budget
 is MEASURED vacuous, which made `WSC.LR_BUDGET_seize` unusable by construction.
-**TASK A1 CHANGED THAT HALF**: `WSC.K_seize = 3800` is published, restated over
+**THAT HALF HAS CHANGED**: `WSC.K_seize = 3800` is published, restated over
 `Runs.seizeRun` (no prep, so the cost wall does not apply), and
 `WSC.NonVacuity.seizeNonVacuous_at_3800` proves its non-vacuity hypothesis from
 SHAPE S1's K = 3004 witness. So `WSC.LR_BUDGET_seize` is now applicable in
@@ -938,7 +938,7 @@ trigger halts within the PUBLISHED per-validator CEK step bound of
 `WSC/Honest.lean` (`K_base = 600`, `K_mint = 900`, `K_global = 4400`), whichever
 purpose it is invoked under.
 
-TASK U2 NOTE — the global clause was WIDENED. It used to read
+NOTE — the global clause was WIDENED. It used to read
 `nodeStepsGlobal … ≤ 1600`, which EXCLUDED every transaction the P1 containment
 theorems talk about (their witnesses cost 2,603 / 3,150 / 3,572 CEK steps, and the
 containment-carrying off-chain goldens 3,262 / 3,726). Widening it weakens a
@@ -948,15 +948,15 @@ The minting clause is still `K_mint = 900` and is still TOO TIGHT for P4's
 `Local`/`DelegateTransfer`/`DelegateSeize` arms (K = 1,681 / 1,257 / 1,466) —
 §10.5.
 
-TASK A1 NOTE — WHAT IS NOW AVAILABLE AND DELIBERATELY NOT TAKEN. The minting
+NOTE — WHAT IS NOW AVAILABLE AND DELIBERATELY NOT TAKEN. The minting
 clause could be widened to `WSC.K_mint_custody = 2500`: the bridge exists there
 (`WSC.LR_BUDGET_minting` is `K`-parametric over `Runs.mintingRun K`) and its
 non-vacuity hypothesis is proved (`WSC.NonVacuity.mintingNonVacuous_at_2500`,
-SHAPE L1, K = 1681). Before A1 it could NOT be widened, for lack of any term at
-2500 — no unshaped `#prep_uplc` there is affordable. Widening it ADMITS more
+SHAPE L1, K = 1681). It could not be widened before the run-form restatement,
+for lack of any term at 2500 — no unshaped `#prep_uplc` there is affordable. Widening it ADMITS more
 transactions into `HonestTx`, i.e. STRENGTHENS `preservation`/`top_claim` and
 correspondingly HARDENS the open `LeafSet` fields; that is a change to the
-composition's core transaction class and is not part of A1.
+composition's core transaction class, and is deliberately out of scope here.
 
 THERE IS NO SEIZE CLAUSE. Deliberate, and the reason has changed: `WSC.K_seize`
 now EXISTS (3800, non-vacuity proved), but nothing here consumes it and
@@ -992,28 +992,28 @@ library's budget bridges stop being usable:
 
 * for the BASE validator the bridge works today, so §7 does that plumbing itself
   (`p3_lifted`) and P3 is NOT a `LeafSet` field;
-* for MINTING the bridge NOW EXISTS at `K_mint = 900`: task U2 repointed
-  `WSC.LR_BUDGET_minting` from the budget-600 `appliedMinting.prop` (machine-checked
+* for MINTING the bridge NOW EXISTS at `K_mint = 900`: `WSC.LR_BUDGET_minting`
+  was repointed from the budget-600 `appliedMinting.prop` (machine-checked
   vacuous, `WSC.minting600_is_vacuous`) to `appliedMinting900.prop`, and DISCHARGED
-  its non-vacuity hypothesis (`mintingNonVacuous`, §7). **TASK A1** additionally
-  makes it available at `WSC.K_mint_custody = 2500`, which is what P4's three
+  its non-vacuity hypothesis (`mintingNonVacuous`, §7). It is additionally
+  available at `WSC.K_mint_custody = 2500`, which is what P4's three
   non-burn arms need (§9.5a′, §10.5);
-* for GLOBAL, task U2 made `WSC.LR_BUDGET_global` PREP-PARAMETRIC, removing the old
+* for GLOBAL, `WSC.LR_BUDGET_global` was first made PREP-PARAMETRIC, removing the old
   defect — it used to name the budget-600 `appliedGlobal.prop` while quoting
-  `K_global`. **TASK A1 replaced that with `K`-parametricity over
+  `K_global`. **That was then replaced by `K`-parametricity over
   `Runs.globalRun K`**, deleted the `GlobalPreppedAt` side condition, and DISCHARGED
   `WSC.GlobalNonVacuous` at all three global budgets (§9.5b). §7 still does no
   global budget plumbing, because what a shaped leaf needs beyond the bridge is the
   SHAPE BRIDGE (§9.4) and shape coverage;
-* for SEIZE, **TASK A1** published `WSC.K_seize = 3800`, restated
-  `WSC.LR_BUDGET_seize` over `Runs.seizeRun K` and proved its non-vacuity, so a
+* for SEIZE, `WSC.K_seize = 3800` is published, `WSC.LR_BUDGET_seize` restated
+  over `Runs.seizeRun K` and its non-vacuity proved, so a
   bridge now exists; this file still routes the seize leaf through
   `LR_SEIZE_HALTS`, because `WithinBudget` has no seize clause.
 
 Putting the trigger at `NodeAccepts*` therefore keeps §7's proof honest: it
 consumes no bridge that does not exist. -/
 
-/-! ### §6.1 THE THREE EXTRA HYPOTHESES TASK A2 ADDED TO `p1` / `p2` / `p4`
+/-! ### §6.1 THE THREE EXTRA HYPOTHESES ON `p1` / `p2` / `p4`
 
 Each is **already in scope at every use site inside `§7`**, so adding it costs the
 reduction nothing (`nonEscape_of_registered`'s proof passes a term it already had)
@@ -1053,12 +1053,12 @@ structure LeafSet (hp : WSC.HonestParams) (Shape : ScriptContext → Prop) : Pro
   symbolic context: `Undetermined` after 3,208 s) — plus the minting budget
   bridge.
 
-  **CORRECTED (task U3 audit, 2026-07-25).** The sentence that used to stand here
+  **CORRECTED.** The sentence that used to stand here
   — "arm 4 only is PROVED-SHAPED … Arms 1-3 need K ≥ 1,257/1,681 and no shape has
-  been written" — was already stale when it was written: task V3 landed all three
-  remaining arms shape by shape, and §10.3's `p4_disjuncts_of_custody` (below) is
-  what turns them into this field. Current state, ALL verified by the U3
-  clean-room rebuild: arm 4 at SHAPES M1/M2 @900 (`WSC.P4_burnonly_arm_shaped`,
+  been written" — was already stale when it was written: all three remaining arms
+  landed shape by shape, and §10.3's `p4_disjuncts_of_custody` (below) is
+  what turns them into this field. Current state, ALL verified by a clean-room
+  rebuild: arm 4 at SHAPES M1/M2 @900 (`WSC.P4_burnonly_arm_shaped`,
   `WSC.P4_burn_only_shapedIdx`), arm 1 at SHAPES L1/**L2R** @2500
   (`WSC.P4_disjunction_at_L1`, `WSC.P4_local_noEscape_RIdx`), arm 2 at SHAPE
   DT1 @2500 (`WSC.P4_disjunction_at_DT1`), arm 3 at SHAPE DS1 @2500
@@ -1106,12 +1106,12 @@ structure LeafSet (hp : WSC.HonestParams) (Shape : ScriptContext → Prop) : Pro
   on the requirement side (that IS Member self-penalization), and for burns the
   signed form is the one that is true (`WSC/Props/P1_Transfer.lean`, FINDING).
 
-  **CORRECTED (task U3 audit, 2026-07-25).** Two claims that used to stand here
+  **CORRECTED.** Two claims that used to stand here
   are withdrawn.
 
   1. It said "DISCHARGED BY: `WSC.Model.P1_bytecode` — MODEL+AXIOM
      (`WSC.Model.globalModel_faithful`)". That was already only the WEAKER of two
-     routes at U3, and at **task R1 it ceased to be a route at all**: the axiom is
+     routes, and it has since **ceased to be a route at all**: the axiom is
      FALSE (`WSC/Model/GlobalModelRefuted.lean`) and both it and `P1_bytecode`
      were DELETED. P1 is proved AT UPLC against the compiled bytecode, with NO
      faithfulness axiom, over four shapes at budget 4400 —
@@ -1238,7 +1238,7 @@ theorem baseNonVacuous : WSC.BaseNonVacuous WSC.K_base :=
 theorem.**
 
 `WSC.MintingNonVacuous` used to name the budget-600 `appliedMinting.prop`, whose
-negation is machine-checked (`WSC.minting600_is_vacuous`); task U2 repointed it at
+negation is machine-checked (`WSC.minting600_is_vacuous`); the axiom was repointed at
 `appliedMinting900.prop`, the prep every P4/P4a theorem lives on, and this is the
 witness that discharges it:
 
@@ -1353,7 +1353,7 @@ theorem p3_lifted (hp : WSC.HonestParams) (ctx : ScriptContext) (t : TxInInfo)
 
 This is the ONE thing wsc-poc PR #112 forced into the composition's statement:
 the post-#112 base validator indexes into `txInfoWdrl` instead of scanning it,
-and a symbolic index into a symbolic-length list does not close (task N3's
+and a symbolic index into a symbolic-length list does not close (the
 measurement table, `WSC/Props/P3_BaseWdrl.lean` header).  It is a statement about
 the SHAPE, in ground-truth ledger vocabulary, discharged by `rfl` at both classes
 the library composes over — but it is carried explicitly rather than folded into
@@ -1548,7 +1548,7 @@ theorem coveringIn_of_coveringRaw (hp : WSC.HonestParams) (ctx : ScriptContext)
           exact Option.isSome_iff_exists.mp this))
       h
 
-/-- **WHAT §7 AND ITEM 3 OF TASK U2 ASK FOR: the leaves' raw premise, supplied by
+/-- **THE LEAVES' RAW PREMISE, supplied by
 the PROVED bridge.** A policy registered in the pre-state ledger cannot be
 exempted, and the exemption is unavailable in the RAW form the leaves state it —
 no explicit `coveringNodeExists … = false` hypothesis is needed anywhere.
@@ -1733,7 +1733,7 @@ theorem preservation (hp : WSC.HonestParams) (Shape : ScriptContext → Prop)
 /-! # §8 The reachable trace and the top claim -/
 
 /-- Ledger states reachable by a trace of in-scope honest transactions from a
-genesis state. `Shape` restricts every step (ADDENDUM E1 / task Z2): the trace
+genesis state. `Shape` restricts every step (ADDENDUM E1): the trace
 class is exactly as narrow as the narrowest leaf discharge. -/
 inductive Reachable (hp : WSC.HonestParams) (Shape : ScriptContext → Prop) :
     Ledger → Prop
@@ -1802,7 +1802,7 @@ slot at every UTxO whose payment credential is not `hp.progLogicCred`.
    obligations, and here is where each one stands".
 2. **BOUNDED TRANSACTIONS (ADDENDUM E1).** Every step carries `WithinBudget`: the
    published CEK step bounds `K_base = 600`, `K_mint = 900`, `K_global = 4400`
-   (task U2 republished `K_global` from 1600; the minting clause is still 900 and
+   (`K_global` was republished from 1600; the minting clause is still 900 and
    is still too tight for P4's three non-burn arms — §10.5). Nothing here covers
    unboundedly large transactions. There is no `K_seize`.
 3. **SHAPE RESTRICTIONS.** Every step carries `Shape`. Instantiating a
@@ -1825,8 +1825,8 @@ slot at every UTxO whose payment credential is not `hp.progLogicCred`.
    `lr_registration_source`, `LR_BALANCE_SLOT`, `ts_minting_identity_L`),
    `ts_genesis`, `NONNEG_L`, `DIRWF_L`, and the `WSC/Honest.lean` set. Of these
    `LR_BALANCE_SLOT` is the only one that is a CONSEQUENCE of an existing axiom
-   (`WSC.LR7` / `isBalanced`) rather than a primitive ledger fact, and task U2 wrote
-   that derivation: `LR_BALANCE_SLOT_of_valueAlgebra` proves it from `WSC.LR7` plus
+   (`WSC.LR7` / `isBalanced`) rather than a primitive ledger fact, and that
+   derivation is written down: `LR_BALANCE_SLOT_of_valueAlgebra` proves it from `WSC.LR7` plus
    two `CardanoLedgerApi`-only residues (`ValueAlgebra`, `LedgerCanon`). The axiom
    is retained only until those are instantiated — §9.5c.
 7. **`cs ≠ adaSymbol`** is built into `I`; see `I`'s FINDING for why omitting it
@@ -2118,7 +2118,7 @@ The SECOND of those is now DISCHARGEABLE — the axiom is restated over
 (`ShapeBridge.bridge_{T1,T2,T6,T7}`, Tier B) and shape COVERAGE, which is the
 harder half and is untouched.
 Vocabulary: CLOSED (§10.1, §7.1). `Shape` must be
-"`ctx` is an instance of T1, T2, T6 or T7", and — new since task U2 —
+"`ctx` is an instance of T1, T2, T6 or T7", and —
 `WithinBudget`'s global clause no longer excludes those transactions, because
 `WSC.K_global` was republished at 4400.
 
@@ -2127,11 +2127,11 @@ Vocabulary: CLOSED (§10.1, §7.1). `Shape` must be
 at four PAIRWISE DISJOINT shapes (L1 @2500 K=1681, DT1 @2500 K=1257, DS1 @2500
 K=1466, M1/M2 @900 K=784), so the field's `Shape` must be their disjunction and
 there is no single theorem over a symbolic redeemer tag
-(`docs/METHOD.md` §2); (b) a MINTING BUDGET BRIDGE AT 2500 — task U2
+(`docs/METHOD.md` §2); (b) a MINTING BUDGET BRIDGE AT 2500 — the axiom
 repointed `WSC.LR_BUDGET_minting` from the vacuous 600 prep to `appliedMinting900`
 and DISCHARGED its non-vacuity, but 900 does not cover K = 1,257/1,466/1,681, so
 the three non-burn arms need a bridge at the 2500 prep and `WithinBudget`'s
-`K_mint` clause raised to match — **TASK A1 supplies the BRIDGE half**
+`K_mint` clause raised to match — **the BRIDGE half now exists**
 (`WSC.LR_BUDGET_minting` at `WSC.K_mint_custody = 2500`, non-vacuity proved by
 `WSC.NonVacuity.mintingNonVacuous_at_2500`); the `WithinBudget` clause is
 deliberately NOT raised (§5); (c) the SHAPE BRIDGE.
@@ -2419,8 +2419,9 @@ theorem no_escape_on_contained_class (hp : WSC.HonestParams) (hdep : WSC.Deploye
 
 /-! ## §11.5 THE CLASS IS INHABITED, and not only by trivial transactions
 
-Task A2's brief: *"Do not fabricate a Shape so narrow it is uninhabited — if you
-restrict, prove the class is INHABITED (exhibit a concrete transaction in it)."*
+The bar this section answers: do not fabricate a `Shape` so narrow it is
+uninhabited — if you restrict, prove the class is INHABITED, by exhibiting a
+concrete transaction in it.
 
 `WSC.OnChain` is an opaque axiom, so no Lean term can prove a context is on-chain —
 that is true of every witness in this library. What IS provable, and is proved
@@ -2515,7 +2516,7 @@ theorem contained_witness_moves_tokens (base : Credential) :
 
 /-! ## §11.6 The variant that assumes ONLY `nopre`
 
-Task A2's fallback instruction, taken as an additional deliverable rather than an
+A weaker variant, kept as an additional deliverable rather than an
 alternative: this drops the `NoRegistration` clause — so DIRECTORY INSERTS ARE BACK
 IN THE CLASS — and carries `LeafSet.nopre` as the single remaining hypothesis. A
 reader can therefore see exactly how much of the claim rests on the one field the
@@ -2563,8 +2564,8 @@ proved anywhere.
 | `covering_excludes_registeredIn` + `covering_node_excludes_registration` (`WSC/Honest.lean`) | **PROVED** — ADDENDUM E3's bridge, now a theorem; conjunct (iv) added to `DirWF` |
 | `covering_excludes_ledger_registration` (this file) | **PROVED** from `DIRWF_L` |
 | `mintOf_nonpos_of_not_mintPos`, `nonEscape_of_noEscape`, `valueOf_zero_of_not_hasCS`, the sum lemmas | **PROVED**, ordinary Lean |
-| `baseNonVacuous` (`WSC.BaseNonVacuous K_base`) | **PROVED** from `WSC.P3Witness`; after task A1 by `exec_accepts` (`native_decide`), so **no `sorryAx`** |
-| `mintingNonVacuous` (`WSC.MintingNonVacuous K_mint`) | **PROVED** (U2) from `WSC.P4Witness`; after A1 by `exec_accepts_at_900` (`native_decide`) instead of `blaster` on `appliedMinting900.prop`, so **no `sorryAx`** |
+| `baseNonVacuous` (`WSC.BaseNonVacuous K_base`) | **PROVED** from `WSC.P3Witness`, by `exec_accepts` (`native_decide`), so **no `sorryAx`** |
+| `mintingNonVacuous` (`WSC.MintingNonVacuous K_mint`) | **PROVED** from `WSC.P4Witness`; after A1 by `exec_accepts_at_900` (`native_decide`) instead of `blaster` on `appliedMinting900.prop`, so **no `sorryAx`** |
 | `WSC.MintingNonVacuous K_mint_custody` (2500) | **PROVED** — `WSC.NonVacuity.mintingNonVacuous_at_2500`, SHAPE L1, K = 1681 |
 | `WSC.GlobalNonVacuous` at 1600 / 3300 / 4400 | **PROVED** — `WSC.NonVacuity.globalNonVacuous_at_{1600,3300,4400}` from SHAPES G1 / G6 / T1 (K = 1541 / 2837 / 2603). Closes audit **F7**; was STILL-OPEN at every budget |
 | `WSC.SeizeNonVacuous K_seize` (3800) | **PROVED** — `WSC.NonVacuity.seizeNonVacuous_at_3800`, SHAPE S1, K = 3004. Was recorded MEASURED FALSE at every affordable prep budget |
@@ -2581,10 +2582,10 @@ proved anywhere.
 
 ## §9.2 The four leaf hypotheses
 
-**READ THIS BEFORE THE FOUR ENTRIES BELOW — TASK A2 (2026-07-25).** Every entry
-below assesses a field against the SHAPED leaves, i.e. it presumes the missing work
-is per-field plumbing at `Shape :=` "an instance of SHAPE T1 / L1 / M1 / S1". A2's
-finding is that this presumption is wrong: **each of those classes is EMPTY as a
+**READ THIS BEFORE THE FOUR ENTRIES BELOW.** Every entry below assesses a field
+against the SHAPED leaves, i.e. it presumes the missing work is per-field plumbing
+at `Shape :=` "an instance of SHAPE T1 / L1 / M1 / S1". The realizability finding
+is that this presumption is wrong: **each of those classes is EMPTY as a
 class of ledger transactions** (`WSC/Props/Shaped/ShapeRealizability.lean`; for
 SHAPE T1 provably so from `WSC.LR_SPEND_RUNS_VALIDATOR` + `WSC.LR_CTX` alone, with
 no new assumption and no `sorryAx`), because a tractable prep bakes a one-entry
@@ -2612,9 +2613,9 @@ instantiated at `Shape :=` that shape's predicate — a one-line change here.
 
 **`LeafSet.p1` — STILL-OPEN (and MODEL+AXIOM even when it lands).**
 ⚠️ **THIS PARAGRAPH IS A HISTORICAL RECORD AND IS SUPERSEDED TWICE OVER.** First
-by task V1 (P1 IS reachable at UPLC, over shapes, at budget 4400 — see the
-CORRECTED note in §6 `LeafSet.p1` and §10.2's
-`leafP1_of_shapedGlobalContainment`); then, which DELETED
+by the shaped route (P1 IS reachable at UPLC, over shapes, at budget 4400 — see
+the CORRECTED note in §6 `LeafSet.p1` and §10.2's
+`leafP1_of_shapedGlobalContainment`); then by the retraction, which DELETED
 `WSC.Model.P1_bytecode` and `WSC.Model.globalModel_faithful` because that axiom is
 FALSE (`WSC/Model/GlobalModelRefuted.lean`). Read on for what it said, not for
 what is true. — P1 was recorded NOT-REACHABLE-AT-UPLC (containment-carrying accepts
@@ -2631,7 +2632,7 @@ P6 is folded in: the SIGNED `Contain` already carries Member self-penalization, 
 the self-penalization CORE is **PROVED** on the model
 (`WSC.Model.mintWalk_sublist`, `mintWalk_member_retains`).
 
-**UPDATE (task V1 landed at CLAB `bdbbb33`, after this file was written).**
+**UPDATE (the shaped P1 route landed after this file was written).**
 `WSC/Props/Shaped/P1Shaped.lean` proves P1 in the SIGNED form
 **at UPLC, `✅ Valid` at budget 4400, over SHAPES T1/T2/T6/T7, with NO faithfulness
 axiom** (`#print axioms` = `[propext, sorryAx, Classical.choice, Quot.sound]`). That
@@ -2669,9 +2670,9 @@ glossed:
    `ShapedGlobalContainment` (§10.2).
 
 **`LeafSet.p2` — STILL-OPEN in half, MODEL+AXIOM in the other.**
-⚠️ **HISTORICAL RECORD, SUPERSEDED.** Task R1 DELETED `WSC.P2.P2a_bytecode` and
+⚠️ **HISTORICAL RECORD, SUPERSEDED.** The retraction DELETED `WSC.P2.P2a_bytecode` and
 `WSC.P2.P2b_bytecode` together with the false axiom
-`WSC.SeizeModel.seizeModel_faithful`; task N5 had already proved BOTH conjuncts
+`WSC.SeizeModel.seizeModel_faithful`; BOTH conjuncts had already been proved
 against the compiled `programmableSeize` over SHAPE S1R
 (`WSC/Props/Shaped/P2ShapedR.lean`), which is what
 `RealizableLeavesS1R.lean` instantiates `p2` from. As written: seized policy —
@@ -2719,7 +2720,7 @@ the form "the composition is discharged by the shaped leaves" must carry it.
 (`WSC.P5ShapedWitness.exec_accepts_at_1600_unshaped` is empirical evidence for one
 concrete instance, not the general statement.)
 
-## §9.5 THE THREE HYGIENE REPAIRS — STATUS AFTER TASK U2
+## §9.5 THE THREE HYGIENE REPAIRS — CURRENT STATUS
 
 **§9.5a MINTING BRIDGE — REPAIRED.** `WSC.LR_BUDGET_minting` and
 `WSC.MintingNonVacuous` used to be stated over `appliedMinting.prop` — the
@@ -2731,7 +2732,7 @@ non-vacuity hypothesis is DISCHARGED as the theorem `mintingNonVacuous` (§7). T
 bridge is therefore USABLE for the first time. It still does not cover P4's three
 non-burn arms (K = 1,257 / 1,466 / 1,681 > 900) — §10.5.
 
-**§9.5a′ — TASK A1: the 2500 minting bridge now EXISTS.** `WSC.LR_BUDGET_minting`
+**§9.5a′ — the 2500 minting bridge now EXISTS.** `WSC.LR_BUDGET_minting`
 is restated over `Runs.mintingRun K` (`WSC/Runs.lean`) and is `K`-parametric, so it
 holds at `WSC.K_mint_custody = 2500` — the budget P4's `Local`/`DelegateTransfer`/
 `DelegateSeize` shaped modules actually prep at — with its non-vacuity hypothesis
@@ -2829,7 +2830,7 @@ Read the build log. Expected:
   `<model>_faithful` axiom appears — the source-model route enters only when a
   `LeafSet` field is instantiated.
 
-TASK U2 CHANGES TO THE CENSUS, before/after:
+FIRST ROUND OF CHANGES TO THE CENSUS, before/after:
 
 * **NO axiom was added to `top_claim`'s list and none was removed.** The
   hygiene repairs are all inside axioms `top_claim` does not reach
@@ -2837,7 +2838,7 @@ TASK U2 CHANGES TO THE CENSUS, before/after:
   new theorems.
 * `WSC.GlobalPreppedAt` was a NEW abstract declaration in `WSC/Honest.lean`
   (§9.5b). It did NOT appear in `top_claim`'s list, because nothing in §7 uses the
-  global budget bridge. **TASK A1 DELETED IT** (§9.5b), so `WSC/Honest.lean`'s
+  global budget bridge. **IT HAS SINCE BEEN DELETED** (§9.5b), so `WSC/Honest.lean`'s
   `axiom` count goes **38 → 37** and the library's **51 → 50**, measured by
   `grep -c '^axiom '`. (That grep once over-counted by matching prose lines inside
   docstrings that begin with the word "axiom"; the anchored form CI runs is the one
@@ -2846,12 +2847,12 @@ TASK U2 CHANGES TO THE CENSUS, before/after:
 * `mintingNonVacuous` (§7) adds `Lean.ofReduceBool` / `Lean.trustCompiler`
   (`native_decide` on `P4Witness.ctx_valid`) — the same two `baseNonVacuous`
   already contributes. It used to add `sorryAx` as well (`blaster`'s `admit` on
-  `appliedMinting900.prop`); **after task A1 neither `baseNonVacuous` nor
+  `appliedMinting900.prop`); **after the run-form restatement neither `baseNonVacuous` nor
   `mintingNonVacuous` carries `sorryAx`**, because the accept component is now a
   `native_decide` witness on the `Runs.XRun K` term the predicate names. Neither is
   reached by `top_claim`.
 
-TASK A1 CHANGES TO THE CENSUS, before/after — **`top_claim`'s 26 project axioms are
+SECOND ROUND OF CHANGES TO THE CENSUS, before/after — **`top_claim`'s 26 project axioms are
 UNCHANGED, verified by the `#print axioms` output below.** What moved:
 
 * `WSC.LR_BUDGET_base` is still in the list, and still an axiom. Its STATEMENT
@@ -2921,7 +2922,7 @@ Three observations that belong in any published summary:
 #print axioms WSC.Composition.preservation
 #print axioms WSC.Composition.top_claim
 #print axioms WSC.Composition.no_programmable_tokens_outside_mini_ledger
--- task A2, §11: the CONSTRUCTED `LeafSet` and the top claim with no `LeafSet`
+-- §11: the CONSTRUCTED `LeafSet` and the top claim with no `LeafSet`
 -- hypothesis.  `containedLeaves` must show NO `sorryAx`; the two instantiated
 -- theorems must show exactly `top_claim`'s list (audit F1 / §11.4 claim 3).
 #print axioms WSC.Composition.noEscape_of_inertOffBase

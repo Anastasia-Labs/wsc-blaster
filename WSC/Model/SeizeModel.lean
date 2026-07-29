@@ -9,7 +9,7 @@ the cheapest accepting seize run costs **2,570 CEK steps**
 did not finish in 77 min and at 9,000 not in 62 min (§5.1/§5.2), and the two
 vacuity probes that DID complete (budgets 600 and 1,000) returned `Valid` for
 "no accepting context exists" — i.e. every P2 theorem statable today at UPLC is
-provably vacuous.  Independently, task Y1 established that the wall is Z3
+provably vacuous.  Independently, it was established that the wall is Z3
 SEARCH rather than prep: at or above the minimal-accepting step count every
 bytecode obligation is `Undetermined` even with 3,300 s of solver time.  So the
 only route to a NON-VACUOUS P2 **at the time this file was written** was to model

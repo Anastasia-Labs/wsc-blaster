@@ -21,7 +21,7 @@ rather than by inspection: SHAPE S1R reuses `seizeShapedIn0`, `seizeShapedIn1`,
 `WSC/Shaped/SeizeShaped.lean`. Same flat, same budget 3800, same postconditions.
 
 ════════════════════════════════════════════════════════════════════════════
-WHICH STRUCTURAL FACTS THE PROOF CONSUMES — task C2 asks this explicitly
+WHICH STRUCTURAL FACTS THE PROOF CONSUMES — the re-cut bar asks this explicitly
 ════════════════════════════════════════════════════════════════════════════
 P2b (containment of the seized delta) is **FALSE in general on the source model**:
 `WSC/Props/P2_Seize.lean` §5 records two machine-checked counterexamples to
