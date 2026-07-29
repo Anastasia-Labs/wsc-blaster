@@ -2609,7 +2609,7 @@ shape has been written for them; since shaped `#prep_uplc` is essentially
 budget-independent (1.2 s at 1,700) this is unwritten work, not a wall.
 ALSO REQUIRED even for arm 4: the minting budget bridge (§9.5) and the SHAPE
 BRIDGE (§9.4).
-*What V1/V2/V3 would discharge*: a shaped `Local`-arm theorem plus shaped
+*What the shaped P4 arms discharge*: a shaped `Local`-arm theorem plus shaped
 `DelegateTransfer`/`DelegateSeize` arms at K≈1,300/1,700 would let `p4` be
 instantiated at `Shape :=` that shape's predicate — a one-line change here.
 
