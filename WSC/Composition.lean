@@ -820,7 +820,8 @@ def LedgerCanon : Prop :=
     (∀ o ∈ ctx.scriptContextTxInfo.txInfoOutputs, CanonV o.txOutValue) ∧
     CanonV ctx.scriptContextTxInfo.txInfoMint
 
-/-- **`LR_BALANCE_SLOT`, PROVED from `WSC.LR7` + `ValueAlgebra` + `LedgerCanon`.** This is the derivation §9.5 asked for, complete except for the two
+/-- **`LR_BALANCE_SLOT`, PROVED from `WSC.LR7` + `ValueAlgebra` + `LedgerCanon`.**
+This is the derivation §9.5 asked for, complete except for the two
 residues, which are stated in §3.5/above and contain no ledger content.
 
 THE DERIVATION, in full:

@@ -346,7 +346,8 @@ def rangeT8R : ShapeClass := fun ctx =>
       key next tlsH ilsH gsCS w0 w1 w2 a0 a1 a2 rBase rTls rOwn fee
       = ctx
 
-/-- The range of shape builder `p1BCShapedCtx` — **SHAPE T3R**, 44 free leaves. The one shape in the family whose expected value carries TWO token
+/-- The range of shape builder `p1BCShapedCtx` — **SHAPE T3R**, 44 free leaves.
+The one shape in the family whose expected value carries TWO token
 names, so it is the one whose containment runs `checkWholesaleThenBuiltin`
 (PATHS B/C) rather than the single-asset scan. Certified inhabitant:
 `P1BCShapedWitness.ctxB`, via `WSC.t3R_realizable`. -/
@@ -364,7 +365,8 @@ def rangeT3R : ShapeClass := fun ctx =>
       w0 w1 a0 a1 rBase rTls fee
       = ctx
 
-/-- The range of shape builder `p1AggRCtx` — **SHAPE T4R**, 42 free leaves. Two mini-ledger inputs, so `pvalueFromCred` enters its PHASE 3
+/-- The range of shape builder `p1AggRCtx` — **SHAPE T4R**, 42 free leaves.
+Two mini-ledger inputs, so `pvalueFromCred` enters its PHASE 3
 builtin accumulation. Certified inhabitant: `P1BCShapedWitness.ctxAgg`, via
 `WSC.t4R_realizable`. Note this is the only shape in the family with THREE
 inputs, so it is also the one that makes the `SizeBound` `mIn` dimension bite. -/

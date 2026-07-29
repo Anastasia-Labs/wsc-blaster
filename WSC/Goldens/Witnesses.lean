@@ -1,5 +1,6 @@
 /-
-WSC/Goldens/Witnesses.lean — REAL-SUITE positive witnesses (ADDENDUM E9 "boundary witnesses", upgrade of P3's bootstrap witness).
+WSC/Goldens/Witnesses.lean — REAL-SUITE positive witnesses
+(ADDENDUM E9 "boundary witnesses", upgrade of P3's bootstrap witness).
 
 `WSC/Props/P3_Base.lean` proves its non-vacuity with a HAND-CONSTRUCTED
 accepting context (`P3Witness`, now relabelled BOOTSTRAP there).  This module

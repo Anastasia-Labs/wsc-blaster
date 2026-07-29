@@ -63,7 +63,8 @@ Restating the shaped P-theorems the same way would delete `PropExecFaithful` fro
 this library entirely.  That is real proving work (14 theorem groups + 14 vacuity
 probes, each needing re-measurement), and it is NOT claimed here.
 
-PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`; `prog.script` is the same projection `#prep_uplc` uses
+PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`;
+`prog.script` is the same projection `#prep_uplc` uses
 (`mkProj PlutusScript 1`, `PlutusCore/UPLC/PreProcess.lean:148`), which is why the
 `exec_*` theorems are `rfl`.
 -/
