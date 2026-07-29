@@ -54,7 +54,7 @@ THE FOUR ENTRIES, AND WHY EACH IS FORCED
    the node datum's `ilsH`. A script withdrawal the validator itself demands, so
    its redeemer entry is not optional.
 
-Both `Rewarding` credentials must therefore stay SCRIPT credentials: the task's
+Both `Rewarding` credentials must therefore stay SCRIPT credentials: the rule
 "pubkey wherever the validator does not dereference a script" has no room here.
 
 `spRed`, `mtRed` and `ilRed` — the base validator's, the mint policy's and the

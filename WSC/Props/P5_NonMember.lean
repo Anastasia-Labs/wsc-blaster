@@ -399,7 +399,7 @@ READ THE "OBLIGATION STATUS" BLOCK IN THE MODULE HEADER FIRST. The bytecode
 obligation below is STATED, not discharged: `#blaster` did not return a verdict
 on it within 87 minutes. Nothing in this section asserts that the property
 holds; the only `theorem`s here are the pure-Lean REDUCTIONS between the three
-postcondition strengths (i)/(ii)/(iii) of the task's weakening ladder, which are
+postcondition strengths (i)/(ii)/(iii) of the weakening ladder below, which are
 proved unconditionally and are what a future discharge would be plugged into. -/
 
 open P5
@@ -415,7 +415,7 @@ input at `nodeIdx` really is authenticated as a directory node of the policy
 The two conclusions are, verbatim, the three `pand'List` conditions of the
 `PNonMember` branch (ProgrammableLogicBase.hs:1009-1011): `dirNodeAuthH` is
 `phasCSH`, `coversCS` is `nodeKey #< currCS` ∧ `currCS #< nodeNext`. Together
-they are the task's strength (ii) + (iii); `P5_exists_of_indexed` below turns
+they are strengths (ii) + (iii) of that ladder; `P5_exists_of_indexed` below turns
 them into strength (i), ADDENDUM E3's ∃-form, so (ii)+(iii) ⟹ (i) is a THEOREM
 here, not a hand-wave — the only thing (i) needs beyond them is the index
 witness, discharged by `nthFrom_mem`.

@@ -10,7 +10,7 @@ theorems would be partly vacuous in practice.  This module evaluates the
 predicate on all 13 REAL goldens and records the outcome as theorems, so the
 audit table in `docs/METHOD.md` §7 cannot drift from the code.
 
-HEADLINE (stated loudly, per the task's instruction not to paper over a FALSE):
+HEADLINE (stated loudly rather than papered over):
 **all 13 goldens FAIL their matching `validXContext`.**  Every failure is
 localised to a named conjunct below.  They fall into FIVE classes, and — this is
 the part that matters — they do not all point the same way.

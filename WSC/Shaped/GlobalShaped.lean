@@ -54,8 +54,8 @@ prep):
   `ownerWdrlIdxs` third and empty) — the two list-index fields of
   the redeemer are CONCRETE (`paramsRefIdx = 0`, the `NonMember` node index
   `= 1`): these are self-validating hints, re-checked by `pcheckedDrop`/`phead`
-  plus the branch conditions, and they are exactly the fields the task's shaping
-  doctrine permits to fix;
+  plus the branch conditions, and they are exactly the fields the shaping
+  discipline of `docs/METHOD.md` permits to fix;
 * the three `TxOutRef`s are `⟨"",0⟩` (input), `⟨"",1⟩` and `⟨"",2⟩` (reference
   inputs, in that order), the transaction id is `""`, and the validity interval
   is the finite closed `[0,1]`. None of these is read by this validator.

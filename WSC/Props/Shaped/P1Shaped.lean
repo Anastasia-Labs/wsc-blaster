@@ -774,7 +774,7 @@ quantities and PATH A's accumulate-scan has to add them up — including its EAR
 EXIT (`currentQty #>= requiredQty`, tested before the list is destructured at
 :605-607), which is where an under-count would hide.
 
-WHY NOT TWO MINI-LEDGER INPUTS (the task's preferred growth step): two
+WHY NOT TWO MINI-LEDGER INPUTS (the natural growth step): two
 contributing inputs put `pvalueFromCred` into PHASE 3, whose accumulator is the
 CIP-153 builtin `punionValue`, and `#prep_uplc` then emits a kernel-ill-typed
 term. Measured and reproducible — see the module header's Bound 2b note; the
