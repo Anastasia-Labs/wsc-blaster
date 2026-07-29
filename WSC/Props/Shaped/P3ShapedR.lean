@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P3ShapedR.lean — **P3, THE KEYSTONE, RE-PROVED AGAINST THE
-POST-#112 BASE VALIDATOR** over SHAPES B1RG / B1RS.
+POST-#112 BASE VALIDATOR** over SHAPES B1RG / B1RS (task N3).
 
 P3 in plain English, unchanged in meaning by PR #112: *you cannot spend a
 mini-ledger UTxO unless the global (transfer) or seize validator runs in the
@@ -14,7 +14,7 @@ BEFORE / AFTER — the honest summary
 |---|---|---|
 | validator route | `pfix` SCAN of `txInfoWdrl` for either parameter | reads the redeemer: constructor TAG picks the arm, `Integer` field INDEXES the credential-sorted withdrawal map, one equality check |
 | P3 statement | `∀ ctx, validSpendingContext ctx → accept → cred ∈ wdrl ∨ cred ∈ wdrl` | same postcondition, quantified over SHAPE B1RG / B1RS leaves — and proved in a SHARPER per-arm form (§1), the disjunction being derived |
-| P3 proof route | UNSHAPED, fully symbolic `ScriptContext`, the only property in this library that needed no coverage argument | **SHAPED** — the unshaped goal no longer closes (measurement below) |
+| P3 proof route | UNSHAPED, fully symbolic `ScriptContext`, the only property in the campaign that needed no coverage argument | **SHAPED** — the unshaped goal no longer closes (measurement below) |
 | K (accepting) | 208 (bootstrap ctx) / 208 (golden) | **194** (both bootstraps) / **194** (golden, N2) |
 
 **THE MEASUREMENT, because this is a REGRESSION and it must not be silent.**
@@ -103,7 +103,7 @@ constructor tag selects exactly one of the two parameters. So each arm is
 proved in the sharper, per-credential form and the disjunction is DERIVED from
 it in pure Lean (`Or.inl` / `Or.inr`, kernel-checked, no second solver call).
 
-Two consequences worth stating: this library gets a strictly stronger fact than
+Two consequences worth stating: the campaign gets a strictly stronger fact than
 it had; and §2's mutation controls can now check that the tag really does select
 the arm, which is a sharpness test the pre-#112 statement could not express. -/
 
@@ -127,7 +127,7 @@ theorem P3_B1RG_forces_globalCred :
 /-- **SHAPE B1RS (`SpendViaSeize`) forces the SEIZE parameter, specifically.**
 
 This arm is worth having on its own: NO GOLDEN VECTOR exercises `SpendViaSeize`
-(`WSC/goldens/MANIFEST.md` records that gap explicitly — tag 1 is pinned only negatively
+(task N2 §5 records that gap explicitly — tag 1 is pinned only negatively
 there), so this theorem and the `B1RS` witness in §3 are the only positive
 evidence in the library about the seize arm of the new base redeemer. -/
 theorem P3_B1RS_forces_seizeCred :
@@ -204,7 +204,7 @@ NOTE (ADDENDUM E9, binding): the negative controls are satisfied by
 budget-`Error` as well, so they cannot detect the bound. The vacuity probes —
 **at these terms and these shapes**, not at some other prep — plus the concrete
 `native_decide` witnesses of §3 are what rule out vacuity. This is the highest
-risk axis in this library (SHAPE G6 at budget 2500 was silently accept-UNSAT and
+risk axis in the campaign (SHAPE G6 at budget 2500 was silently accept-UNSAT and
 only its probe caught it), so both probes are run at both arms. -/
 
 /-- Negative control, SHAPE B1RG: a context of the shape violating the
@@ -483,7 +483,7 @@ theorem b1RG_realizable :
 
 /-- **SHAPE B1RS IS REALIZABLE.** Budget 600, witness K = 194. This is the
 library's only positive evidence about the `SpendViaSeize` arm — no golden
-vector exercises it (`WSC/goldens/MANIFEST.md`). -/
+vector exercises it (task N2 §5). -/
 theorem b1RS_realizable :
     validSpendingContext P3RWitness.ctxS = true
     ∧ redeemersExactAllPlutus P3RWitness.ctxS.scriptContextTxInfo = true
@@ -516,7 +516,7 @@ MEASURED (`WSC/Shaped/Calib/P3Shaped.lean`, the Z2 rung-2 module, which is
 where the probe lives so it is run exactly once):
 `∀ leaves, ¬ isSuccessful (appliedBaseShaped.prop leaves)` is **`✅ Valid`** at a
 600 s Z3 cap, in 5.1 s — i.e. the accept class of SHAPE B1 under the post-#112
-bytecode is EMPTY. Note the polarity: this is the one place in this library
+bytecode is EMPTY. Note the polarity: this is the one place in the campaign
 where a vacuity probe coming back `Valid` is the intended result, and it is
 labelled as such there. -/
 

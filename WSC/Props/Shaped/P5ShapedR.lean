@@ -1,7 +1,7 @@
--- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Props/Shaped/P5ShapedR.lean — **P5 (escape-critical) re-proved over the
-NODE-REALIZABLE re-cut SHAPE G1R**.
+NODE-REALIZABLE re-cut SHAPE G1R** (task C1).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS
@@ -46,7 +46,7 @@ import WSC.Shaped.GlobalShapedRPrep
 import WSC.Props.P5_NonMember
 import Blaster
 
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 
@@ -398,7 +398,7 @@ theorem exec_accepts_at_1600_unshaped :
 /-- **EXACT STEP COUNT — `K = 1402` against the PR #112 bytecode**, pinned
 TWO-SIDED (halts at 1402, budget-errors at 1401). Budget 1600, headroom 198.
 
-RE-MEASURED at wsc-poc main @ `2306678`: it was **1541** against the
+RE-MEASURED at wsc-poc main @ `2306678` (task N4): it was **1541** against the
 pre-#112 global, so this shape got **9.0 % cheaper**. That is the same direction
 and rough size as the 6.5-14.7 % reductions unit N2 measured on the global
 goldens, and it is the only thing about this witness that PR #112 changed.

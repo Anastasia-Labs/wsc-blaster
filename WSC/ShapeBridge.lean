@@ -1,6 +1,6 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
 /-
-WSC/ShapeBridge.lean — **THE SHAPE BRIDGE**.
+WSC/ShapeBridge.lean — **THE SHAPE BRIDGE** (task U1).
 
 WHAT THIS MODULE IS FOR.  Every shaped theorem in `WSC/Props/Shaped/*` is a
 statement about `appliedXShaped.prop <leaves>`.  The composition
@@ -66,7 +66,7 @@ Two different residuals, and they must not be confused:
 1. **Tier A — shapes whose validator HAS an unshaped prep at the SAME budget K.**
    B1@600 (`appliedBase`, and `K_base = 600`), M1/M2@900 (`appliedMinting900`,
    `K_mint = 900`), G1/GIdx/GNIdx@1600 (`appliedGlobal1600`, `K_global_nonmember = 1600`
-   after `K_global` was republished to 4400).
+   after task U2 republished `K_global` to 4400).
    For these the FULL prop-level bridge
 
        isSuccessful (appliedXShaped.prop leaves)
@@ -80,28 +80,28 @@ Two different residuals, and they must not be confused:
    These are exactly the budgets `WSC/Honest.lean` publishes as `K_base` (600),
    `K_mint` (900) and `K_global_nonmember` (1600), i.e. exactly the preps
    `LR_BUDGET_base` / `LR_BUDGET_minting` / `LR_BUDGET_global`-at-1600 name after
-   the hygiene repairs.  `K_global` itself is now 4400 and has NO unshaped
-   prep — see §UNSHAPED-PREP-REACH and `docs/METHOD.md` §4
+   task U2's hygiene repairs.  `K_global` itself is now 4400 and has NO unshaped
+   prep — see §UNSHAPED-PREP-REACH and `WSC/SHAPE-BRIDGE.md` §8.
 
 2. **Tier B — shapes at budgets where NO unshaped prep exists** (2500 minting,
    3300/4400 global, 3800 seize; see §UNSHAPED-PREP-REACH for why one cannot be
    built).  For these the bridge lands on the RAW metered run
-   (`Runs.baseRun`/`Runs.mintingRun`/`Runs.globalRun`/`Runs.seizeRun`, the
+   (`Runs.baseRun`/`Runs.mintingRun`/`Runs.globalRun`/`Runs.seizeRun`, task A1's
    leaf module `WSC/Runs.lean`), which mentions no optimizer:
 
        isSuccessful (appliedXShaped.prop leaves)
          ↔ isSuccessful (Runs.XRun K (paramsOf leaves) (σ leaves))
 
    `blaster` proves these too (§LEVEL 3′), but READ THE HEALTH WARNING in
-   `docs/METHOD.md` §4: `blaster` discharges them by re-running the SAME
+   `WSC/SHAPE-BRIDGE.md` §5: `blaster` discharges them by re-running the SAME
    `Optimize.main` on both sides, so the verdict is evidence that the optimizer is
    DETERMINISTIC and IDEMPOTENT, not independent evidence that it is FAITHFUL.
    The precisely-stated residual is `PropExecFaithful` (§RESIDUAL) — deliberately
    a `Prop`-valued `def` and **NOT an axiom**, because it is a pre-existing,
-   previously unnamed dependency of this whole library (every P-theorem is about
+   previously unnamed dependency of the whole campaign (every P-theorem is about
    `.prop`; every executable witness runs `.exec`), not something U1 introduced.
 
-**UPDATE — the Tier A / Tier B split no longer matters for the LEDGER
+**UPDATE (task A1) — the Tier A / Tier B split no longer matters for the LEDGER
 bridge, only for the OPTIMIZER-commutation content.**  `WSC/Honest.lean`'s four
 `LR_BUDGET_*` axioms are now stated against `Runs.XRun K` for every budget, so
 Tier B's right-hand side is exactly what the ledger side names and the two tiers
@@ -111,12 +111,12 @@ INDEPENDENT statement about the optimizer: Tier A's right-hand side went through
 Tier B's verdict cannot witness optimizer faithfulness.  The `PropExecFaithful`
 residual is therefore UNCHANGED in substance and UNCHANGED in scope for the
 shaped layer: every shaped P-theorem is still stated on `appliedXShaped.prop`.
-Where the run form does remove it is the base/keystone path — `WSC/Props/P3_BaseRun.lean`
+Where A1 does remove it is the base/keystone path — `WSC/Props/P3_BaseRun.lean`
 proves P3 with its accept hypothesis on `Runs.baseRun K_base`, so
 `Composition.p3_lifted` no longer mentions `.prop` at all.  That module also
 MEASURES that the same restatement is feasible for the P-theorems generally
 (`✅ Valid` in 3.7 s, with a `✅ Expected Falsified` vacuity probe at the run
-term), which is the identified route to deleting `PropExecFaithful` library-wide.
+term), which is the identified route to deleting `PropExecFaithful` campaign-wide.
 It is NOT done, and no claim here depends on it being done.
 
 ## §NOT ESTABLISHED HERE — SHAPE COVERAGE
@@ -125,9 +125,9 @@ The bridge says "shaped theorem ⟹ statement about the `ScriptContext`s the sha
 denotes".  It says NOTHING about which transactions the shapes cover.  §COVERAGE
 records what a coverage argument would require and does not invent one.
 
-PROVENANCE: branch `wsc-containment-proofs`, canonical HEAD
+WORKSPACE / PROVENANCE: task U1, branch `wsc-containment-proofs`, canonical HEAD
 at start `0e2a99d`.  Probes retained under `WSC/Shaped/Probe/BridgeProbe*.lean`.
-§RUN's four definitions have since moved to `WSC/Runs.lean`, and repointed the
+Task A1 moved §RUN's four definitions to `WSC/Runs.lean` and repointed the
 `LR_BUDGET_*` axioms at them; the 25 verdicts of this module are unchanged in
 statement (they name the same constants under their new home) and were re-run.
 -/
@@ -170,7 +170,7 @@ and nothing else: the imported production bytecode, the audited parameter-eviden
 inputs function of `WSC/Prep/*`, and `cekExecuteProgram`.  They are the
 right-hand side of the bridge for every shape.
 
-**MOVED OUT OF THIS MODULE** into the leaf module `WSC/Runs.lean`, so
+**MOVED OUT OF THIS MODULE BY TASK A1** into the leaf module `WSC/Runs.lean`, so
 that `WSC/Honest.lean` can name them without an import cycle.  That was audit
 finding **F3**'s repair: the four `LR_BUDGET_*` axioms are now stated against
 these very constants, so the sixteen kernel-checked `exec_*` `rfl`s below are the
@@ -183,7 +183,7 @@ does not. -/
 `inputs_<S>` : the shaped inputs function is the unshaped one at `σ leaves`.
 `exec_<S>`   : hence the shaped applied term IS the raw metered run on `σ leaves`.
 
-Both are `rfl`.  Sixteen shaped preps, i.e. every shaped prep in this library. -/
+Both are `rfl`.  Sixteen shaped preps, i.e. every shaped prep in the campaign. -/
 
 /-! ### SHAPE B1 — `appliedBaseShaped`, budget 600 -/
 
@@ -914,13 +914,13 @@ theorem bridge_G1
 
 /-! ### F22 — READ BEFORE QUOTING `bridge_GIdx` OR `bridge_GNIdx`
 
-Audit finding **F22** (informational, `docs/LIMITATIONS.md`) about the next two
+Audit finding **F22** (informational, `WSC/AUDIT.md` §8) about the next two
 theorems, recorded here so nobody meets them without it:
 
 * **They are the only results over their two terms.** Nothing else in the library
   mentions `appliedGlobalShapedIdx1600` or `appliedGlobalShapedNIdx1600`, and
   **neither is load-bearing** — grep finds them cited only in
-  `docs/METHOD.md` §4 and in §RESIDUAL's own narrative below. No property, no
+  `WSC/SHAPE-BRIDGE.md` and in §RESIDUAL's own narrative below. No property, no
   `LeafSet` and no composed result consumes either one.
 * **An `↔` between two unsatisfiable statements is true.** So the bare
   biconditional is not by itself evidence that anything accepts.
@@ -1223,7 +1223,7 @@ correctly so, because both are universally quantified and the base validator's
 membership test is symmetric in them.  That is not a false positive; it is a
 badly-chosen control.  The controls below perturb asymmetrically. -/
 
-/-! ### SHAPE B1'S CONTROLS — **RETIRED, AND WHY**
+/-! ### SHAPE B1'S CONTROLS — **RETIRED, AND WHY** (task N6)
 
 The three `control_B1_*` stanzas that stood here are gone, and this is a finding
 rather than a tidy-up.
@@ -1232,14 +1232,14 @@ At wsc-poc `main` @ 2306678 (PR #112) the base validator READS ITS REDEEMER.
 SHAPE B1's redeemer is a bare `Data.I red`; `pasConstr` on a `Data.I` ERRORS, so
 **SHAPE B1's accept class is EMPTY** — machine-checked, not argued:
 `WSC.Z2Calib.B1_accept_class_is_empty` is `✅ Valid`
-(`WSC/Shaped/Calib/P3Shaped.lean`).
+(`WSC/Shaped/Calib/P3Shaped.lean`, task N3).
 
 Two of the three controls therefore came back **`❌ Unexpected Valid`** when this
 tree was first rebuilt against the new flat: an `iff` between two propositions
 that are both identically false is Valid whatever the perturbation, so the
 control can no longer discriminate anything.  Keeping them would have left a
 green `bridge_B1` sitting next to controls that certify nothing — exactly the
-"green tick over nothing" this library is supposed to catch.  `bridge_B1` itself
+"green tick over nothing" this campaign is supposed to catch.  `bridge_B1` itself
 is kept below with a VACUITY WARNING in its docstring for the same reason: it is
 true, and it is true vacuously.
 
@@ -1321,7 +1321,7 @@ def control_T1_polarity : Prop :=
 
 The task's rung: take a shaped theorem's accepting witness, build the
 corresponding `ScriptContext`, and check that BOTH sides accept.  SHAPE M1's
-witness is used because it is this library's only concrete accepting instance
+witness is used because it is the campaign's only concrete accepting instance
 that is also `validMintingContext`-true (`WSC/Props/Shaped/P4Shaped.lean:294`).
 
 The four corners are: shaped `exec`, raw `Runs.mintingRun` on the denoted
@@ -1401,7 +1401,7 @@ theorem b1_rejects_when_neither_cred_present :
         (ByteString.mk "AAA") (ByteString.mk "ZZZ") 0 0 40 0 0 1 (ByteString.mk "")))
       = false := by native_decide
 
-/-! **`b1_accepts_when_global_present` DELETED.**  It asserted that the
+/-! **`b1_accepts_when_global_present` DELETED (task N6).**  It asserted that the
 same SHAPE-B1 context with `w0 = "GLOBAL"` is ACCEPTED, and at 2306678 that is
 `native_decide`-FALSE: the post-#112 validator errors on the shape's `Data.I`
 redeemer before it ever looks at the map.  The rejecting witness above survives
@@ -1415,11 +1415,11 @@ end Witness
 /-! ## §BONUS — `GlobalNonVacuous appliedGlobal1600.prop`, DISCHARGED
 
 Not part of the bridge, but found while building it and directly unblocking task
-the first `LR_BUDGET_global` instantiation.
+U2's first `LR_BUDGET_global` instantiation.
 
-`WSC/Honest.lean`'s `GlobalNonVacuous globalProp` (the prep-parametric form) is
+`WSC/Honest.lean`'s `GlobalNonVacuous globalProp` (U2's prep-parametric form) is
 `∃ pcs ctx, validRewardingContext ctx = true ∧ isSuccessful (globalProp pcs ctx)`.
-It was recorded as **NOT DISCHARGED at any global prep**, on the grounds that the
+U2 records it as **NOT DISCHARGED at any global prep**, on the grounds that the
 SYMBOLIC vacuity probe over `appliedGlobal1600.prop` returned no verdict in 87
 minutes and that "`exec` acceptance does not transfer to `prop`"
 (`WSC/Honest.lean` §GlobalNonVacuous; `WSC/Composition.lean` §9.5b).
@@ -1432,7 +1432,7 @@ with zero failing conjuncts — it closes in **< 1 s**.
 
 Trust status: identical to `BaseNonVacuous` / `mintingNonVacuous` (a `blaster`
 verdict on a fully concrete goal, `sorryAx` via `admit`).  Strictly stronger than
-the `exec`-only evidence the earlier form had, because it is about the `prop` term itself. -/
+the `exec`-only evidence U2 had, because it is about the `prop` term itself. -/
 
 namespace G1NonVacuity
 
@@ -1545,7 +1545,7 @@ the verdict is real evidence that the optimizer is DETERMINISTIC and IDEMPOTENT 
 and that is exactly what the Tier-B bridges need in practice — but it is NOT
 independent evidence of faithfulness, and this module does not pretend otherwise.
 
-WHY IT IS NOT A NEW ASSUMPTION.  The whole library already depends on it and
+WHY IT IS NOT A NEW ASSUMPTION.  The whole campaign already depends on it and
 never named it: every `P*` theorem is about `.prop`, while every executable
 witness, every measured `K`, and every golden replay runs `.exec`
 (`WSC/Props/P3_Base.lean:202` vs `:209`; `WSC/Goldens/Witnesses.lean:143` vs
@@ -1568,7 +1568,7 @@ WHAT WOULD DISCHARGE IT.  Substrate work, in decreasing order of preference:
     a certificate-producing optimizer and is a small change to
     `PreProcess.lean:36-58`;
 (ii) verify `Optimize.main` once and for all against a reified rewrite relation;
-(iii) restrict this library to Tier-A budgets, where the bridge needs no such
+(iii) restrict the campaign to Tier-A budgets, where the bridge needs no such
     property at all (see `bridge_B1`/`bridge_M1`/`bridge_M2`/`bridge_G1`).
 
 Tier A does NOT depend on this: `bridge_B1`, `bridge_M1`, `bridge_M2`,
@@ -1590,17 +1590,17 @@ def PropExecFaithful_global : Prop := PropExecFaithful @appliedGlobal1600.prop @
 /-! ## §UNSHAPED-PREP-REACH — why Tier B is Tier B
 
 The Tier-A form of the bridge needs an UNSHAPED `#prep_uplc` at the shape's own
-budget.  Measured cost of building one:
+budget.  Measured cost of building one (this session unless stated):
 
 | validator | budget | unshaped symbolic prep | verdict |
 |---|---|---|---|
 | `programmableLogicBase` | 600 | 1.0 s | Tier A |
-| `programmableTokenMinting` | 600 / 900 | 11.1 s / 27.6 s (K-MEASUREMENTS §9) | Tier A at 900 |
-| `programmableTokenMinting` | 1200 | 131.6 s (K-MEASUREMENTS §9) | — |
-| `programmableTokenMinting` | 1700 | **never completed in 48.6 min** (K-MEASUREMENTS §9) | 2500 unreachable |
+| `programmableTokenMinting` | 600 / 900 | 11.1 s / 27.6 s (K-MEASUREMENTS §5.1) | Tier A at 900 |
+| `programmableTokenMinting` | 1200 | 131.6 s (K-MEASUREMENTS §5.1) | — |
+| `programmableTokenMinting` | 1700 | **never completed in 48.6 min** (K-MEASUREMENTS §5.1) | 2500 unreachable |
 | `programmableLogicGlobal` | 1600 | **39 s** (measured; `lake build WSC.Prep.Global1600`) | Tier A |
 | `programmableLogicGlobal` | 3300 | **did not complete in 10 min**, killed (`WSC/Shaped/Probe/UnshapedCost.lean`) | 3300 / 4400 not reached |
-| `programmableSeize` | 2000 | never completed in 77 min (`docs/METHOD.md` §2) | 3800 unreachable |
+| `programmableSeize` | 2000 | never completed in 77 min (SPIKE-FINDINGS) | 3800 unreachable |
 
 By contrast every SHAPED prep is cheap — measured here: B1 0.7 s, M1 0.75 s,
 M2 0.81 s, G1 0.83 s, G6 1.1 s, L1 1.2 s, DT1/DS1 1.2 s, S1 3.5 s,
@@ -1631,7 +1631,7 @@ A coverage argument would require ONE of:
    finiteness argument is conceivable (a `K`-step run can only traverse boundedly
    many list cells, so only boundedly many skeletons are distinguishable), but it
    is a meta-theorem about the CEK machine that the substrate does not have
-   (`docs/METHOD.md` §2: "budget monotonicity is a meta-theorem SMT doesn't have"), and
+   (SPIKE-FINDINGS: "budget monotonicity is a meta-theorem SMT doesn't have"), and
    the bound it would give is astronomically larger than sixteen.
 2. **A shape-generalization lemma** — e.g. "if the validator accepts a context
    with `n` inputs then it accepts the projection onto the relevant one", which
@@ -1680,7 +1680,7 @@ Measured output (this build):
 |---|---|---|
 | `inputs_M1` | *none at all* | pure `δ`-equality |
 | `exec_M1`, `exec_T1` | `propext, Classical.choice, Quot.sound` | Lean's standard three — **no `sorryAx`** |
-| `bridge_M1`, `bridge_T1` | `… + sorryAx` | `blaster` closes via `admit` (library-wide idiom) |
+| `bridge_M1`, `bridge_T1` | `… + sorryAx` | `blaster` closes via `admit` (campaign-wide idiom) |
 | `Witness.corner2_ledger_run` | `… + Lean.ofReduceBool, Lean.trustCompiler` | `native_decide` |
 | `Witness.corner4_unshaped_prop` | `… + sorryAx` | `blaster` on a closed goal |
 -/

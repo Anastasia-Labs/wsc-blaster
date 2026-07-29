@@ -1,6 +1,6 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
-PROBE — **THIS FILE IS EXPECTED TO FAIL TO BUILD**, in the style of
+PROBE (task U1) — **THIS FILE IS EXPECTED TO FAIL TO BUILD**, in the style of
 `T3PrepFAILS.lean` / `T4PrepFAILS.lean`: the failure IS the recorded measurement.
 
 It asks whether `#prep_uplc`'s two outputs are definitionally equal, i.e. whether
@@ -11,7 +11,7 @@ It asks whether `#prep_uplc`'s two outputs are definitionally equal, i.e. whethe
 
 That is the reason the shape bridge cannot be pushed from the `exec` level to the
 `prop` level by `rfl`, and the reason `WSC/ShapeBridge.lean` §RESIDUAL exists.
-See `docs/METHOD.md` §4(b).
+See WSC/SHAPE-BRIDGE.md §2(b).
 -/
 import WSC.Shaped.BaseShaped
 set_option maxHeartbeats 1000000

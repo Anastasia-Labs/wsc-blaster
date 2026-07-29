@@ -1,5 +1,5 @@
 /-
-WSC/Goldens/Decode.lean — the golden→Lean bridge.
+WSC/Goldens/Decode.lean — the golden→Lean bridge (task Y4 step 1).
 
 Turns a golden's `serialiseData` hex (see `WSC/Goldens/Vectors.lean`, generated
 from `WSC/goldens/*.json`) into
@@ -15,7 +15,7 @@ from `WSC/goldens/*.json`) into
 
 Nothing here is hand-transcribed: the hex comes from the off-chain Haskell
 driver, the CBOR decoder from PlutusCoreBlaster, and the `Data → ScriptContext`
-step from CLAB.  That is what makes the results in `docs/METHOD.md` §7 and
+step from CLAB.  That is what makes the results in `WSC/LR-CTX-AUDIT.md` and
 `WSC/Goldens/Witnesses.lean` evidence about REAL ledger-shaped contexts rather
 than about a Lean-side model of them.
 
@@ -110,7 +110,7 @@ worktree recorded in `WSC/flats/PROVENANCE.md`):
 
 These are the SAME predicates used as the hypothesis of every P-theorem (see
 `WSC/Props/P3_Base.lean` and `WSC/Prep/*.lean`), which is what makes the audit
-in `docs/METHOD.md` §7 an audit of the theorems' preconditions. -/
+in `WSC/LR-CTX-AUDIT.md` an audit of the theorems' preconditions. -/
 inductive Purpose where
   | spending | minting | rewarding
 deriving Repr, DecidableEq
@@ -205,7 +205,7 @@ the two very different causes found in this suite:
 
 * a pair at a PURPOSE-KIND boundary, e.g. `(Spending, Minting)`, would mean CLAB's
   order disagrees with `cardano-ledger`'s — a CLAB defect, not a defect of the
-  transaction.  That WAS the case (`docs/RESULTS.md` D1) and CLAB was fixed
+  transaction.  That WAS the case (`WSC/STATUS.md` §3 D1) and task Z1 fixed
   `ltScriptPurpose`; `Audit.no_purpose_kind_order_violation_remains` now checks
   that no golden exhibits such a pair;
 * a `(Rewarding c₁, Rewarding c₂)` pair with both credentials being script
@@ -215,7 +215,7 @@ the two very different causes found in this suite:
 
 /-- Coarse label of a `ScriptPurpose`: its constructor, and for `Rewarding` also
 whether the credential is a script credential (the case where CLAB's and the
-ledger's `Credential` orders agree — `docs/RESULTS.md` D2). -/
+ledger's `Credential` orders agree — `WSC/STATUS.md` §3 D2). -/
 def purposeKind : CardanoLedgerApi.V3.ScriptPurpose → String
   | .Minting _ => "Minting"
   | .Spending _ => "Spending"
@@ -249,7 +249,7 @@ def firstWithdrawalOrderViolation (ctx : ScriptContext) : Option (String × Stri
 
 /-! ## Localising the audit failures: canonicalisation + named relaxations
 
-The audit (`docs/METHOD.md` §7) finds every golden context FALSE, and every
+The audit (`WSC/LR-CTX-AUDIT.md`) finds every golden context FALSE, and every
 failure falls into one of four classes that the benchmark harness — not the
 Cardano ledger — is responsible for.  To make that claim precise rather than
 rhetorical, the two ORDERING classes are repaired by canonical re-sorting (a
@@ -263,7 +263,7 @@ demand.  A permutation only: multiset content, values, fee and balance are all
 unchanged, so its sole effect is to isolate "is the failure nothing but order?".
 
 READ THE DIRECTION OF THIS REPAIR CAREFULLY (it differs per failure class, see
-`docs/METHOD.md` §7):
+`WSC/LR-CTX-AUDIT.md` §4):
 
 * For the withdrawal maps, and for the redeemer maps of the seize goldens, the
   violating pair is INSIDE one purpose/credential kind (two script credentials
@@ -273,7 +273,7 @@ READ THE DIRECTION OF THIS REPAIR CAREFULLY (it differs per failure class, see
   CLAB's order — not the transaction — was the wrong one: `cardano-ledger` emits
   `txInfoRedeemers` in `ConwayPlutusPurpose AsIx` order
   (`ConwaySpending < ConwayMinting < …`) and does not re-sort.  That was CLAB
-  defect D1, since FIXED in `ltScriptPurpose`, so those two goldens are
+  defect D1, and task Z1 FIXED it in `ltScriptPurpose`, so those two goldens are
   now already sorted and this function is a NO-OP on them.  Nothing here moves any
   context away from reality any more. -/
 def canonicaliseOrder (ctx : ScriptContext) : ScriptContext :=

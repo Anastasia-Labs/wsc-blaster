@@ -10,7 +10,7 @@ provably VACUOUS for this validator: the cheapest accepting golden,
 steps and every `accept → POST` theorem there is empty. 900 > 784 clears that
 floor with margin while staying affordable: measured symbolic prep cost is
 11.1 s @600, **27.6 s @900**, 131.6 s @1200, and >48.6 min (never completed)
-@1700 (K-MEASUREMENTS §9). The 600 module is kept, unchanged, because
+@1700 (K-MEASUREMENTS §5.1). The 600 module is kept, unchanged, because
 `WSC/Imports.lean` and the pipeline-validation story depend on it.
 
 SCOPE CONSEQUENCE (binding, ADDENDUM E1 — and read this before quoting any
@@ -34,7 +34,7 @@ open CardanoLedgerApi.IsData.Class (toTerm)
 open CardanoLedgerApi.V3 (ScriptContext CurrencySymbol ScriptHash mintingInputs)
 open PlutusCore.UPLC.Term (Term)
 
--- Symbolic prep at 900 exceeds the default 200k-heartbeat cap (`docs/METHOD.md` §2:
+-- Symbolic prep at 900 exceeds the default 200k-heartbeat cap (SPIKE-FINDINGS:
 -- `#prep_uplc` is Lean-side work and is NOT covered by `(timeout: n)`, which
 -- caps Z3 only).
 set_option maxHeartbeats 0
@@ -44,7 +44,7 @@ set_option maxHeartbeats 0
 /-- Parameter evidence for `programmableTokenMinting` — 2 parameters, then ctx.
 Identical to `WSC/Prep/Minting.lean`'s `mintingPolicyInputs` (re-declared here
 only to keep the two preps in independent modules); citations updated to the
-line numbers actually read in the source:
+line numbers actually read in the source this session:
 
 1. `protocolParamsCS : PAsData PCurrencySymbol` — protocol-params NFT policy id.
 2. `mintingLogicHash : PAsData PScriptHash` — token-specific minting-logic

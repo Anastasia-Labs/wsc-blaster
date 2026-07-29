@@ -1,6 +1,6 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
-WSC/Shaped/Probe/G6Vacuous2500.lean — a NEGATIVE RESULT, preserved.
+WSC/Shaped/Probe/G6Vacuous2500.lean — task V3 NEGATIVE RESULT, preserved.
 
 SHAPE G6 (WSC/Shaped/GlobalMemberShaped.lean) was FIRST attempted at CEK budget
 **2500**, by analogy with the P4 shapes.  At that budget the shape class is

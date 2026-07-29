@@ -30,8 +30,8 @@ env:
   # minima: a verdict appearing is as much a reason to look as one disappearing,
   # because `blaster` emits one marker per solver call and the count is the only
   # cheap check that no stanza was silently dropped.
-  EXPECT_VALID: "110"
-  EXPECT_EXPECTED_FALSIFIED: "65"
+  EXPECT_VALID: "126"
+  EXPECT_EXPECTED_FALSIFIED: "75"
   EXPECT_SORRY: "20"
 
 jobs:

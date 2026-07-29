@@ -1,4 +1,4 @@
-/- Probe: exact CEK step count K of the concrete SHAPE L1 instance,
+/- Task V3 probe: exact CEK step count K of the concrete SHAPE L1 instance,
 plus the ledger-validity / postcondition checks of the witness and its
 excluded-case sibling.  Run BEFORE pinning K in
 WSC/Props/Shaped/P4LocalShaped.lean. -/

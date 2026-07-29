@@ -1,15 +1,15 @@
 /-
 WSC/Model/GlobalModelRefuted.lean — **THE RETRACTION CERTIFICATE for
-`WSC.Model.globalModel_faithful`** (wsc-poc main `2306678`, PR #112).
+`WSC.Model.globalModel_faithful`** (task R1, wsc-poc main `2306678`, PR #112).
 
-WHAT THIS MODULE IS.  `WSC/Props/P1_Transfer.lean` used to carry an
+WHAT THIS MODULE IS.  Until task R1 `WSC/Props/P1_Transfer.lean` carried an
 axiom
 
     globalModel_faithful :
       ∀ ppCS ctx, globalModel ppCS ctx = true ↔ isSuccessful (appliedGlobal1600.prop ppCS ctx)
 
 described in its own docstring as "the single trust delta of the B3 route".  It
-is FALSE.  It was deleted, with everything that rested on it; this module is
+is FALSE.  Task R1 deleted it and everything that rested on it; this module is
 the machine-checked record of WHY, so that the deletion is a measurement in the
 build and not a claim in a changelog.
 
@@ -63,7 +63,7 @@ L1.2-L1.6 are open), so the B3 route never produced a proved statement about the
 bytecode for P1 or P6 in the first place, and P1/P5/P6 are all proved AT UPLC
 against the compiled program with no faithfulness axiom at all
 (`WSC/Props/Shaped/P1Shaped.lean`, `P1ShapedR.lean`, `P1ShapedBC.lean`,
-`P5ShapedR.lean`, `P6ShapedR.lean`).  See `docs/LIMITATIONS.md` entry **R1**.
+`P5ShapedR.lean`, `P6ShapedR.lean`).  See `WSC/AUDIT.md` entry **R1**.
 -/
 import WSC.Props.Shaped.P1ShapedR
 import WSC.Model.GlobalGoldens

@@ -1,26 +1,26 @@
 /-
 WSC/Shaped/BaseShapedR.lean — **SHAPES B1RG / B1RS**, the post-#112, REALIZABLE
-cut of the base spending validator's shape.
+cut of the base spending validator's shape (task N3).
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS AT ALL — and it is a REGRESSION, stated as one
 ════════════════════════════════════════════════════════════════════════════
 Before wsc-poc PR #112, P3 was the ONE property in this library proved over a
 FULLY SYMBOLIC `ScriptContext` (`WSC/Coverage.lean` §7,
-`p3_lives_over_a_covering_class`: "the only property in this library of which
+`p3_lives_over_a_covering_class`: "the only property in the campaign of which
 this is true"). The pre-#112 base validator scanned `txInfoWdrl` with a
 `pfix` loop and `blaster` closed the unshaped goal in seconds.
 
 The post-#112 validator instead reads an INDEX out of its redeemer and does
 `pdropList <symbolic index>` into the withdrawal map
-(ProgrammableLogicBase.hs:712-733). MEASURED (`WSC/Props/P3_Base.lean`
+(ProgrammableLogicBase.hs:712-733). MEASURED (task N3, `WSC/Props/P3_Base.lean`
 §MEASUREMENT for the table): with the same flat, same inputs function and same
 600-step budget, **all three unshaped goals — the theorem, the negative control
 and the vacuity probe — come back `⚠️ Undetermined` at a 600 s Z3 cap**, and an
 UNCAPPED run of the same theorem was still running after 37 minutes. A symbolic
 index into a symbolic list is what broke it.
 
-So P3 now needs a shape, like every other property in this library. This module
+So P3 now needs a shape, like every other property in the campaign. This module
 supplies it, cut to be REALIZABLE from the start (audit finding **F2**: a shape
 with two script-credential withdrawals and a ONE-entry redeemer map is
 PROVABLY UNBUILDABLE, because Conway UTXOW's `hasExactSetOfRedeemers` needs a
@@ -55,7 +55,7 @@ shared is the part P3's conclusion is about. The two changes vs B1 are:
    withdrawal, carrying free symbolic payloads. This is the F2 fix, and it is
    also the measured shape of the real accepting golden
    `programmableLogicBase.base-spend-transfer-tx`: 1 input / 2 withdrawals /
-   **3** redeemers (`docs/LIMITATIONS.md` against the N2-regenerated
+   **3** redeemers (`WSC/AUDIT.md` §4b, re-verified against the N2-regenerated
    vectors).
 
 FIXED (this is the published scope): exactly 1 input, the script's own, at

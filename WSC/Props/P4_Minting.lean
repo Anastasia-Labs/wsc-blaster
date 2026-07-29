@@ -156,7 +156,7 @@ open CardanoLedgerApi.V3 (Credential CurrencySymbol ScriptContext ScriptHash
                           credentialInWithdrawals)
 open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
+-- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 -- `#prep_uplc`/optimize at this budget exceed the default heartbeat cap.
@@ -166,7 +166,7 @@ set_option maxHeartbeats 0
 /-! ## SOLVER COST — why P4/P4a are STATED here but not CLOSED here
 
 This is the honest headline of this file, and it is a *measured* result, not a
-guess. Splitting `#prep_uplc` cost from SMT cost (both timed on the
+guess. Splitting `#prep_uplc` cost from SMT cost (both timed this session on the
 32-core box, warm `.lake`, `maxHeartbeats 0`, under `lake build` so Blaster runs
 from its precompiled `libBlaster.so`):
 
@@ -190,7 +190,7 @@ K_novac = 784, so still non-vacuous — `P4Witness.exec_accepts_at_800`) does no
 help at all. Nor does giving Z3 11× more time: 296 s, 1,748 s and 3,208 s all end
 in the same place.
 
-**AND NEITHER DOES FIXING THE PRECONDITION (the last two rows).** CLAB
+**AND NEITHER DOES FIXING THE PRECONDITION (task Z1, the last two rows).** CLAB
 defect D1 made `validMintingContext` UNSATISFIABLE for any transaction that both
 spends and mints, so before the fix these obligations were vacuous on their target
 class *as statements* even though the solver never got far enough to exploit it.
@@ -203,7 +203,7 @@ means no earlier "Undetermined" here was a disguised vacuity artifact.
 
 Two conclusions:
 
-1. **The prep wall published in K-MEASUREMENTS §9 is a measurement artifact of
+1. **The prep wall published in K-MEASUREMENTS §5.1 is a measurement artifact of
    `lake env lean`.** That methodology loads no dynlib, so Blaster runs
    interpreted; `Blaster`'s lakefile sets `precompileModules := true`
    (`.lake/packages/Blaster/lakefile.lean:5,10`). Under `lake build` the minting
@@ -231,7 +231,7 @@ The next lever is not a bigger timeout (296 s, 1,748 s and 3,300 s of Z3 all end
 in the same place, on a problem whose budget-600 sibling takes 2.1 s) and not a
 smaller budget (800 behaves exactly like 900): it is SHAPING the context — fixed list
 spines and concrete redeemer indices with symbolic scalars — exactly the
-Stage-3b route `docs/METHOD.md` prescribes for P1/P2, now shown to be required
+Stage-3b route ARCHITECTURE.md prescribes for P1/P2, now shown to be required
 for P4 as well. Unlike the prep-side shaping the E2 spike tried (which did not
 help, because prep cost is budget-driven), shaping attacks the term the SOLVER
 sees, which is where the cost actually is.
@@ -348,7 +348,7 @@ def P4a_tightness : Prop :=
 
 -- #blaster (gen-cex: 0) (solve-result: 1) [P4a_tightness]
 
-/-- MANDATORY vacuity probe at 900 (`docs/METHOD.md` §2 / E9). Expected result:
+/-- MANDATORY vacuity probe at 900 (SPIKE-FINDINGS / E9). Expected result:
 Falsified (accepting contexts exist inside 900 steps). MEASURED: **Undetermined**
 at Z3 caps of 300 s and 3,300 s, and no progress in 1,748 s uncapped.
 
@@ -542,8 +542,8 @@ records that the minting golden could not carry a witness against a 600-step
 prep, and that is now fixed.
 
 NO LONGER WEAKER: the golden now satisfies `validMintingContext` OUTRIGHT. It
-took both repairs — the `ltScriptPurpose` fix (defect D1) on the CLAB side,
-and the harness fix (a positive, balanced fee) on the wsc-poc side. So this
+took both repairs — task Z1's `ltScriptPurpose` fix (defect D1) on the CLAB side,
+and task Z5's harness fix (a positive, balanced fee) on the wsc-poc side. So this
 REAL, off-chain-produced minting transaction certifies BOTH jobs at once: the
 bytecode accepts it inside 900 steps (non-vacuity of the budget) AND it satisfies
 the theorems' stated hypothesis verbatim. The hand-built `P4Witness` remains as
@@ -609,10 +609,10 @@ History, because the two-step repair is the finding.  This list was originally
   `ConwayPlutusPurpose AsIx` tags (`Spending < Minting`), so NO transaction that
   both spends and mints could satisfy `validRedeemerMap`, and every
   `validMintingContext`-hypothesised theorem was VACUOUS on its own target class.
-  Fixed in `CardanoLedgerApi/V3/Contexts.lean` (ledger citations in its
+  Fixed by task Z1 in `CardanoLedgerApi/V3/Contexts.lean` (ledger citations in its
   docstring).
 * `txInfoFee > 0` was a wsc-poc HARNESS artifact — the benchmark
-  `ScriptContext` builder charged no fee.  Fixed in
+  `ScriptContext` builder charged no fee.  Fixed by task Z5 in
   `ProgrammableTokens.Test.ScriptContext.Builder.buildLedgerShapedScriptContext`,
   which charges `defaultBalancedTxFee` and balances against it; these goldens were
   re-dumped from the fixed builder and re-verified at PV11.

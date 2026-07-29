@@ -90,6 +90,63 @@ variant carrying one entry each would cost ≈1.3 s of prep per shape. It would 
 coverage verdict, because the list-length axes remain. This is recorded only so that nobody
 mistakes the counterexamples for a defect a small edit removes.
 
+### 1.1 P3 and P4a have a SECOND residual, of a different and smaller kind
+
+Everything above is about the **skeleton residual** — the shaped classes and what they
+miss. For two obligations there is now also a **per-index residual**, and the two are
+independent. This is an improvement, and it is described here rather than in the results
+document because it is a limitation either way.
+
+`WSC/Props/P3_BaseIdx.lean` and `WSC/Props/P4_MintingIdx.lean` prove P3 and P4a over the
+**UNSHAPED** preps — nothing is frozen at elaboration time, every list length in the
+context including the withdrawal map's is symbolic, and all five dimensions
+`WSC.Coverage.family_invariants` freezes (signatories, reference inputs, validity range,
+certificates, datum witnesses) are free — under ONE hypothesis: **the redeemer names a
+LITERAL index.**
+
+| | the SKELETON residual (shaped classes) | the PER-INDEX residual (this family) |
+|---|---|---|
+| what is unconstrained | the `Data` leaves | everything except one redeemer field |
+| what is constrained | every list length, constructor tag, `Option` and nesting depth — **5+ independent dimensions** | the redeemer's index — **one dimension** |
+| how big is the escape | 9.3 × 10⁹ `Data` skeletons at the smallest realistic bound, priced at **≈ 971 CPU-years** to enumerate | the integers outside the proved rungs |
+| can you state it in ledger vocabulary? | not usefully — it is a statement about `Data` encodings | **yes**: *"the base-spend redeemer names withdrawal index `i`"* / *"the burn redeemer names index `i`"* |
+| machine-checked boundary | none — the family is what it is | **yes, from both sides** (below) |
+
+**The measured rungs, and the wall.** Statement identical at every rung; `✅ Valid` means
+a theorem in the library, `⚠️` means a recorded no-verdict that is *not* landed:
+
+| validator | prep | rungs proved | first failure |
+|---|---|---|---|
+| `programmableLogicBase` (P3) | `appliedBase` @ 600, unshaped | i = −1, 0, 1, 2, 3, 5, 10 (1.6–2.5 s each) and **15** (88 s), plus index 0 with the **constructor tag symbolic**, i.e. both redeemer arms in one theorem | i = 20 — `⚠️ Undetermined` at a 600 s cap; likewise 25 and 100 |
+| `programmableTokenMinting` (P4a) | `appliedMinting900` @ 900, unshaped | `BurnOnly` i = 0, 1, 10 | `BurnOnly 25` — `⚠️ Undetermined` at a 900 s cap |
+
+**Four things a reviewer must not over-read:**
+
+1. **This does NOT restore P3 or P4a to "unshaped".** The skeleton residual is *traded*
+   for the index residual, not removed. Neither family contains the other: the shaped
+   cut SHAPE B1W covers every redeemer at a fixed withdrawal length; the index family
+   covers every withdrawal length at fixed redeemer indices. They are **incomparable and
+   jointly stronger**, and both are shipped.
+2. **The union of the rungs is not all transactions.** A redeemer naming index 20 is a
+   perfectly buildable transaction and no theorem here says anything about it.
+3. **The ladder provably cannot be collapsed with the current stack.** `0 ≤ i ≤ 2` with
+   `i` symbolic is `⚠️ Undetermined` at 608 s, while i = 0, 1 and 2 each close in 1.8 s.
+   The win comes from the Lean-level optimizer folding a *literal*, not from the class
+   being small. See [`METHOD.md`](METHOD.md) §2.2.
+4. **There is no budget argument that bounds the index.** `DropList` is a single builtin
+   in the base validator's builtin set, so one application skips an arbitrary index in
+   ~constant CEK steps. The 600-step prep budget therefore does not bound the redeemer
+   index, and there is no finite `N` after which "index > N ⟹ reject" is forced by the
+   meter.
+
+**One substrate question flagged, not answered.** The vacuity probe at rung −1 is
+`Falsified`, i.e. the base validator **accepts** a redeemer naming index −1 (the
+postcondition still holds there, so nothing is unsound). But *"`pdropList` at a negative
+index behaves like index 0 under PlutusCoreBlaster"* has not been checked against
+`plutus-core`'s own `dropList` semantics. If PCB and Plutus disagree there, that is a
+substrate-fidelity issue in the same family as §5/§9, and rung −1 would have to be
+withdrawn while every rung ≥ 0 stood.
+
 ---
 
 ## 2. What a reviewer should not believe
@@ -181,19 +238,56 @@ project-axiom counts in [`RESULTS.md`](RESULTS.md) §5, and those are measured b
 
 ---
 
-## 4. Every result is doubly bounded, and one of them provably does not generalise
+## 4. Every result is doubly bounded
 
-Every UPLC result is bounded by a CEK step budget **and** a fixed `Data` skeleton. The
-sharpest illustration is P2's containment conjunct, and it is load-bearing in
-`containment_on_seize_class`:
+Every UPLC result is bounded by a CEK step budget **and** a fixed `Data` skeleton. P2's
+containment conjunct is the one that is load-bearing in `containment_on_seize_class`, so
+its bound is worth stating exactly: **SHAPE S1R** — one non-ada policy per value, one
+minted policy, fixed input / output / reference-input list lengths, the DEFECT-D4 sharing
+of the payment credential, non-ada policy and token name between input 0 and output 0, and
+budget 3800. The composition's seize side is exactly as strong as that.
 
-> `ptokenPairsContain` is **unsound in general** — two machine-checked counterexamples show
-> it accepting with duplicate token names or unsorted maps. `P2b_R_containment` closes at
-> SHAPE S1R *because* S1R gives every value exactly one policy and one token name. That
-> shape-dependence is **inherited by the composed seize result.**
+> **⚠️ CORRECTION — this section previously overstated the bound, and understated the
+> result.** It read: "`ptokenPairsContain` is **unsound in general** — two machine-checked
+> counterexamples show it accepting with duplicate token names or unsorted maps.
+> `P2b_R_containment` closes at SHAPE S1R *because* S1R gives every value exactly one
+> policy and one token name … This is the sharpest doubt in the library and it is not
+> hedged anywhere."
+>
+> Two things are wrong with that.
+>
+> 1. **The counterexamples are values no ledger can produce.** Each carries a NEGATIVE
+>    quantity; one also repeats a token name; one required list is unsorted. CLAB's
+>    `[LEDGER-RULE]` predicate `validTxOutValue`
+>    (`CardanoLedgerApi/V1/Contexts.lean:787-802`) demands ada first, strictly ascending
+>    currency symbols, strictly ascending token names and every quantity `> 0`, and it is a
+>    conjunct of the `validRewardingContext` hypothesis every P2 theorem already carries
+>    (`validRewardingContext` → `validScriptContext` → `validTxInfo` →
+>    `validInputs`/`validOutputs` → `validTxOutValue`). The `ScriptContext` is built by the
+>    ledger from the transaction; the attacker-controlled parts are datums and redeemers,
+>    not the values in resolved inputs and outputs. Under that rule `ptokenPairsContain`
+>    **is** pointwise sound — `WSC.P2.tokensContain_sound` in `WSC/Props/P2_Seize.lean`
+>    §4b, an ordinary Lean induction with no `blaster`, no `native_decide` and no axiom.
+>    The proof needs only one conjunct of canonicity (non-negativity of the actual list),
+>    and `WSC.P2.tokensForCS_nonneg` proves the ledger rule delivers it.
+> 2. **The one-token-name restriction was never needed.**
+>    `WSC/Props/Shaped/P2ShapedR2.lean` proves the containment conjunct over SHAPE S1R2 —
+>    S1R with TWO token names under the non-ada policy of every value the conjunct reads
+>    and TWO in the mint field — `✅ Valid` at the same budget 3800, with its own vacuity
+>    probe (`✅ Expected Falsified`), its own two-sided CEK witness (K = 2739 / 2738) and
+>    its own realizability certificate.
+>
+> What survives is an ordinary shape bound, stated above. What does not survive is
+> "false in general" and "the sharpest doubt in the library".
 
-So the composition's seize side is exactly as strong as S1R's narrowness on that point.
-This is the sharpest doubt in the library and it is not hedged anywhere.
+**What remains genuinely open** on the containment ladder is obligation **B2**: given
+canonical inputs and outputs, showing that the validator's own token-list combinators
+(`ptokensForCurrencySymbol`, `ptokenPairsUnionFast`, `psubtractTokens`, `pnegateTokens`)
+hand a non-negative list to the `ptokenPairsContain` call at
+`checkBalanceInvariant`. `psubtractTokens` and `pnegateTokens` manifestly do not preserve
+non-negativity in general, so this is a real obligation. It is what stops the source-model
+ladder from closing; it does not affect the shaped UPLC results, which discharge the whole
+ladder by symbolic execution.
 
 ---
 
@@ -269,6 +363,19 @@ survive its deletion:
 * For the seize axiom, `Model/SeizeModelRefuted.lean` adds `no_faithful_bridge`, an ordinary
   Lean theorem refuting the axiom's *proposition*, so the retraction cannot be undone by
   accident.
+  > **Certificate strengthened.** The seize refutation's original witness,
+  > `ctxAdaToppedUp`, was made by raising the continuing output's lovelace and changing
+  > nothing else, so the transaction no longer balanced and
+  > **`validRewardingContext ctxAdaToppedUp = false`** — checked by
+  > `ada_topped_up_witness_is_NOT_ledger_legal`. Nothing was invalid about the refutation
+  > (the retracted proposition quantifies over all `ScriptContext`s and carries no ledger
+  > hypothesis), but a ledger-impossible witness is weak evidence that the model is
+  > unfaithful on transactions a node would accept.
+  > `seize_model_and_bytecode_DISAGREE_on_a_realizable_tx` now exhibits the same ada
+  > top-up REBALANCED from the wallet input: `validRewardingContext = true`,
+  > `redeemerCovered = true`, bytecode accepts at 20,000 steps, `seizeModel` rejects.
+  > The global-model refutation never had this weakness — `ctxSOwnMisindexed_valid`
+  > proves its witness ledger-legal.
 
 **Measured cost of the retraction: zero.** Identical verdict counts, identical axiom sets
 under every composed result, because no composed result ever reached either axiom.
@@ -433,3 +540,25 @@ because they are load-bearing vacuity probes.
   log emits, read *that* source line out of the tree, and classify it. Six `blaster` tactic
   sites are written `:= by` with the tactic on the following line, and one of those carries
   an argument, so no single grep of the source finds them all.
+* **A counterexample is only as strong as its witness is buildable — and this project got
+  that wrong twice.** The error shape:
+
+  > a `native_decide` "counterexample" whose witness is a value or a context that a CLAB
+  > `[LEDGER-RULE]` predicate already excludes, cited as evidence about a property whose
+  > scope assumes that predicate.
+
+  Both instances are described above: the two `ptokenPairsContain` witnesses (§4) and the
+  seize refutation's `ctxAdaToppedUp` (§7). Both cost the library a claim that was weaker
+  than what it had actually proved. The sweep that found them is mechanical and is worth
+  repeating on any library of this kind: extract every `native_decide` declaration whose
+  statement or name carries a negative claim (`= false`, `≠`, `¬`, `*_REFUTED`,
+  `*_DISAGREE`, `not_*`, `*_rejects*`) — 103 of them here — and classify each by what its
+  witness is. 84 carried an explicit legality companion next to the witness
+  (`ctx*_valid`, `*_realizable`), 12 were golden-driven, 4 were `Data`-encoding facts no
+  ledger rule constrains, 1 (`merge_not_additive_without_canonicity`) is deliberately
+  hypothesis-free and says so in its name, and 2 were the errors. Where legality followed
+  from an argument rather than a computation it is now computed:
+  `P3Witness.attack_witnesses_are_ledger_legal` does that for the three base-validator
+  attack witnesses, which differ from the certified one in the redeemer alone.
+  **The sweep does not cover solver-falsified vacuity probes**, whose model is not
+  inspected here.

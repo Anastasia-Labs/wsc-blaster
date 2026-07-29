@@ -68,7 +68,7 @@ require PlutusCore from git
 
 require CardanoLedgerApi from git
   "https://github.com/Anastasia-Labs/CardanoLedgerApiBlaster"
-  @ "09383b640c5c18dbae1c81d43818682ad2f92786"
+  @ "5183779b9a28798ba83f934e537ce8d7dc7c7cc7"
 
 /-- The WSC (CIP-113 programmable tokens) containment proofs.
 

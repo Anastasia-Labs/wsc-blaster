@@ -1,10 +1,10 @@
 /-
-WSC/Runs/Base.lean — `Runs.baseRun`, SPLIT OUT AS ITS OWN LEAF.
+WSC/Runs/Base.lean — `Runs.baseRun`, SPLIT OUT AS ITS OWN LEAF (task N3).
 
 WHY THE SPLIT. `WSC/Runs.lean` holds all four `XRun` definitions and therefore
 imports all four preps — `Prep.Base`, `Prep.Minting900`, `Prep.Global1600`,
 `Prep.Seize`. After wsc-poc PR #112 two of those four are BROKEN at the
-substrate level (`docs/RESULTS.md` §7: the new seize flat does not decode
+substrate level (`WSC/IMPACT-PR112.md` §6: the new seize flat does not decode
 without a `ScaleValue` tag in PCB; the new global flat does not prep at 1600),
 so `WSC/Runs.lean` — and with it `WSC/Honest.lean` and every run-form
 theorem — could not be built at all. That is an ACCIDENTAL dependency: the base
@@ -24,7 +24,7 @@ here at the literal `600` is the same statement.
 WHAT THIS MODULE IS. One definition: *the imported production base validator
 running on a `ScriptContext` under a `K`-step CEK meter*. No `#prep_uplc`, no
 `Blaster.Optimize`, no solver, no `Classical` embedding. See `WSC/Runs.lean`'s
-header for the full rationale of the `XRun` family — it applies
+header for the full rationale of the `XRun` family (task A1) — it applies
 verbatim.
 -/
 import WSC.Prep.Base

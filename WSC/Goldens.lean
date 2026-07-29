@@ -1,6 +1,6 @@
 /-
 WSC/Goldens.lean — aggregator for the golden→Lean bridge and the three fidelity
-results built on it.
+results built on it (task Y4).
 
 * `WSC/Goldens/Vectors.lean`    — GENERATED: the 13 goldens' `serialiseData` hexes.
 * `WSC/Goldens/Terms.lean`      — GENERATED: the same payloads as `Data` literals
@@ -13,7 +13,7 @@ results built on it.
 * `WSC/Goldens/Decode.lean`     — hex → `Data` → CLAB `ScriptContext`, plus the
                                   audit machinery.
 * `WSC/Goldens/Audit.lean`      — RESULT A: the ADDENDUM E5 LR-CTX audit
-                                  (write-up: `docs/METHOD.md` §7).
+                                  (write-up: `WSC/LR-CTX-AUDIT.md`).
 * `WSC/Goldens/Witnesses.lean`  — RESULT B: real-suite positive witness for P3.
 * `WSC/Goldens/RedeemerGate.lean` — RESULT C: ADDENDUM E8 mirror-instance gate.
 -/

@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/MintingLocalShapedR.lean — **SHAPE L1R: the NODE-REALIZABLE re-cut of
-SHAPE L1**, the issuance policy's `Local` custody arm.
+SHAPE L1**, the issuance policy's `Local` custody arm (task C2).
 
 ════════════════════════════════════════════════════════════════════════════
 THE RE-CUT, IN ONE TABLE

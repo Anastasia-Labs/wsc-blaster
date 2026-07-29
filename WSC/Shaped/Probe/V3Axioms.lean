@@ -1,7 +1,7 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
-/- `#print axioms` audit of every new shaped theorem and every new
-concrete witness.  Kept separate from WSC/Shaped/Probe/Axioms.lean, which
-censuses the earlier shaped layer. -/
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+/- Task V3: `#print axioms` audit of every new shaped theorem and every new
+concrete witness.  Kept separate from WSC/Shaped/Probe/Axioms.lean (task Z2) to
+avoid cross-agent edit collisions. -/
 import WSC.Props.Shaped.P4LocalShaped
 import WSC.Props.Shaped.P4DelegateShaped
 import WSC.Props.Shaped.P6Shaped

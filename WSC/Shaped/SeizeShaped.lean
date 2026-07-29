@@ -1,7 +1,7 @@
--- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). See `docs/RESULTS.md` §7
+-- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See WSC/IMPACT-PR112.md §N5.
 /-
 WSC/Shaped/SeizeShaped.lean — SHAPED prep of the production clawback validator
-`programmableSeize`.
+`programmableSeize` (task Z6).
 
 Mechanism (i) (WSC/Shaped/Shape.lean): the shape is baked into the `#prep_uplc`
 inputs function. Same flat and same application order as WSC/Prep/Seize.lean
@@ -17,7 +17,7 @@ SHAPE S1 — "one mini-ledger seize with a wallet input and a second
 base-or-not output".
 ════════════════════════════════════════════════════════════════════════════
 Two design findings, recorded because both are places a lazier shape would have
-handed over the postcondition (cf. `docs/METHOD.md` §2):
+handed over the postcondition (cf. WSC/SHAPING-RESULTS.md §3):
 
 * **A one-input/one-output shape is USELESS for conjunct 2.** With exactly one
   input and one output the ledger balance rule (`isBalanced`, a conjunct of
@@ -89,7 +89,7 @@ FIXED BY AN UPSTREAM TOOL LIMITATION, not by choice — see DEFECT D4 below:
 * both carry `txOutReferenceScript := none`, so `pairPreserved`'s
   reference-script clause is true by construction at this shape.
 
-WHY THOSE THREE, PRECISELY — **DEFECT D4** (measured): the
+WHY THOSE THREE, PRECISELY — **DEFECT D4** (new, measured this session): the
 `#prep_uplc` residual builder mis-types the else-branch of `Blaster.dite'`
 whenever the branch condition is a COMPOUND `Bool` it cannot normalize to a
 `Prop` equality. `Blaster/Optimize/Rewriting/OptimizePropNot.lean:53` rewrites
@@ -106,7 +106,8 @@ such a condition, and there are three of them on this path:
 3. `inputRest == outputRest` inside `goOuter` (:1795) — the currency entries
    after the seized one, reached when the seized policy is ada.
 
-Reducing each to ONE free leaf pair makes the prep succeed in ~1 s. **The
+Reducing each to ONE free leaf pair makes the prep succeed in ~1 s. The full
+ladder of measured variants is in WSC/status-fragments/z6-p2shaped.md. **The
 three resulting by-construction equalities are honest scope loss and are listed
 above rather than hidden.** Note what is NOT lost: the STAKING credential of the
 pair stays two independent variables (`inStk` vs `oStk`), and that is the
@@ -349,7 +350,7 @@ and the more complex one 4,647 (`WSC/goldens/K-MEASUREMENTS.md` §3).
 Contrast `WSC/Prep/Seize.lean`, which preps at 600 where the E2 vacuity probe
 PROVED no accepting context exists, and the SYMBOLIC prep of this same validator,
 which did not finish in 77 min at budget 2,000 nor in 62 min at 9,000
-(K-MEASUREMENTS §9). The shaped prep at 3800 takes ~2 s. -/
+(K-MEASUREMENTS §5.1/§5.2). The shaped prep at 3800 takes ~2 s. -/
 #prep_uplc appliedSeizeShaped3800 programmableSeize seizeShapedInputs 3800
 
 end WSC

@@ -1,4 +1,4 @@
--- ⛔ THIS GATE IS GREEN AND THAT MEANS NOTHING. `seizeModel_faithful` was FALSE at main 2306678 and was RETRACTED. The 13/13 differential test below still passes, because NO GOLDEN EXERCISES THE BEHAVIOUR PR #112 CHANGED (every continuing pair in the suite carries equal lovelace). Read this file as the case study in why a green differential test over an uncovering suite is not evidence of fidelity — see WSC/Model/SeizeModelRefuted.lean.
+-- ⛔ THIS GATE IS GREEN AND THAT MEANS NOTHING. `seizeModel_faithful` was FALSE at main 2306678 and was RETRACTED at task R1. The 13/13 differential test below still passes, because NO GOLDEN EXERCISES THE BEHAVIOUR PR #112 CHANGED (every continuing pair in the suite carries equal lovelace). Read this file as the case study in why a green differential test over an uncovering suite is not evidence of fidelity — see WSC/Model/SeizeModelRefuted.lean.
 /-
 WSC/Model/SeizeDiff.lean — **THE FIDELITY GATE** for the source-model route.
 
@@ -35,7 +35,8 @@ that got `perror` polarity backwards in `checkBalanceInvariant`
 (ProgrammableLogicBase.hs:1508), would still pass the two accepting goldens and
 would be caught only here.
 
-GOLDEN ARTEFACTS ARE NOT CANONICALISED (`docs/METHOD.md` §7, `docs/RESULTS.md` D3).  All 13 goldens have `txInfoFee = 0`; the 3 seize goldens emit their two
+GOLDEN ARTEFACTS ARE NOT CANONICALISED (`WSC/LR-CTX-AUDIT.md`, `WSC/STATUS.md`
+§3 D3).  All 13 goldens have `txInfoFee = 0`; the 3 seize goldens emit their two
 script withdrawal credentials DESCENDING; the 2 accepting seize goldens have a
 residual output with no ada entry at all.  The goldens are run here EXACTLY AS
 THEY ARE, because that is what the bytecode was executed on.  Consequently these
@@ -292,7 +293,7 @@ theorem off_purpose_goldens_all_rejected :
 
 /-! ## HONEST SCOPE CAVEATS (do not delete)
 
-1. **CAVEAT DISCHARGED: the two ACCEPTING seize goldens now satisfy
+1. **CAVEAT DISCHARGED (task Z5): the two ACCEPTING seize goldens now satisfy
    `validRewardingContext`.**  This caveat used to read "the goldens do not
    satisfy `validRewardingContext`; every golden has `txInfoFee = 0` (a builder
    artefact)".  All three of that artefact's siblings have since been fixed
@@ -305,7 +306,7 @@ theorem off_purpose_goldens_all_rejected :
    `P2_seize_relocates_only_seized` to re-derive its postcondition.  The
    REJECTING golden still fails, but only on `isBalanced`, which is intrinsic to
    its tamper (it deletes the residual output).  See
-   `docs/METHOD.md` §7 and `WSC/Goldens/Audit.lean`.
+   `WSC/LR-CTX-AUDIT.md` and `WSC/Goldens/Audit.lean`.
 2. **What the goldens do NOT exercise.**  Enumerated in
    `seizeModel_faithful`'s docstring: the constructor fall-through is exercised
    only by the 4 minting goldens (and only into a too-short field list, never

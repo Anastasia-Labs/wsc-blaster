@@ -1,10 +1,10 @@
 /-
-WSC/Props/P3_BaseWdrl.lean — **P3, THE KEYSTONE, AT SHAPE B1W**.
+WSC/Props/P3_BaseWdrl.lean — **P3, THE KEYSTONE, AT SHAPE B1W** (task N6).
 
 ════════════════════════════════════════════════════════════════════════════
-WHY THIS MODULE EXISTS — and it REVERSES part of the post-#112 regression report
+WHY THIS MODULE EXISTS — and it REVERSES part of task N3's regression report
 ════════════════════════════════════════════════════════════════════════════
-It was measured that after wsc-poc PR #112 the UNSHAPED P3 goal no longer
+Task N3 measured that after wsc-poc PR #112 the UNSHAPED P3 goal no longer
 closes (`⚠️ Undetermined` at a 600 s cap, at a 2400 s cap, at a redeemer-only
 shape and at a smaller prep budget — `WSC/Props/P3_Base.lean` §MEASUREMENT), and
 re-proved P3 over SHAPES B1RG / B1RS, which freeze the WHOLE `TxInfo`: one
@@ -20,17 +20,17 @@ at B1R, branch C of `Composition.nonEscape_of_registered` — *exit: a mini-ledg
 UTxO is spent* — cannot be closed for either composed class, and both composed
 results die.
 
-That report localised the blocker correctly ("it is the symbolic withdrawal LIST under
+N3 localised the blocker correctly ("it is the symbolic withdrawal LIST under
 `pdropList <symbolic index>`") but tested only two points: redeemer-only (fails)
 and redeemer + withdrawal map (closes in < 2 s).  **The intermediate point was
 never measured.**  It is measured here, and it closes:
 
 | cut | redeemer | rest of `TxInfo` | params | verdict | wall |
 |---|---|---|---|---|---|
-| unshaped | symbolic | symbolic | symbolic | `⚠️ Undetermined` | 602 s / 2404 s |
-| redeemer-only | `Constr 0 [I red]` | symbolic | symbolic | `⚠️ Undetermined` | 903 s |
+| unshaped (N3) | symbolic | symbolic | symbolic | `⚠️ Undetermined` | 602 s / 2404 s |
+| redeemer-only (N3) | `Constr 0 [I red]` | symbolic | symbolic | `⚠️ Undetermined` | 903 s |
 | **B1W (this module)** | **symbolic `Data`** | **symbolic** | **symbolic `Credential`** | **✅ Valid** | **≈ 4 s** |
-| B1RG/B1RS | `Constr t [I red]` | frozen | `ScriptCredential` | ✅ Valid | ≈ 2 s |
+| B1RG/B1RS (N3) | `Constr t [I red]` | frozen | `ScriptCredential` | ✅ Valid | ≈ 2 s |
 
 SHAPE **B1W** freezes exactly ONE thing: `txInfoWdrl` is a two-entry list at two
 script credentials.  Both script hashes, both amounts, the redeemer (a free
@@ -62,8 +62,7 @@ length — measured `✅ Valid` at 1 and 2 and `⚠️` (no verdict at a 900 s c
 
 THE INPUTS FUNCTION IS LITERALLY `WSC.baseInputs`, so `WSC.Runs.baseRun 600` and
 this prep's `exec` are the same term by `rfl` (§1) — the `prop`-vs-`exec` residual
-(audit F8) stays off the composition's keystone path, which is the whole point of
-stating the budget axioms against `Runs.XRun K`.
+(audit F8) stays off the composition's keystone path exactly as task A1 arranged.
 -/
 import WSC.Prep.Base
 import WSC.Runs.Base
@@ -196,7 +195,7 @@ theorem P3_B1W_negative_control :
 
 /-! ## §3 CONCRETE ACCEPTING WITNESS, K PINNED TWO-SIDED
 
-SHAPE B1RG ⊆ SHAPE B1W (§5), so the certified B1RG witness is a B1W
+SHAPE B1RG ⊆ SHAPE B1W (§5), so task N3's certified B1RG witness is a B1W
 inhabitant.  The identification below is `rfl`, so the K measurement and the
 realizability certificate transfer without a second `native_decide`. -/
 
@@ -241,7 +240,7 @@ obligation, discharged here by an inhabitant that is simultaneously ledger-valid
 Conway-redeemer-exact in BOTH directions, redeemer-covered, and accepted by the
 production bytecode.
 
-The class-level statement that does exist is the one over the SUBSET B1RG/B1RS
+The class-level statement that does exist is N3's, over the SUBSET B1RG/B1RS
 (`WSC.baseR_class_covered`, `✅ Valid` for both tags): every context of those
 sub-shapes is redeemer-covered.  §5's inclusion is what makes that a statement
 about B1W inhabitants. -/

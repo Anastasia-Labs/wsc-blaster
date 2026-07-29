@@ -1,11 +1,11 @@
 /-
-WSC/Shaped/Probe/L2Probe.lean — the SHAPE L2 LOOSENING RUNG, with its measured
+WSC/Shaped/Probe/L2Probe.lean — task V3 LOOSENING RUNG, with its measured
 outcome.  SHAPE L2 (WSC/Shaped/MintingLocalShapedIdx.lean) is SHAPE L1 with the
 `Local` arm's REGISTRATION reference-input index left SYMBOLIC.
 
 Question: does the ISSUANCE policy tolerate a symbolic index here, the way it
 tolerates a symbolic WITHDRAWAL index (SHAPE M2, closes in 2.1 s —
-`docs/METHOD.md` §2), or is the index load-bearing the way it is for the
+WSC/SHAPING-RESULTS.md §2.4), or is the index load-bearing the way it is for the
 GLOBAL validator (SHAPE G3, `Undetermined` after 906 s on a non-empty class —
 ibid. §6.2)?
 

@@ -1,11 +1,11 @@
--- ⚠️ MIXED PROVENANCE — READ PER SECTION. A blanket "PRE-#112, do not quote"
+-- ⚠️ BANNER CORRECTED AT TASK H1 (2026-07-28). The blanket "PRE-#112, do not quote"
 -- notice this file used to carry was too coarse and is replaced by the precise
--- version below, because this module also holds a POST-#112 result (`t8R_*`).
+-- version below, because task H1 lands a POST-#112 result here (`t8R_*`).
 --
 -- WHAT IS POST-#112 (quotable as a statement about production, wsc-poc main @ 2306678):
 --   * every THEOREM in this file. §2/§2b are statements about `Data` skeletons and
 --     CLAB predicates and are bytecode-independent; §3's acceptance conjuncts run
---     `applied*R.exec`, which is the PR #112 prep re-cut; §4's emptiness
+--     `applied*R.exec`, which is the PR #112 prep re-cut by task N4; §4's emptiness
 --     proofs are about redeemer maps, not bytecode.
 --   * NEW at H1: `t8R_class_covered`, `t8R_class_coverage`, `t8R_realizable`,
 --     `t8R_rejected_members_are_ledger_legal` — audit finding F23.
@@ -15,16 +15,16 @@
 --   `P1RShapedWitness.K_T1R_is_2343` / `K_T2R_is_2567` / `K_T6R_is_2777` /
 --   `K_T7R_is_2567` / `K_T8R_is_2288`, `P5RShapedWitness.K_is_1402` and
 --   `P6RShapedWitness.K_is_2196`. Each stale number is flagged in place below.
--- See `docs/RESULTS.md` §7 and `docs/LIMITATIONS.md` F23.
+-- See WSC/IMPACT-PR112.md and WSC/AUDIT.md F23.
 /-
 WSC/Props/Shaped/GlobalRealizability.lean — **the REALIZABILITY theorems for the
 re-cut global shapes, and the emptiness theorems for the ones they replace**
-(the acceptance criterion of that task).
+(task C1; the acceptance criterion of that task).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT IS PROVED HERE, AND WHAT IT IS WORTH
 ════════════════════════════════════════════════════════════════════════════
-`WSC/Props/Shaped/ShapeRealizability.lean` proves that every shape in
+`WSC/Props/Shaped/ShapeRealizability.lean` (task A2) proves that every shape in
 this library is EMPTY as a class of ledger transactions, by exhibiting a script
 witness with no redeemer-map entry:
 
@@ -63,7 +63,7 @@ made the old classes EMPTY: nothing in the ledger's redeemer bookkeeping exclude
 these transactions, and the strongest ledger predicate CLAB offers accepts a
 concrete member of each class.
 
-THE CLAB-SIDE RULE. CLAB landed the rule itself while
+COORDINATION WITH TASK C3 — DONE, NOT DEFERRED. C3 landed the rule itself while
 this unit was in flight (canonical HEAD 7174e3d): CLAB now has
 `scriptPurposesWitnessed` (the `scriptsNeeded` transcription over all six
 sources), `redeemerCoverageAllPlutus`, `noExtraRedeemersAllPlutus` and `redeemersExactAllPlutus`
@@ -102,7 +102,7 @@ open PlutusCore.Data (Data)
 open PlutusCore.ByteString (ByteString)
 open PlutusCore.Integer (Integer)
 open PlutusCore.UPLC.Utils (isSuccessful)
--- CLAB carries the Conway MissingRedeemers/ExtraRedeemers rule itself;
+-- task C3 landed the Conway MissingRedeemers/ExtraRedeemers rule in CLAB itself;
 -- §2b below states the class-level coverage in ITS vocabulary.
 open CardanoLedgerApi.V3.Contexts (redeemerCoverageAllPlutus noExtraRedeemersAllPlutus redeemersExactAllPlutus
                                    coveredBy scriptPurposesWitnessed
@@ -259,7 +259,7 @@ theorem p1RMint_rewarding_covered (cs w0 w1 h : ByteString) (rBase rMint rTls : 
     subst hw1
     simp [hw]
 
-/-! ### SHAPE T8R's FOUR-entry map (audit finding F23)
+/-! ### SHAPE T8R's FOUR-entry map (task H1, audit finding F23)
 
 SHAPE T8R needs one more `Rewarding` entry than T1R because its mini-ledger input
 is owned by a THIRD stake script (`WSC/Shaped/GlobalShapedR.lean` §7): the map is
@@ -501,7 +501,7 @@ theorem t7R_class_covered
     rw [mintOne_hasCurrencySymbol c cs tn q hc]
     exact p1RMint_minting_covered cs w0 w1 rBase rMint rTls p1ShapedRedeemerMint
 
-/-- **SHAPE T8R is redeemer-covered, for every leaf assignment** (audit
+/-- **SHAPE T8R is redeemer-covered, for every leaf assignment** (task H1, audit
 finding F23). T1R's clauses with a THIRD `Rewarding` arm: the mini-ledger input's
 owner is a stake SCRIPT (`p1ShapedBaseInS`), so `w2` is a needed script and needs
 an entry of its own. Clause 3 is vacuous (empty mint). -/
@@ -535,9 +535,9 @@ theorem t8R_class_covered
   · intro c hc
     simp [p1SOwnCtx, hasCurrencySymbol] at hc
 
-/-! # §2b THE SAME, IN CLAB'S OWN LEDGER VOCABULARY (`redeemerCoverageAllPlutus`)
+/-! # §2b THE SAME, IN CLAB'S OWN LEDGER VOCABULARY (task C3's `redeemerCoverageAllPlutus`)
 
-CLAB carries Conway UTXOW's `MissingRedeemers` / `ExtraRedeemers` rule inside
+Task C3 landed Conway UTXOW's `MissingRedeemers` / `ExtraRedeemers` rule inside
 CLAB (`CardanoLedgerApi/V3/Contexts.lean`: `scriptPurposesWitnessed` transcribes
 `scriptsNeeded` over all SIX sources, `redeemerCoverageAllPlutus` is the coverage half,
 `redeemersExactAllPlutus` both halves) and assumed the coverage half in
@@ -718,7 +718,7 @@ theorem t7R_class_coverage
          isSome_of_findRedeemer_ne_none
            (p1RMint_minting_covered cs w0 w1 rBase rMint rTls p1ShapedRedeemerMint)⟩
 
-/-- **SHAPE T8R's class-level coverage, in CLAB's own vocabulary**. Four
+/-- **SHAPE T8R's class-level coverage, in CLAB's own vocabulary** (task H1). Four
 needed scripts, four entries: the `Spending` purpose of the script-credential
 mini-ledger input and one `Rewarding` purpose per script withdrawal — `w0` (the
 running global script), `w1` (the transfer-logic script the redeemer's
@@ -765,7 +765,7 @@ Each theorem below packages three facts about ONE concrete context of the shape:
 * it satisfies `validRewardingContext` — the strongest ledger-normalization
   predicate CLAB offers, and the hypothesis of the corresponding P-theorem;
 * it satisfies CLAB's `redeemersExactAllPlutus` — **BOTH halves** of Conway UTXOW's
-  `hasExactSetOfRedeemers` (`MissingRedeemers` AND `ExtraRedeemers`, CLAB's
+  `hasExactSetOfRedeemers` (`MissingRedeemers` AND `ExtraRedeemers`, task C3's
   transcription): every needed script has an entry AND no entry names a purpose
   the transaction does not need. Machine-checked by `native_decide`;
 * it is `RedeemerCovered` — the ∀-form of the condition whose failure made the
@@ -774,7 +774,7 @@ Each theorem below packages three facts about ONE concrete context of the shape:
 
 Taken together: the class the re-proved P-theorem quantifies over contains a
 transaction that is ledger-consistent, redeemer-covered and actually accepted.
-That is the acceptance criterion. -/
+That is the acceptance criterion of task C1. -/
 
 /-- **SHAPE G1R IS REALIZABLE** (P5's shape). Budget 1600, witness K = 1541. -/
 theorem g1R_realizable :
@@ -921,7 +921,7 @@ theorem t7R_realizable :
       (ByteString.mk "DIRNODE") (ByteString.mk "DIRCS") (ByteString.mk "NODETOK") 100 1 (ByteString.mk "MMM") (ByteString.mk "ZZZ") (ByteString.mk "TLS") (ByteString.mk "ILS") (ByteString.mk "GS") (ByteString.mk "GLOBAL") (ByteString.mk "TLS") 0 0 77 99 88 50),
    P1RShapedWitness.exec_accepts_T7R_burn_at_4400⟩
 
-/-- **SHAPE T8R IS REALIZABLE** — the second half of audit finding
+/-- **SHAPE T8R IS REALIZABLE** — task H1, the second half of audit finding
 **F23**. This is the shape that exists to say something about PR #112's own new
 line, and until now it was the only shape in the library with no inhabitant at
 all. Budget 4400, witness K = **2288** (`P1RShapedWitness.K_T8R_is_2288`, pinned
@@ -960,7 +960,7 @@ theorem t8R_realizable :
       (ByteString.mk "DIRNODE") (ByteString.mk "DIRCS") (ByteString.mk "NODETOK") 100 1 (ByteString.mk "MMM") (ByteString.mk "ZZZ") (ByteString.mk "TLS") (ByteString.mk "ILS") (ByteString.mk "GS") (ByteString.mk "GLOBAL") (ByteString.mk "TLS") (ByteString.mk "WOWN") 0 0 0 77 88 66 50),
    P1RShapedWitness.exec_accepts_T8R_at_4400⟩
 
-/-- **THE TWO EXCLUDED SHAPE-T8R MEMBERS, PACKAGED**. Both are
+/-- **THE TWO EXCLUDED SHAPE-T8R MEMBERS, PACKAGED** (task H1). Both are
 `validRewardingContext` AND `redeemersExactAllPlutus` — i.e. members of exactly
 the class `t8R_realizable` inhabits and `P1R_T8` quantifies over — and the real
 bytecode rejects both. They differ from the accepted witness in the SINGLE leaf
@@ -1001,13 +1001,13 @@ open ShapeRealizability (RedeemerCoverageAllPlutus empty_of_uncovered_wdrl
 `ScriptCredential w1` and the one-entry redeemer map covers only `Rewarding w0`,
 so Conway's `MissingRedeemers` excludes the whole class. When
 `ShapeRealizability.lean` was written this needed its local `RedeemerCoverageAllPlutus`
-`Prop` as a hypothesis; CLAB has since landed the rule as
+`Prop` as a hypothesis; task C3 has since landed the rule as
 `WSC.LR_REDEEMER_COVERAGE` (LR-CTX audit row S) with the ready-made corollary
 `WSC.redeemerCoverageAllPlutus_wdrl`, so the statement is now unconditional — this is the
 first shape-emptiness result to use it. (`w0 ≠ w1` is forced by
 `validWithdrawals`, audit row L.)
 
-**F18 DOWNGRADE. The word UNCONDITIONALLY above is conditional on an
+**F18 DOWNGRADE (task G2). The word UNCONDITIONALLY above is conditional on an
 over-strong axiom.** `LR_REDEEMER_COVERAGE` asserts the ALL-PLUTUS reading of
 `MissingRedeemers`; Conway keeps only needed scripts with
 `not (isNativeScript script)` (`Alonzo/Rules/Utxow.hs:247-251`), and `w1` here is
@@ -1194,7 +1194,7 @@ counterparts do. -/
 #print axioms WSC.t2_class_is_empty
 #print axioms WSC.t6_class_is_empty
 #print axioms WSC.t7_class_is_empty
--- the five re-proved headlines: `sorryAx` is blaster's `admit` (`docs/METHOD.md` §2),
+-- the five re-proved headlines: `sorryAx` is blaster's `admit` (SPIKE-FINDINGS),
 -- and the point of the census is that NO project axiom appears in any of them.
 #print axioms WSC.P1R_T1
 #print axioms WSC.P1R_T2

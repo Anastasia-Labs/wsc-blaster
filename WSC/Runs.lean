@@ -1,6 +1,6 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
 /-
-WSC/Runs.lean — **THE LEDGER SIDE, OPTIMIZER-FREE**.
+WSC/Runs.lean — **THE LEDGER SIDE, OPTIMIZER-FREE** (task A1).
 
 WHAT THIS MODULE IS.  Four definitions, and nothing else.  Each is *the imported
 production validator running on a `ScriptContext` under a `K`-step CEK meter*:
@@ -11,11 +11,11 @@ production validator running on a `ScriptContext` under a `K`-step CEK meter*:
 No `#prep_uplc`, no `Blaster.Optimize`, no solver, no elaboration cost, no
 `Classical` embedding.  Plain, computable Lean functions.
 
-WHY IT IS A SEPARATE LEAF MODULE (this is the whole point).  These
-four definitions were introduced inside `WSC/ShapeBridge.lean`, which
+WHY IT IS A SEPARATE LEAF MODULE (this is the whole point of task A1).  These
+four definitions were introduced by task U1 inside `WSC/ShapeBridge.lean`, which
 imports the shaped preps — so `WSC/Honest.lean` could not name them without an
 import cycle (`ShapeBridge` → `Shaped/*` → `Honest`).  U1's own recommendation
-(`docs/METHOD.md` §4 finding **F3 HIGH**) was to restate the four
+(`WSC/SHAPE-BRIDGE.md` §9, audit finding **F3 HIGH**) was to restate the four
 `LR_BUDGET_*` axioms against these terms; that requires `Honest.lean` to see
 them.  This module depends only on `WSC/Prep/*`, which depend on nothing in
 `WSC/`, so BOTH `Honest.lean` and `ShapeBridge.lean` import it and they name the
@@ -42,7 +42,7 @@ WHAT THIS BUYS, precisely (each claim is checkable in one command):
    condition is discharged by reading the definition.
 4. **The Tier-A / Tier-B split dissolves for the ledger bridge.**  An unshaped
    `#prep_uplc` exists only at 600 / 900 / 1600 (higher budgets are unaffordable
-   — `WSC/goldens/K-MEASUREMENTS.md` §9).  `Runs.XRun K` exists at EVERY budget,
+   — `WSC/goldens/K-MEASUREMENTS.md` §5).  `Runs.XRun K` exists at EVERY budget,
    so the axioms can be — and now are — stated at 2500 / 3300 / 3800 / 4400 too,
    which is where P1 / P2 / P4's custody arms / P6 actually live.
 
@@ -60,11 +60,11 @@ on `appliedXShaped.prop`.  `WSC/Props/P3_BaseRun.lean` demonstrates by
 measurement that `blaster` closes a keystone-grade goal stated directly on the
 RUN form (3.7 s, `✅ Valid`, vacuity probe `✅ Expected Falsified` at the run term).
 Restating the shaped P-theorems the same way would delete `PropExecFaithful` from
-this library entirely.  That is real proving work (14 theorem groups + 14 vacuity
+the campaign entirely.  That is real proving work (14 theorem groups + 14 vacuity
 probes, each needing re-measurement), and it is NOT claimed here.
 
-PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`;
-`prog.script` is the same projection `#prep_uplc` uses
+PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`
+(task U1); `prog.script` is the same projection `#prep_uplc` uses
 (`mkProj PlutusScript 1`, `PlutusCore/UPLC/PreProcess.lean:148`), which is why the
 `exec_*` theorems are `rfl`.
 -/
@@ -79,10 +79,10 @@ namespace Runs
 open CardanoLedgerApi.V3 (Credential CurrencySymbol ScriptContext ScriptHash)
 open PlutusCore.UPLC.CekMachine (cekExecuteProgram)
 
--- `Runs.baseRun` MOVED to its own leaf module `WSC/Runs/Base.lean`,
+-- `Runs.baseRun` MOVED (task N3) to its own leaf module `WSC/Runs/Base.lean`,
 -- which this module imports, so `WSC.Runs.baseRun` is unchanged for every
 -- consumer. The move exists because after PR #112 two of the four preps this
--- module imports are substrate-broken (`docs/RESULTS.md` §7), which would
+-- module imports are substrate-broken (`WSC/IMPACT-PR112.md` §6), which would
 -- otherwise have made the BASE keystone unprovable for reasons that have
 -- nothing to do with the base validator. See that file's header.
 

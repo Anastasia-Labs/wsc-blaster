@@ -1,24 +1,24 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
 /-
 WSC/Props/Shaped/NonVacuity.lean — **EVERY OPEN NON-VACUITY OBLIGATION,
-DISCHARGED** (audit finding **F7** and the `SeizeNonVacuous` /
+DISCHARGED** (task A1; audit finding **F7** and the `SeizeNonVacuous` /
 `MintingNonVacuous`-at-2500 gaps).
 
 WHAT THIS MODULE IS FOR.  `WSC/Honest.lean`'s four `LR_BUDGET_*` axioms are each
 gated on a non-vacuity hypothesis: *some ledger-normalized context is accepted by
-`Runs.XRun K`*.  Before that restatement two of the four were recorded OPEN in that file
+`Runs.XRun K`*.  Before task A1 two of the four were recorded OPEN in that file
 (`GlobalNonVacuous` at every global budget; `SeizeNonVacuous` at every affordable
 one, where it was MEASURED FALSE) and one budget had no statement at all (minting
 at 2500, for P4's three custody arms).  All of them are theorems below.
 
 WHY THEY CAN BE CLOSED NOW, in one sentence: a non-vacuity claim is an `∃`, and
-after the run-form restatement the predicates speak about `Runs.XRun K` — the imported production
+after A1 the predicates speak about `Runs.XRun K` — the imported production
 bytecode under a `K`-step meter — which is a COMPUTABLE Lean function, so a
 concrete accepting `ScriptContext` closes the goal through the real CEK machine by
 `native_decide`.  The obstacle that kept them open was never the mathematics: it
 was that the predicates named `appliedX.prop`, an `Optimize.main` output that
 `native_decide` cannot touch, while every witness in the library runs `.exec`
-(audit **F8**, `prop`-vs-`exec`).  The run-form restatement puts the witnesses and the
+(audit **F8**, `prop`-vs-`exec`).  A1's restatement puts the witnesses and the
 statements on the same term.
 
 **WHY THIS IS A DOWNSTREAM MODULE and not `Honest.lean`.**  `Honest.lean` cannot
@@ -103,7 +103,7 @@ set_option maxRecDepth 4000000
 
 The bridge this unblocks did not previously exist at any budget above 900: the
 shaped `Local`/`DelegateTransfer`/`DelegateSeize` modules prep at 2500 and an
-unshaped `#prep_uplc` there is unaffordable (K-MEASUREMENTS §9 — minting at 1700
+unshaped `#prep_uplc` there is unaffordable (K-MEASUREMENTS §5.1 — minting at 1700
 did not finish in 48.6 min), so under the old `appliedX_K.prop` form there was no
 term to state a 2500 non-vacuity claim over.  `Runs.mintingRun 2500` needs no
 prep. -/
@@ -126,7 +126,7 @@ theorem mintingNonVacuous_at_2500 : WSC.MintingNonVacuous WSC.K_mint_custody :=
 /-! ## GLOBAL at all three published budgets
 
 This closes audit **F7**, which recorded `GlobalNonVacuous` as open in
-`WSC/Honest.lean` although a `blaster` discharge existed at 1600.  The run form closes it at
+`WSC/Honest.lean` although a `blaster` discharge existed at 1600.  A1 closes it at
 1600 AND at the two budgets that had no statement at all. -/
 
 /-- **`GlobalNonVacuous K_global_nonmember` (1600) — PROVED.  This is audit F7's
@@ -136,7 +136,7 @@ context, `validRewardingContext`-true with ZERO failing conjuncts
 gets the empty failure list).  Measured K = 1541.
 
 STRICTLY CLEANER THAN THE DISCHARGE F7 POINTED AT, and the difference is the whole
-value of the run-form restatement.  F7 pointed at
+value of A1's restatement.  F7 pointed at
 `ShapeBridge.G1NonVacuity.globalNonVacuous_at_1600`, which is `blaster` on
 `appliedGlobal1600.prop` and therefore carries `sorryAx`, and which could not be
 applied inside `Honest.lean` because of an import cycle.  This proof is
@@ -154,7 +154,7 @@ theorem globalNonVacuous_at_1600 : WSC.GlobalNonVacuous WSC.K_global_nonmember :
 `P6ShapedWitness.ctx`, `validRewardingContext` in full, measured K = 2837.
 
 Read the margin: 3300 − 2837 = 463 steps.  It is DELIBERATELY tight-ish and it is
-the reason the constant is 3300 and not 2500 — P6 was first stated at 2500,
+the reason the constant is 3300 and not 2500 — task V3 first stated P6 at 2500,
 got `✅ Valid`, and the mandatory vacuity probe then revealed the accept class was
 UNSAT, i.e. the theorem was EMPTY (`WSC/Shaped/Probe/G6Vacuous2500.lean`).  A
 non-vacuity theorem at the published budget is exactly the artifact that makes
@@ -192,9 +192,9 @@ pair keeps all 10 seized tokens and the second output sits OUTSIDE the
 mini-ledger holding an unrelated policy.  It satisfies `validRewardingContext` IN
 FULL including `isBalanced` (`WSC.P2RWitness.all_four_valid`, first conjunct).
 
-**RE-POINTED FROM SHAPE S1 TO SHAPE S1R.**  It used to name
+**RE-POINTED FROM SHAPE S1 TO SHAPE S1R BY TASK N6.**  It used to name
 `WSC.P2ShapedWitness.ctxAccept` and `…exec_accepts_at_3800` from
-`WSC/Props/Shaped/P2Shaped.lean`, since DELETED: that module is refuted at
+`WSC/Props/Shaped/P2Shaped.lean`, which task N6 DELETED: that module is refuted at
 wsc-poc `main` @ 2306678 (PR #112) — `P2a_shaped_structure` `❌ Falsified` on the
 ada top-up #112 legalised, and its K measurement `native_decide`-false because the
 seize step counts moved.  `WSC/Shaped/S1Witnesses.lean` records the deletion and
@@ -209,7 +209,7 @@ instance costs **2412** (was 3328), both inside the bound and both pinned
 two-sided by `WSC.P2RWitness.K_is_2301_and_2412`.
 
 LIMIT, stated: the 2-input accepting seize golden costs **2,905** steps
-(`WSC/goldens/K-MEASUREMENTS.md` §3, re-measured; it was 5,079) and is
+(`WSC/goldens/K-MEASUREMENTS.md` §3, re-measured by task N5; it was 5,079) and is
 still OUTSIDE 3800 only if the older figure is quoted — at 2,905 it is now INSIDE.
 This theorem certifies the bound is non-empty, not that it covers the golden
 suite. -/

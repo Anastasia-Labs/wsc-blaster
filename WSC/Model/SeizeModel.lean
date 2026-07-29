@@ -1,7 +1,7 @@
--- ⛔ AXIOM RETRACTED. `seizeModel_faithful` was FALSE at main 2306678 and has been DELETED — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. This file is now a PRE-#112 SOURCE-MODEL ARTEFACT with NO bridge to the bytecode: nothing in it is a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
+-- ⛔ AXIOM RETRACTED (task R1). `seizeModel_faithful` was FALSE at main 2306678 and has been DELETED — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. This file is now a PRE-#112 SOURCE-MODEL ARTEFACT with NO bridge to the bytecode: nothing in it is a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
 /-
 WSC/Model/SeizeModel.lean — the SOURCE MODEL of `mkProgrammableSeize`
-(`docs/METHOD.md`'s pre-planned **B3** route, §"Justification for hybrid").
+(ARCHITECTURE.md's pre-planned **B3** route, §"Justification for hybrid").
 
 WHY THIS FILE EXISTS.  P2 (seize) is measured UNREACHABLE at UPLC level:
 the cheapest accepting seize run costs **2,570 CEK steps**
@@ -9,24 +9,21 @@ the cheapest accepting seize run costs **2,570 CEK steps**
 did not finish in 77 min and at 9,000 not in 62 min (§5.1/§5.2), and the two
 vacuity probes that DID complete (budgets 600 and 1,000) returned `Valid` for
 "no accepting context exists" — i.e. every P2 theorem statable today at UPLC is
-provably vacuous.  Independently, it was established that the wall is Z3
+provably vacuous.  Independently, task Y1 established that the wall is Z3
 SEARCH rather than prep: at or above the minimal-accepting step count every
 bytecode obligation is `Undetermined` even with 3,300 s of solver time.  So the
 only route to a NON-VACUOUS P2 **at the time this file was written** was to model
 the validator at SOURCE level and carry ONE explicit compilation-fidelity bridge
 (`seizeModel_faithful`).  **Both halves of that premise have since failed**:
 shaped contexts made P2 reachable at UPLC (`WSC/Props/Shaped/P2ShapedR.lean`),
-and the bridge turned out to be FALSE and was retracted — see the
+and the bridge turned out to be FALSE and was retracted at task R1 — see the
 retraction block at the bottom of this file.
 
 WHAT IS MODELLED.  `mkProgrammableSeize`, transcribed clause-by-clause from
-  `input-output-hk/wsc-poc` @ `f918ec6` (the PRE-#112 revision of `main`) —
-      `src/programmable-tokens-onchain/lib/SmartTokens/Contracts/ProgrammableLogicBase.hs`
+  input-output-hk/wsc-poc @ 2306678:
+      src/programmable-tokens-onchain/lib/SmartTokens/Contracts/ProgrammableLogicBase.hs
 (read 2026-07-25; **line numbers below were read off that file**, not copied
-from older docs.  The bytecode this library is verified against is the LATER
-`2306678`, so these pre-#112 line numbers do NOT apply to it — that staleness is
-the subject of the retraction block at the bottom of this file).
-The entry point is `:1290-1331`; the mini-ledger walk is
+from older docs).  The entry point is `:1290-1331`; the mini-ledger walk is
 `processThirdPartyTransfer` `:1492-1545` with its per-pair helper
 `pcheckCorrespondingThirdPartyTransferInputsAndOutputs` `:1429-1475`; the value
 algebra is `pvalueEqualsDeltaCurrencySymbol` `:1677-1830` together with
@@ -38,7 +35,7 @@ helpers: `pparamsAtRefIdx` `:824-838`, `phasCSH` `:754-757`,
 `Plutarch/Core/Utils.hs:276-280`), `pdropList` (the PV11 `dropList` builtin —
 **clamps a negative count to 0**, documented at `Issuance.hs:126-130`).
 
-TRANSCRIPTION RULES OBEYED (`docs/METHOD.md` §2 layer F: blaster cannot digest
+TRANSCRIPTION RULES OBEYED (SPIKE-FINDINGS layer F: blaster cannot digest
 stdlib `List.all/any/find?`):
 1. every walk is a pattern-match recursion — no `List.all`, `List.any`,
    `List.find?`, `List.foldr`;
@@ -676,7 +673,7 @@ quantifies over, computed the same way the validator computes them, so that
 outputs" without re-deriving them. -/
 
 /-- The seized policy: the `key` of the directory node at the redeemer's
-`pdirectoryNodeIdx` (:1310-1319).  This is `docs/METHOD.md` §3-P2's
+`pdirectoryNodeIdx` (:1310-1319).  This is ARCHITECTURE.md §3-P2's
 `seizedPolicyOf`.  It reads only ledger fields — a redeemer-supplied index used
 solely to INDEX a reference input, and a `Data` field of that input's datum. -/
 def seizedPolicyOf (ctx : ScriptContext) : Option CurrencySymbol :=
@@ -736,16 +733,16 @@ WHY THIS AND NOT `appliedSeize.prop`.  The obvious phrasing of the faithfulness
 axiom, `seizeModel params ctx = true ↔ isSuccessful (appliedSeize.prop params
 ctx)`, would be **FALSE**, and measurably so: `WSC/Prep/Seize.lean` preps at
 budget 600, and the E2 vacuity probe PROVED that no context is accepted within
-600 steps (`docs/RESULTS.md` P2 row), while `seizeModel` is satisfiable.  Writing
+600 steps (`WSC/STATUS.md` P2 row), while `seizeModel` is satisfiable.  Writing
 that axiom would therefore have imported a contradiction.  Quantifying the step
 count instead states exactly the intended claim — agreement with the script the
 node runs, whose only budget is the transaction's ExUnits — and, as a bonus,
 makes P2-via-the-model the ONLY property in this library that is not
-budget-bounded (contrast ADDENDUM E1 and every other row of `docs/RESULTS.md`). -/
+budget-bounded (contrast ADDENDUM E1 and every other row of `WSC/STATUS.md`). -/
 def seizeAcceptsUnbounded (protocolParamsCS : CurrencySymbol) (ctx : ScriptContext) : Prop :=
   ∃ n, isSuccessful (seizeExecAt n protocolParamsCS ctx)
 
-/-! ## THE FIDELITY BRIDGE — **RETRACTED** (2026-07-28)
+/-! ## THE FIDELITY BRIDGE — **RETRACTED at task R1** (2026-07-28)
 
 An axiom stood here:
 

@@ -1,7 +1,7 @@
--- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Shaped/GlobalShapedR.lean — **the NODE-REALIZABLE re-cut of the global
-(transfer) validator's shapes**.
+(transfer) validator's shapes** (task C1).
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS
@@ -93,7 +93,7 @@ THE SIX RE-CUT SHAPES
 | **T7R** (P1 aggregation + mint) | 2 script wdrl, 1 redeemer | **2 script wdrl, 4 redeemers** | as T2R |
 
 The T1R/T2R sizes are exactly the measured sizes of the real accepting goldens
-(`docs/LIMITATIONS.md`: `base-spend-transfer-tx` 1 input / 2 wdrl / **3**
+(`WSC/AUDIT.md` §4b: `base-spend-transfer-tx` 1 input / 2 wdrl / **3**
 redeemers; the mint vectors 1 / 3 / **5**), so this is not a guess about what a
 node accepts — it is the shape of transactions the off-chain builder emits.
 

@@ -17,6 +17,7 @@ proved empty and **must not be quoted** — this includes `P4_local_noEscape_sha
 |---|---|---|---|---|---|
 | **P1** | PROVED, **path A and path C** (B reached, not isolable) | `P1R_T1/T2/T6/T7/T8` (`P1ShapedR.lean`); `P1BC_T3R`, `P1BC_T4R` (`P1ShapedBC.lean`) | 4400 / T1R, T2R, T6R, T7R, T8R, T3R, T4R | 2343 / 2567 / 2777 / 2567 / 2288 / 1936 + 2228 / 2696 — all pinned two-sided | `t1R…t8R_realizable`, `t3R_realizable`, `t3R_realizable_pathC`, `t4R_realizable` |
 | **P2** | PROVED — P2b unchanged; **P2a restated** for #112's ada top-up | `P2a_R_structure`, `P2b_R_containment`, `P2a_R_ada_only_tops_up` (`P2ShapedR.lean`) | 3800 / S1R | 2301 (accept) / 2412 | `s1r_realizable(Exact)` |
+| **P2b, generalized** | PROVED over values and a mint field carrying **two token names**, which removes the "one token name" caveat the P2 row used to carry | `P2b_R2_containment` (`P2ShapedR2.lean`) | 3800 / **S1R2** | 2739 (accept) / 2738 | `ctxResidual2_realizable` |
 | **P3** | PROVED, **shaped** (regressed at #112) | `P3_base_requires_global_or_seize_run_B1RG` / `_B1RS` (`P3_BaseRun.lean`), `P3_B1W_run` (`P3_BaseWdrl.lean`) | 600 / B1RG, B1RS, B1W | golden 194 | `b1RG_realizable`, `b1RS_realizable`, `b1W_realizable` |
 | **P4** | PROVED, all four arms | `P4_disjunction_at_{L1R,DT1R,DS1R}`, `P4_burnonly_arm_R`, `P4_local_noEscape_RIdx` | 900 / M1R, M2R; 2500 / L1R, L2R, DT1R, DS1R | 784 / 784 / 1681 / 1681 / 1257 / 1466 | `m1r,m2r,l1r,dt1r,ds1r_realizable`; L2R via `L2RWitness.ctx_realizable` |
 | **P4a** | PROVED | `P4a_R_*`, `P4a_RIdx_*`, `P4a_local_R` | as P4 | as P4 | as P4 |
@@ -45,15 +46,72 @@ names entry 2, which is exactly what the pre-#112 membership scan accepted.
 
 **L2R strictly strengthens L1R, at a price.** SHAPE L2R is L1R with the `Local` arm's
 registration reference-input index left symbolic, and **definitionally contains** L1R
-(`localRCtxIdx_at_one`, by `rfl`). Two riders travel with any citation of
+(`localRCtxIdx_at_one`, by `rfl`). ~~Two riders travel with any citation of
 `P4_local_noEscape_RIdx`: the headline is *derived* from `P4_local_RIdx_negative_control`
 (`✅ Valid` at a 300 s cap) via `halt_not_error`, because the direct goal is
-`⚠️ Undetermined` — the negative control is strictly stronger, since `isSuccessful` and
-`isUnsuccessful` are `True` on disjoint `State` constructors, but a reviewer should know
-which statement the solver actually saw; and **C1 at L2R is `⚠️ Undetermined` and is not
-asserted** (C1 at the concrete-index L1R, `P4a_local_R`, is unaffected). The loosened index
-is demonstrably live: `L2RWitness.ctxIdx0` at `regIdx = 0` is ledger-valid,
+`⚠️ Undetermined`; and **C1 at L2R is `⚠️ Undetermined` and is not asserted**.~~
+**BOTH RIDERS ARE NOW RETIRED** — see §1.1 immediately below. The derivation via
+`halt_not_error` remains in the tree and remains strictly stronger (`isSuccessful` and
+`isUnsuccessful` are `True` on disjoint `State` constructors), but the direct statements
+are now proved as well, so a reviewer no longer has to follow the indirection. The
+loosened index is demonstrably live: `L2RWitness.ctxIdx0` at `regIdx = 0` is ledger-valid,
 redeemer-covered, satisfies `noEscape`, and is **rejected** by the real bytecode.
+
+### 1.1 Two obligations closed by a pinned Z3 random seed
+
+`WSC/Props/Shaped/P4LocalShapedRDirect.lean` proves, as real `theorem`s closed by the
+`blaster` **tactic** (so an `⚠️ Undetermined` hard-fails the build rather than warning):
+
+| theorem | statement | at the default seed |
+|---|---|---|
+| `L2R_noEscape_direct` | SHAPE L2R's `noEscape` headline, **directly** | `⚠️ Undetermined` @ 300 s |
+| `L2R_C1_direct` | C1 at L2R — an accepted `Local` mint runs the minting-logic script | `⚠️ Undetermined` @ 300 s |
+
+The **only** difference from `WSC/Shaped/Probe/L2RProbe.lean` is `(random-seed: 7)`. Both
+are shipped with `L2R_vacuity_seed7` and `L2R_tightness_seed7`, `✅ Expected Falsified` at
+the same seed — mandatory, because a `Valid` is an `unsat` on the negated goal and an
+inconsistent encoding would produce one too. Hit rates over `smt.random-seed` 0–99 driven
+at the dumped query: **94/100** for C1, **56/100** for the headline; Z3's default seed is 0
+and is in the failing set for both. Rules for using this — in particular **never set a seed
+globally**, since seed 17 was measured *breaking* a currently-passing proof — are in
+[`METHOD.md`](METHOD.md) §2.3.
+
+### 1.2 P3 and P4a, over the UNSHAPED preps, at literal redeemer indices
+
+A **second and incomparable** class family, landed alongside the shaped results, never
+instead of them. No prep shape at all: these run against `WSC.appliedBase` @ 600 and
+`WSC.appliedMinting900` @ 900 — the same unshaped terms recorded elsewhere as
+`⚠️ Undetermined` — under one hypothesis pinning the redeemer's index to a **literal**.
+Every list length in the context, and all five dimensions `Coverage.family_invariants`
+freezes, stay symbolic. Neither the `validSpendingContext` nor the `validMintingContext`
+hypothesis is assumed, so these are strictly stronger than the corresponding shaped
+statements on that axis.
+
+| theorem(s) | module | prep | rungs | measured |
+|---|---|---|---|---|
+| `P3_idx_T0` | `WSC/Props/P3_BaseIdx.lean` | `appliedBase` @ 600, **unshaped** | index 0, constructor tag **symbolic** — **both redeemer arms in one theorem** | ✅ Valid, 1.8 s |
+| `P3_idx_gm1/g0/g1/g2/g3/g5/g10`, `P3_idx_s0` | same | same | i = −1, 0, 1, 2, 3, 5, 10; seize arm at 0 | ✅ Valid, 1.6–2.5 s each |
+| `P3_idx_g15` | `WSC/Props/P3_BaseIdx15.lean` | same | i = 15, the top rung | ✅ Valid, 88 s |
+| `P4a_idx_burn0/burn1/burn10` | `WSC/Props/P4_MintingIdx.lean` | `appliedMinting900` @ 900, **unshaped** | `BurnOnly` i = 0, 1, 10 | ✅ Valid, 1.0–2.3 s each |
+
+**`P4a_idx_burn0` retires the headline `⚠️ Undetermined` of this project.**
+`P4a_mint_runs_minting_logic` (`WSC/Props/P4_Minting.lean`) is the obligation that
+returned three identical no-verdicts at 296 s, 1,748 s and 3,208 s of Z3, and that
+[`METHOD.md`](METHOD.md) §2 used as its motivating example for prep-shaping. The same
+obligation, same prep, same budget, closes in 1.9 s at a literal burn index. METHOD.md §2
+now says so plainly rather than substituting a different example.
+
+Every rung ships with a vacuity probe (`✅ Expected Falsified` — accepting contexts of the
+class exist inside the budget) and with **witness-membership lemmas** proved by
+`native_decide`: the library's own certified accepting contexts — `P3Witness.ctx` and
+`ctxS` (ledger-valid, Conway-redeemer-exact, K = 194 pinned two-sided) and `P4Witness.ctx`
+(the `mint.burnonly` golden, K = 784) — are **inside** these classes, so each rung
+inherits the existing four-point-bar evidence instead of needing new witnesses.
+
+**Do not read this as "P3 is unshaped again".** It is not. The `Data`-skeleton residual is
+*traded* for a one-dimensional, ledger-expressible redeemer-index residual. The trade, the
+measured wall (i = 20 is `⚠️ Undetermined` at 600 s; `BurnOnly 25` at 900 s) and the proof
+that the ladder cannot be collapsed are in [`LIMITATIONS.md`](LIMITATIONS.md) §1.1.
 
 ---
 

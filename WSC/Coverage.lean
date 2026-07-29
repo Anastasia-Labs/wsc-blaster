@@ -1,11 +1,13 @@
 /-
 WSC/Coverage.lean — **THE SHAPE-COVERAGE QUESTION, STATED IN LEAN, AND ANSWERED
-IN THE NEGATIVE FOR THIS LIBRARY'S SIXTEEN SHAPES** (audit finding
-**F2** second half; the family grew from twelve to sixteen as SHAPE L2R, SHAPE
-T8R and the re-cut SHAPES T3R/T4R joined it).
+IN THE NEGATIVE FOR THIS LIBRARY'S SIXTEEN SHAPES** (task E4, audit finding
+**F2** second half; extended from twelve to thirteen at the G stage, 2026-07-25,
+when SHAPE L2R closed audit **F19**; to fourteen at the N6 stage, 2026-07-28,
+when SHAPE T8R joined; to SIXTEEN at task H2 the same day, when the re-cut
+SHAPES T3R and T4R joined).
 
-**ESTABLISHED AGAINST wsc-poc `main` @ 2306678 (PR #112).** This module briefly
-carried a `⚠️ PRE-#112` banner because §5's refutation
+**RE-ESTABLISHED AGAINST wsc-poc `main` @ 2306678 (PR #112) — task N6.** This
+module briefly carried a `⚠️ PRE-#112` banner (task N1) because §5's refutation
 rests on witnesses ACCEPTED BY THE REAL BYTECODE, and #112 replaced that
 bytecode. The banner is removed because the refutation was RE-MEASURED, not
 re-assumed: all three missed transactions are still `validRewardingContext ∧
@@ -17,30 +19,31 @@ T1R's own certified inhabitant's K — so the coincidence that makes §5's point
 #112 exactly.
 
 **WHAT DID NOT SURVIVE: §7.** The pre-#112 §7 said P3 was the one property in
-this library proved over a COVERING class and needing no coverage argument.
+the campaign proved over a COVERING class and needing no coverage argument.
 PR #112 gave the base validator a real redeemer, P3 no longer closes unshaped
-(measured `⚠️ Undetermined` at a 600 s cap and again at 2400 s), and that
+(task N3 measured `⚠️ Undetermined` at a 600 s cap and again at 2400 s), and that
 sentence is now FALSE. It is not repaired by re-pointing; §7 below states the
 replacement, which is a genuinely different and weaker-but-honest claim.
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS
 ════════════════════════════════════════════════════════════════════════════
-Every UPLC result in this library is bounded twice: by a CEK step budget `K`
-and by a fixed `Data` skeleton — a SHAPE. `docs/METHOD.md` §4 records the
+Every UPLC result in this campaign is bounded twice: by a CEK step budget `K`
+and by a fixed `Data` skeleton — a SHAPE. `WSC/SHAPE-BRIDGE.md` §10 records the
 consequence in one line:
 
 > the bridge says "shaped theorem about σ's leaves ⟹ statement about every
 > `ScriptContext` in `range σ`", and says **nothing** about contexts outside
 > `range σ`.
 
-`docs/LIMITATIONS.md` F2 calls the missing argument the binding constraint, and
+`WSC/AUDIT.md` §8 F2 calls the missing argument the binding constraint, and
 audit §9.3 says "do not believe any UPLC result is universally quantified over
 transactions". Until now the gap was an UNKNOWN: nobody had written down what
 coverage would even mean, so nobody could say whether it was within reach.
 
 This module writes the statement down (§1), and then decides it — negatively —
-for all sixteen re-cut shapes (§6). **The result is a theorem, not
+for the sixteen re-cut shapes of tasks C1/C2, the G stage, the N6 stage and
+task H2 (§6). **The result is a theorem, not
 an absence of one**: the family does not cover, at a size bound that admits
 nothing bigger than the shapes themselves already contain, and the three
 witnesses are node-realizable transactions that the production
@@ -57,7 +60,7 @@ WHAT IS PROVED HERE, AND WHAT IS NOT — read this before quoting anything
    *exactly SHAPE T1R's own size*. Two independent witnesses.
 2. `not_covers_with_three_reference_inputs` — likewise at `SizeBound 2 3 2 2 0`.
 3. Each witness is `validRewardingContext` **and** `redeemersExactAllPlutus` — the two
-   conjuncts `WSC.t1R_realizable` quotes for this library's own certified
+   conjuncts `WSC.t1R_realizable` quotes for the campaign's own certified
    inhabitant — and each is ACCEPTED by the real compiled global validator in
    `Runs.globalRun 4400`, by `native_decide` on the CEK machine (§5).
 4. `p3_lives_over_the_wdrlPair_class` — P3, the keystone, over `WSC.WdrlPair`.
@@ -65,7 +68,7 @@ WHAT IS PROVED HERE, AND WHAT IS NOT — read this before quoting anything
    over the UNSHAPED class […] P3 needs no coverage argument at all […] the
    single most important sentence in this module"*. **PR #112 made that false**
    and the theorem is deleted: the base validator now reads an index out of a
-   real redeemer, and the unshaped goal did not close at a 600 s cap,
+   real redeemer, and task N3 could not close the unshaped goal at a 600 s cap,
    a 2400 s cap, a redeemer-only shape, or a smaller prep budget. The
    replacement is genuinely weaker — P3 is SHAPED now — but it keeps the part
    that mattered: `wdrlPair_char` characterises the class **both ways** in
@@ -77,16 +80,16 @@ WHAT IS PROVED HERE, AND WHAT IS NOT — read this before quoting anything
    (the two-script withdrawal map): a `Withdrawals` list is in the range of
    `p1ShapedWdrl` **iff** it has length 2 and both credentials are script
    credentials. This is the unit of work a coverage programme would have to do,
-   and it is here so that `docs/LIMITATIONS.md` §1's cost estimate is an extrapolation
+   and it is here so that `WSC/COVERAGE.md`'s cost estimate is an extrapolation
    from a measured unit rather than a guess.
 
 **NOT PROVED, and NOT claimed.**
 
 * This is **not** "coverage is impossible". It is "*these sixteen shapes* do not
-  cover *this bound*", plus an arithmetic argument in `docs/LIMITATIONS.md` §1 that the
+  cover *this bound*", plus an arithmetic argument in `WSC/COVERAGE.md` that the
   enumeration route is not affordable. A different, larger family could cover a
   smaller bound; nothing here rules that out.
-* The three counterexample contexts meet this library's own realizability bar
+* The three counterexample contexts meet the campaign's own realizability bar
   (`validRewardingContext ∧ redeemersExactAllPlutus`), which `WSC/Realizability.lean`
   states is **NECESSARY, NOT SUFFICIENT** for node acceptance — fees, witness-set
   agreement and the UTxO set are unmodelled. They are exactly as realizable as
@@ -128,16 +131,16 @@ mechanically from the `def` signatures of the sixteen shape builders at this
 revision (`WSC/Shaped/{GlobalShapedR, GlobalShapedP1BC, MintingShapedR,
 MintingShapedRIdx, MintingLocalShapedR, MintingLocalShapedRIdx,
 MintingDelegateShapedR, SeizeShapedR}.lean`); the free-leaf count in each docstring is the builder's own
-arity, and the totals are reported in `docs/LIMITATIONS.md` §1
+arity, and the totals are reported in `WSC/COVERAGE.md` §3.
 
 **CORRECTED AT THE G STAGE (2026-07-25).** This paragraph used to end *"SHAPE L2
-and the ten pre-re-cut shapes are deliberately not in the family: L2's class is proved
+and the ten pre-C2 shapes are deliberately not in the family: L2's class is proved
 empty (audit F19)"*. That misread F19: what is proved empty is SHAPE **L2**
 (`WSC/Shaped/MintingLocalShapedIdx.lean`), and F19 is the finding that it had no
 re-cut. F19 is now CLOSED — SHAPE **L2R**
 (`WSC/Shaped/MintingLocalShapedRIdx.lean`) is the re-cut, it is node-realizable,
 and `rangeL2R` is in the family as of this revision. The correct statement is:
-SHAPE L2 and the ten pre-re-cut shapes are deliberately **not** in the family because
+SHAPE L2 and the ten pre-C2 shapes are deliberately **not** in the family because
 their classes are proved empty by `ShapeRealizability`, and adding an EMPTY class
 to a family can only make a coverage claim weaker, never stronger. Adding a
 NON-empty one — which is what L2R is — makes it stronger, which is why L2R is in.
@@ -147,7 +150,7 @@ import WSC.Props.Shaped.RealizableShapes
 import WSC.Props.P3_Base
 import WSC.Runs
 import WSC.Realizability
--- SHAPES T3R / T4R, the two re-cuts that reach the containment
+-- task H2: SHAPES T3R / T4R, the two re-cuts that reach the containment
 -- dispatch's PATH B/C arm and `pvalueFromCred`'s PHASE 3.
 import WSC.Shaped.GlobalShapedP1BC
 
@@ -219,7 +222,7 @@ validator's purpose): CLAB's `validScriptContext` plus "the running purpose is
 def ValidRewarding (ctx : ScriptContext) : Prop :=
   validRewardingContext ctx = true
 
-/-- The library's own realizability bar at a context: CLAB's ledger predicate
+/-- The campaign's own realizability bar at a context: CLAB's ledger predicate
 AND both halves of Conway's exact-redeemer rule. These are the two conjuncts
 `WSC.t1R_realizable` quotes; §5's witnesses satisfy the same two, and nothing
 more is claimed for them. -/
@@ -346,8 +349,8 @@ def rangeT8R : ShapeClass := fun ctx =>
       key next tlsH ilsH gsCS w0 w1 w2 a0 a1 a2 rBase rTls rOwn fee
       = ctx
 
-/-- The range of shape builder `p1BCShapedCtx` — **SHAPE T3R**, 44 free leaves.
-The one shape in the family whose expected value carries TWO token
+/-- The range of shape builder `p1BCShapedCtx` — **SHAPE T3R**, 44 free leaves
+(task H2). The one shape in the family whose expected value carries TWO token
 names, so it is the one whose containment runs `checkWholesaleThenBuiltin`
 (PATHS B/C) rather than the single-asset scan. Certified inhabitant:
 `P1BCShapedWitness.ctxB`, via `WSC.t3R_realizable`. -/
@@ -365,8 +368,8 @@ def rangeT3R : ShapeClass := fun ctx =>
       w0 w1 a0 a1 rBase rTls fee
       = ctx
 
-/-- The range of shape builder `p1AggRCtx` — **SHAPE T4R**, 42 free leaves.
-Two mini-ledger inputs, so `pvalueFromCred` enters its PHASE 3
+/-- The range of shape builder `p1AggRCtx` — **SHAPE T4R**, 42 free leaves
+(task H2). Two mini-ledger inputs, so `pvalueFromCred` enters its PHASE 3
 builtin accumulation. Certified inhabitant: `P1BCShapedWitness.ctxAgg`, via
 `WSC.t4R_realizable`. Note this is the only shape in the family with THREE
 inputs, so it is also the one that makes the `SizeBound` `mIn` dimension bite. -/
@@ -587,17 +590,17 @@ theorem inv_S1R : ∀ ctx, rangeS1R ctx → ShapeInvariants ctx := by
 
 end Invariants
 
-/-- **The family**: all sixteen re-cut shapes — every shape in this library whose
-class is not proved empty.
+/-- **The family**: the sixteen re-cut shapes of tasks C1/C2, the G stage, the
+N6 stage and task H2 — every shape in this library whose class is not proved empty.
 
-**TWELVE → THIRTEEN (2026-07-25).** `rangeL2R` joined when SHAPE
+**TWELVE → THIRTEEN at the G stage (2026-07-25).** `rangeL2R` joined when SHAPE
 L2R landed (audit **F19**).
 
-**THIRTEEN → FOURTEEN (2026-07-28).** `rangeT8R` joined when
-SHAPE T8R landed — the shape that exercises PR #112's new
+**THIRTEEN → FOURTEEN at the N6 stage (2026-07-28).** `rangeT8R` joined when
+SHAPE T8R landed (task N4) — the shape that exercises PR #112's new
 `ownerWdrlIdxs` script-owner arm.
 
-**FOURTEEN → SIXTEEN (2026-07-28).** `rangeT3R` and `rangeT4R` joined
+**FOURTEEN → SIXTEEN at task H2 (2026-07-28).** `rangeT3R` and `rangeT4R` joined
 when the re-cuts of SHAPES T3/T4 landed — the first shapes in the library whose
 containment leaves dispatch PATH A (T3R) and whose input total is computed by
 CIP-153 builtin accumulation (T4R). Both carry a CERTIFIED inhabitant
@@ -617,7 +620,7 @@ known non-empty only through a solver model (`D9_T8R_vacuity`, `✅ Expected
 Falsified`). That distinction costs nothing here, because §6 uses the family only
 to REFUTE coverage and a refutation over a larger family is stronger regardless;
 it would matter if the family were ever used to support a POSITIVE coverage
-claim, and `docs/LIMITATIONS.md` §1 §"Shape roster" flags it at the one place that
+claim, and `WSC/COVERAGE.md` §"Shape roster" flags it at the one place that
 could. -/
 def recutFamily : List ShapeClass :=
   [rangeG1R, rangeG6R, rangeT1R, rangeT2R, rangeT3R, rangeT4R, rangeT6R, rangeT7R,
@@ -652,7 +655,7 @@ theorem family_invariants :
 Without this the negative results of §6 could be an artefact of a mis-copied
 binder list: a range predicate that accidentally denoted the empty set would
 make `Covers` false for a reason that has nothing to do with coverage. The
-library's own certified SHAPE-T1R inhabitant is exhibited INSIDE the family. -/
+campaign's own certified SHAPE-T1R inhabitant is exhibited INSIDE the family. -/
 
 /-- CONTROL: `P1RShapedWitness.ctxOk` — the context `WSC.t1R_realizable`
 certifies and `WSC.P1R_T1` reasons about — is in `rangeT1R`, hence in the
@@ -682,12 +685,12 @@ theorem not_covers_of_invariant {fam : List ShapeClass}
 /-! ════════════════════════════════════════════════════════════════════════
 ## §5 THREE MISSED TRANSACTIONS
 
-Each is `P1RShapedWitness.ctxOk` — this library's own certified SHAPE-T1R
+Each is `P1RShapedWitness.ctxOk` — the campaign's own certified SHAPE-T1R
 inhabitant, accepted by the production bytecode in **2,343** CEK steps
 (`WSC.t1R_realizable`, `P1RShapedWitness.K_T1R_is_2343`) — with **exactly one**
 `Data`-skeleton feature changed. Every leaf scalar is untouched.
 
-**RE-MEASURED AT wsc-poc `main` @ 2306678 (PR #112): THE REFUTATION
+**RE-MEASURED AT wsc-poc `main` @ 2306678 (PR #112), task N6: THE REFUTATION
 REPRODUCES, unchanged in substance.** All three contexts are still
 `validRewardingContext ∧ redeemersExactAllPlutus`, still ACCEPTED by the
 post-#112 `programmableLogicGlobal`, still outside all sixteen shapes, still
@@ -744,7 +747,7 @@ def ctxAlwaysRange : ScriptContext :=
       { P1RShapedWitness.ctxOk.scriptContextTxInfo with
         txInfoValidRange := alwaysRange } }
 
-/-! ### §5.1 All three are realizable, at exactly this library's own bar
+/-! ### §5.1 All three are realizable, at exactly the campaign's own bar
 
 `validRewardingContext ∧ redeemersExactAllPlutus` — the two conjuncts `WSC.t1R_realizable`
 quotes. `native_decide`; no solver, no project axiom. -/
@@ -785,7 +788,7 @@ theorem ctxAlwaysRange_accepted :
 /-- **THE MEASUREMENT THAT MAKES THE GAP CONCRETE.** Each of the three missed
 transactions halts in EXACTLY 2,343 CEK steps and budget-errors at 2,342 — the
 same two-sided bracket `P1RShapedWitness.K_T1R_is_2343` pins for the shape's own
-certified inhabitant (re-measured post-#112; it was 2,603 before, on both
+certified inhabitant (task N6 re-measurement; it was 2,603 pre-#112, on both
 sides, so the coincidence survived the rewrite).
 
 So the three are indistinguishable from a covered transaction *by the machine*:
@@ -860,7 +863,7 @@ theorem not_covers_with_three_reference_inputs :
     ctxThreeRefIns_realizable.1 ctxThreeRefIns_size ctxThreeRefIns_outside
 
 /-- **The headline, in one term.** All three missed transactions are realizable
-at this library's own bar AND accepted by the production `programmableLogicGlobal`
+at the campaign's own bar AND accepted by the production `programmableLogicGlobal`
 bytecode at the budget P1 is proved at. -/
 theorem missed_transactions_are_realizable_and_accepted :
     (RealizableRewarding ctxTwoSigners ∧ isSuccessful (Runs.globalRun 4400 ppCS ctxTwoSigners))
@@ -878,9 +881,9 @@ hypothesis is `validSpendingContext ctx` and nothing else: no shape, no `Data`
 skeleton, no list length. So the class it ranges over is `⊤`, and the
 one-element family `[unshapedClass]` covers **every** bound trivially.
 
-This is worth stating loudly because it is the only property in this library of
+This is worth stating loudly because it is the only property in the campaign of
 which it is true, and because it is the existence proof for the alternative
-route `docs/LIMITATIONS.md` §1 recommends: an unshaped prep needs no coverage
+route `WSC/COVERAGE.md` §6 recommends: an unshaped prep needs no coverage
 argument *at all*. P3's remaining bound is the CEK budget (600 steps), which is
 orthogonal and is bridged by `WSC.LR_BUDGET_base` — a bound this module does
 not address and does not claim to. -/
@@ -897,22 +900,22 @@ theorem unshaped_covers (Valid Bound : ScriptContext → Prop) :
   exact ⟨unshapedClass, by simp, trivial⟩
 
 /-- **P3 NO LONGER LIVES OVER THE COVERING CLASS — and what it lives over
-instead is the ONE class in this library with a complete ledger-vocabulary
-characterisation.** (After wsc-poc PR #112.)
+instead is the ONE class in the campaign with a complete ledger-vocabulary
+characterisation.** (Task N6, after wsc-poc PR #112.)
 
 WHAT THIS THEOREM USED TO SAY.  `p3_lives_over_a_covering_class` was
 `WSC.P3_base_requires_global_or_seize` with a vacuous class hypothesis inserted:
 P3 held over `unshapedClass`, i.e. over EVERY `ScriptContext`, and this module's
-prose called it *"the only property in this library of which this is true"*.
+prose called it *"the only property in the campaign of which this is true"*.
 That sentence is **false of production** at `main` @ 2306678 and the theorem it
 rested on no longer exists.  #112 replaced the base validator's `pfix` scan of
 `txInfoWdrl` with `pdropList <index read from the redeemer>`, and a symbolic
-index into a symbolic-LENGTH list does not close; measured
+index into a symbolic-LENGTH list does not close: task N3 measured
 `⚠️ Undetermined` at a 600 s cap, at a 2400 s cap, at a redeemer-only shape and
 at a smaller prep budget.
 
-WHAT REPLACES IT, and it is much closer to the old statement than the first
-regression report suggested.  P3 now holds over `WSC.WdrlPair` — *the withdrawal map has
+WHAT REPLACES IT, and it is much closer to the old statement than task N3's
+report suggested.  P3 now holds over `WSC.WdrlPair` — *the withdrawal map has
 two entries, both at script credentials* — with the redeemer, both script
 PARAMETERS and every other `TxInfo` field still fully symbolic
 (`WSC.P3_base_requires_global_or_seize_run_W`, `WSC/Props/P3_BaseWdrl.lean`,
@@ -923,7 +926,7 @@ directions, non-circular characterisation:
 
     WdrlPair ctx  ↔  wdrl.length = 2 ∧ every entry's credential is a script hash
 
-So for P3 — alone in this library — the coverage question of §8 is not a
+So for P3 — alone in the campaign — the coverage question of §8 is not a
 research programme, it is a fifteen-line theorem that already exists.  The
 statement below is that pairing, made explicit. -/
 theorem p3_lives_over_the_wdrlPair_class (globalCred seizeCred : Credential) :
@@ -951,7 +954,7 @@ with structured datums, two outputs, a withdrawal map, a redeemer map and a
 `Data`-encoded redeemer; the sixteen shapes together have 586 free leaves (500
 plus SHAPE T3R's 44 and SHAPE T4R's 42). The
 extrapolation, and why the other side of the ledger (the number of skeletons)
-makes the exercise pointless anyway, is `docs/LIMITATIONS.md` §1§5. -/
+makes the exercise pointless anyway, is `WSC/COVERAGE.md` §4-§5. -/
 
 theorem wdrl_range_char (w : Withdrawals) :
     (∃ w0 w1 a0 a1, p1ShapedWdrl w0 w1 a0 a1 = w)
@@ -1013,7 +1016,7 @@ Per resolved UTxO (input, reference input or output) the factors are
   one token name" — i.e. exactly what `Shape.adaOnly` and `Shape.adaPlusOne`
   offer, and nothing else.
 
-`docs/LIMITATIONS.md` §1 gives the derivation and the two numbers this section
+`WSC/COVERAGE.md` §4 gives the derivation and the two numbers this section
 proves. -/
 
 /-- Skeletons per resolved UTxO, at `valueShapes` value profiles. -/
@@ -1054,7 +1057,7 @@ global validator cannot run without its protocol-params reference input and the
 directory node the redeemer points at), 1 output, ≤1 withdrawal, 0–1 signatories:
 **9,269,489,664**. At the measured ~1.3 s prep + ~2 s solve per shape that is
 ≈ 971 single-core CPU-years, for ONE property, at the smallest bound where the
-question is even meaningful. `docs/LIMITATIONS.md` §1 -/
+question is even meaningful. `WSC/COVERAGE.md` §5. -/
 theorem skeletons_at_minimal_transfer_size :
     skeletonLowerBound 1 2 1 1 2 2 9 2 = 9269489664 := by native_decide
 
