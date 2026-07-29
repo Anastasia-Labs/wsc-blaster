@@ -331,9 +331,14 @@ in `WSC/Prep/`, so no theorem can quietly be about a partially applied term.
 
 ## 9. Legacy label glossary
 
-In-source docstrings cite labels from the design documents this repository consolidated.
-The labels are kept because they are load-bearing in the Lean sources; this is what they
-mean.
+In-source docstrings cite labels from the design and campaign documents this repository
+consolidated. The labels are kept because they are load-bearing in the Lean sources — they
+name specific obligations, tiers and lemmas — and because rewriting a hundred docstrings
+around them would risk changing what they say.
+
+**Read a citation like `docs/METHOD.md §5.1` or `docs/METHOD.md §3-P1` as a label, not as a
+heading of this file.** Where a cited section number does not match one of this document's
+own headings (§1–§9), it is one of the design document's, and the table below is the key.
 
 | label | meaning |
 |---|---|
@@ -348,6 +353,10 @@ mean.
 | **§5.3** | the grouping and naming of the assumption base (`LR1`–`LR7`, `TS1`–`TS5`, `lr_scriptcontext_faithful` = `LR6`) — now `WSC/Honest.lean` |
 | **`L2.5`** | P2 does not claim the directory node is authentic; that is P5's job |
 | **ADDENDUM v3** | the binding review resolutions `E1`–`E11` below |
+| **§2 route B3** | the source-model fallback route in the phase plan — **dead** (see `route B3` above) |
+| **§2 layer F** | the tractability spike's layer F: the real CIP-153 `Value` denotations, three of whose four lemmas the solver could not close as written — the finding that forced blaster-friendly restatements upstream |
+| **§3-P1 … §3-P6** | the per-property statements of §3, one per property (`§3-P1` = the transfer containment inequality, `§3-P2` = the seize structure/containment pair, and so on) |
+| **`D3`** | the ground-truth gate: a postcondition may name `ScriptContext` fields and nothing else — the anti-tautology rule of §5 |
 | **route B3** | the source-model route — **dead**, both faithfulness axioms refuted and deleted |
 | **ADDENDUM E1** | bounded-transaction scope: every UPLC result is bounded by a CEK step budget, stated everywhere |
 | **ADDENDUM E2 / E10** | the empirical tractability spike that gated P1/P2, and the relabelled PROVEN/ASSUMED/DEFERRED partition |
