@@ -43,7 +43,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 | DirWF `directory_partition` | `DirWF` / `DIRWF` | three conjuncts per ADDENDUM E4 |
 | LR1…LR7 (this file) | per-tx `valid*` conjuncts | consequences of `LR_CTX`; kept named so each proof cites exactly the rule it needs |
 
-## CORRECTION LOG (2026-07-25)
+## CORRECTION LOG, ENTRIES 1-6 (2026-07-25)
 
 1. `LR_BUDGET_*` restated: the bound is on **CEK STEPS** (not `txSize`, which was
    a proxy with no proven relation to step count) and the constants are
@@ -70,7 +70,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 6. Added the missing §5.3 ledger-trigger axioms and `TS_MINTING_IDENTITY`;
    recorded the three §5.3 items that are deliberately NOT stated here.
 
-## CORRECTION LOG (2026-07-25)
+## CORRECTION LOG, ENTRY 7 (2026-07-25)
 
 7. `DirWF` gained its FOURTH conjunct, `(iv) dirNoOverlap … (dirPreState ctx)` —
    the interval-partition property of `docs/METHOD.md` §5.3's
@@ -85,7 +85,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
    for every directory insert. Escape-critical; same discharge (U10).
    Ledger-level counterpart: `DIRWF_L` in `WSC/Composition.lean`.
 
-## CORRECTION LOG (2026-07-25)
+## CORRECTION LOG, ENTRIES 8-9 (2026-07-25)
 
 8. **The four `LR_BUDGET_*` axioms are restated against `Runs.XRun K`**
    (`WSC/Runs.lean`) instead of `appliedX_K.prop`. This is audit finding **F3**'s
