@@ -327,6 +327,10 @@ and it dominates the whole build. Treat its wall time as a distribution, not a n
    are affordable today on the current substrate is an **untested hypothesis, deliberately
    not asserted**.
 
+The `.lean.disabled` probes under `WSC/goldens/prep-probes/` are the reproduction inputs
+for the superseded, interpreted measurements this table replaced; they are kept as the
+provenance of the figures in the "overstated by" column, not as something to run.
+
 By contrast every SHAPED prep is essentially budget-independent: B1 0.71 s · M1 0.75 s ·
 M2 0.81 s · G1 0.83 s · G6 1.1 s · L1/DT1/DS1 1.2 s · T1 1.0 s · T2 1.2 s · T6/T7 2.1 s ·
 S1 3.5 s. That gap is the entire argument for shaping — see `docs/METHOD.md` §2.

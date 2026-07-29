@@ -204,6 +204,14 @@ ledger-deserialisable at PV11 all along (the golden driver round-trips each one
 through the written file and re-runs it); they simply could not be read by
 PlutusCoreBlaster until `3fdd3fb`.
 
+**A real loss, recorded rather than glossed:** no Lean module currently *executes* an
+applied golden flat. The module that did was deleted as redundant — the fact it was cited
+for (non-vacuity at budget 1600) is now carried by a theorem about the term P5 actually
+quantifies over, which is strictly better — but the applied-golden execution path is no
+longer exercised from Lean, and the K values in `K-MEASUREMENTS.md` survive as
+measurements reproducible via `KMeasure.lean.disabled` rather than as theorems. Restoring
+it is a ~10-line module and adds zero solver verdicts.
+
 ## Notes / open issues
 
 - **The upstream benchmark arity bug is FIXED.** The pre-#112 note here recorded
