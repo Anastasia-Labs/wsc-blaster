@@ -349,7 +349,7 @@ and the more complex one 4,647 (`WSC/goldens/K-MEASUREMENTS.md` §3).
 Contrast `WSC/Prep/Seize.lean`, which preps at 600 where the E2 vacuity probe
 PROVED no accepting context exists, and the SYMBOLIC prep of this same validator,
 which did not finish in 77 min at budget 2,000 nor in 62 min at 9,000
-(K-MEASUREMENTS §5.1/§5.2). The shaped prep at 3800 takes ~2 s. -/
+(K-MEASUREMENTS §9). The shaped prep at 3800 takes ~2 s. -/
 #prep_uplc appliedSeizeShaped3800 programmableSeize seizeShapedInputs 3800
 
 end WSC

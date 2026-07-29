@@ -1595,9 +1595,9 @@ budget.  Measured cost of building one:
 | validator | budget | unshaped symbolic prep | verdict |
 |---|---|---|---|
 | `programmableLogicBase` | 600 | 1.0 s | Tier A |
-| `programmableTokenMinting` | 600 / 900 | 11.1 s / 27.6 s (K-MEASUREMENTS §5.1) | Tier A at 900 |
-| `programmableTokenMinting` | 1200 | 131.6 s (K-MEASUREMENTS §5.1) | — |
-| `programmableTokenMinting` | 1700 | **never completed in 48.6 min** (K-MEASUREMENTS §5.1) | 2500 unreachable |
+| `programmableTokenMinting` | 600 / 900 | 11.1 s / 27.6 s (K-MEASUREMENTS §9) | Tier A at 900 |
+| `programmableTokenMinting` | 1200 | 131.6 s (K-MEASUREMENTS §9) | — |
+| `programmableTokenMinting` | 1700 | **never completed in 48.6 min** (K-MEASUREMENTS §9) | 2500 unreachable |
 | `programmableLogicGlobal` | 1600 | **39 s** (measured; `lake build WSC.Prep.Global1600`) | Tier A |
 | `programmableLogicGlobal` | 3300 | **did not complete in 10 min**, killed (`WSC/Shaped/Probe/UnshapedCost.lean`) | 3300 / 4400 not reached |
 | `programmableSeize` | 2000 | never completed in 77 min (`docs/METHOD.md` §2) | 3800 unreachable |

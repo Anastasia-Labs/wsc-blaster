@@ -199,7 +199,7 @@ done          # expect ≈ 1.4 / 1.5 / 271-594 s
 ```
 
 Confirm each row really re-elaborated by looking for lake's `Built WSC.Prep.<M> (Ns)` line,
-not `Replayed`. The authoritative table is `WSC/goldens/K-MEASUREMENTS.md` §5.1a.
+not `Replayed`. The authoritative table is `WSC/goldens/K-MEASUREMENTS.md` §9.
 
 ## 6. Optional: regenerate the goldens
 

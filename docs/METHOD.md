@@ -83,7 +83,7 @@ exponential in the budget with a steepening slope: `programmableLogicGlobal` at 
 `programmableTokenMinting` at 1300 is 5.3 s and at 1700 did not finish in 48.6 min;
 `programmableSeize` at 2000 never completed in 77 min. Shaped preps are essentially
 budget-independent: ≈1 s each, ≈3.5 s for the largest (S1R). Figures and method:
-`WSC/goldens/K-MEASUREMENTS.md` §5.1a — and **always measure with `lake build`**, never
+`WSC/goldens/K-MEASUREMENTS.md` §9 — and **always measure with `lake build`**, never
 `lake env lean`, which omits `--load-dynlib`, runs the solver interpreted and is 15–50×
 slower. An earlier prep-cost table taken that way was 6–57× pessimistic and caused a task
 to skip work as unaffordable.

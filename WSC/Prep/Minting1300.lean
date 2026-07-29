@@ -11,13 +11,13 @@ one. (`mint-local-registered-by-ref` needs 1,681, so the `Local` arm still is
 not; see the ARM SCOPE stanza in WSC/Props/P4_Minting.lean.)
 
 ────────────────────────────────────────────────────────────────────────────
-MEASURED PREP COST — AND A CORRECTION TO K-MEASUREMENTS.md §5.1
+MEASURED PREP COST — AND A CORRECTION TO AN EARLIER PREP-COST TABLE
 ────────────────────────────────────────────────────────────────────────────
-K-MEASUREMENTS §5.1 reports the symbolic `#prep_uplc` cost of this validator as
-11.1 s @600, 27.6 s @900, 131.6 s @1200 and "never completed, killed at
-48.6 min" @1700, and concludes that budgets ≥ ~1700 are unreachable. Those
-numbers were taken with `lake env lean <file>` (K-MEASUREMENTS §6
-"Reproduction"), which loads no precompiled dynlib, so **Blaster runs in the
+An earlier prep-cost table reported the symbolic `#prep_uplc` cost of this
+validator as 11.1 s @600, 27.6 s @900, 131.6 s @1200 and "never completed,
+killed at 48.6 min" @1700, and concluded that budgets ≥ ~1700 are unreachable.
+Those numbers were taken with `lake env lean <file>`, which loads no
+precompiled dynlib, so **Blaster runs in the
 Lean interpreter**. `Blaster`'s lakefile sets `precompileModules := true`
 (.lake/packages/Blaster/lakefile.lean:5,10), so under `lake build` the same prep
 runs against `libBlaster.so` — and it is an order of magnitude cheaper.

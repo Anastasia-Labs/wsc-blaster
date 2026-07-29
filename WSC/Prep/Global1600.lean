@@ -23,11 +23,11 @@ WHY EXACTLY 1600 (WSC/goldens/K-MEASUREMENTS.md):
   marginal doubling every ~100-113 steps, then a cliff: global @600 = 11.8 s,
   @900 = 24.3 s, **@1600 = 2143 s = 35.7 min (completed, 1.55 GB peak RSS)**,
   while minting @1700 never completed in 48.6 min and seize @2000 never
-  completed in 77 min (K-MEASUREMENTS §5.1). 1600 is thus the ONLY measured
+  completed in 77 min (K-MEASUREMENTS §9). 1600 is thus the ONLY measured
   accept-capable budget for this validator that is known to terminate; do NOT
   raise it (1700+ risks the cliff), and in particular the containment-carrying
   transfer accepts (K = 3262 / 3726, i.e. P1's shapes) are 7-182 years of prep
-  on the measured slope and are out of reach — see K-MEASUREMENTS §5.2.
+  on the measured slope and are out of reach — see K-MEASUREMENTS §9.
 
 SCOPE CONSEQUENCE (ADDENDUM E1, binding). Every theorem stated against
 `appliedGlobal1600.prop` is BOUNDED-TRANSACTION model checking of the real

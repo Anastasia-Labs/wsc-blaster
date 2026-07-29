@@ -134,7 +134,8 @@ import WSC.Props.Shaped.P5Shaped
 -- registered programmable token can leave or vanish from the mini-ledger",
 -- in the SIGNED form `outAtBase ≥ inAtBase + mintOf`.  Previously recorded as
 -- NOT-REACHABLE-AT-UPLC (symbolic prep at the required budget extrapolated at
--- 7-182 YEARS, WSC/goldens/K-MEASUREMENTS.md §5.2) and proved only on the
+-- 7-182 YEARS on the pre-#112 extrapolation; WSC/goldens/K-MEASUREMENTS.md §9)
+-- and proved only on the
 -- source model behind `WSC.Model.globalModel_faithful`.  Shaped prep is
 -- budget-independent, so it is now PROVED against the real compiled bytecode at
 -- budget 4400 over four shapes (T1/T2/T6/T7) with NO faithfulness axiom —

@@ -103,7 +103,7 @@ set_option maxRecDepth 4000000
 
 The bridge this unblocks did not previously exist at any budget above 900: the
 shaped `Local`/`DelegateTransfer`/`DelegateSeize` modules prep at 2500 and an
-unshaped `#prep_uplc` there is unaffordable (K-MEASUREMENTS §5.1 — minting at 1700
+unshaped `#prep_uplc` there is unaffordable (K-MEASUREMENTS §9 — minting at 1700
 did not finish in 48.6 min), so under the old `appliedX_K.prop` form there was no
 term to state a 2500 non-vacuity claim over.  `Runs.mintingRun 2500` needs no
 prep. -/

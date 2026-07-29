@@ -10,7 +10,7 @@ provably VACUOUS for this validator: the cheapest accepting golden,
 steps and every `accept → POST` theorem there is empty. 900 > 784 clears that
 floor with margin while staying affordable: measured symbolic prep cost is
 11.1 s @600, **27.6 s @900**, 131.6 s @1200, and >48.6 min (never completed)
-@1700 (K-MEASUREMENTS §5.1). The 600 module is kept, unchanged, because
+@1700 (K-MEASUREMENTS §9). The 600 module is kept, unchanged, because
 `WSC/Imports.lean` and the pipeline-validation story depend on it.
 
 SCOPE CONSEQUENCE (binding, ADDENDUM E1 — and read this before quoting any

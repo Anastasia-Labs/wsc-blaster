@@ -203,7 +203,7 @@ means no earlier "Undetermined" here was a disguised vacuity artifact.
 
 Two conclusions:
 
-1. **The prep wall published in K-MEASUREMENTS §5.1 is a measurement artifact of
+1. **The prep wall published in K-MEASUREMENTS §9 is a measurement artifact of
    `lake env lean`.** That methodology loads no dynlib, so Blaster runs
    interpreted; `Blaster`'s lakefile sets `precompileModules := true`
    (`.lake/packages/Blaster/lakefile.lean:5,10`). Under `lake build` the minting

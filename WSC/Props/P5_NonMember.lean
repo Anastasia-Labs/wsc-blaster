@@ -84,7 +84,7 @@ in-budget acceptance is `WSC.NonVacuity.globalNonVacuous_at_1600`, at the
 SHAPE-G1 witness, K = 1541; the golden's 1554 is a measurement, not a Lean
 term.) It does NOT
 cover the containment-carrying transfers (K = 3262 / 3726, P1's shapes), whose
-symbolic prep is out of reach (K-MEASUREMENTS §5.2).
+symbolic prep is out of reach (K-MEASUREMENTS §9).
 
 P5's STRENGTH IS EXACTLY DirWF's STRENGTH (ADDENDUM E4). What P5 CLAIMS (and
 what a discharge of the obligation below would establish) is the covering-node

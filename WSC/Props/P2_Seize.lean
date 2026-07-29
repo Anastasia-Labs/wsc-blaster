@@ -41,7 +41,7 @@ cheapest accepting seize run 2,570 CEK steps; `#prep_uplc` at 2,000 unfinished
 in 77 min and at 9,000 unfinished in 62 min; the budgets whose prep DOES
 complete (600, 1,000) have vacuity probes returning `Valid` for "no accepting
 context exists"; and the binding wall was shown to be Z3 SEARCH over a fully
-symbolic `Data` context, not prep (`WSC/goldens/K-MEASUREMENTS.md` §5.1/§5.2,
+symbolic `Data` context, not prep (`WSC/goldens/K-MEASUREMENTS.md` §9,
 `docs/RESULTS.md` P2 row).
 
 D3 (TAUTOLOGY RISK) COMPLIANCE.  `docs/METHOD.md`'s hard gate is that no P2

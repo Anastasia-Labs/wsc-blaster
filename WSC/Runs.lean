@@ -42,7 +42,7 @@ WHAT THIS BUYS, precisely (each claim is checkable in one command):
    condition is discharged by reading the definition.
 4. **The Tier-A / Tier-B split dissolves for the ledger bridge.**  An unshaped
    `#prep_uplc` exists only at 600 / 900 / 1600 (higher budgets are unaffordable
-   — `WSC/goldens/K-MEASUREMENTS.md` §5).  `Runs.XRun K` exists at EVERY budget,
+   — `WSC/goldens/K-MEASUREMENTS.md` §9).  `Runs.XRun K` exists at EVERY budget,
    so the axioms can be — and now are — stated at 2500 / 3300 / 3800 / 4400 too,
    which is where P1 / P2 / P4's custody arms / P6 actually live.
 

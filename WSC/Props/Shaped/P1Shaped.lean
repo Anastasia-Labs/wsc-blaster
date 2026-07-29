@@ -47,7 +47,7 @@ WHAT CHANGED
 **NOT-REACHABLE-AT-UPLC**: the containment-carrying accepting runs cost 3,262 and
 3,726 CEK steps, symbolic `#prep_uplc` of this validator costs 2,143 s at budget
 1,600 already, and the extrapolation to 3,300 was **7 to 182 YEARS**
-(`WSC/goldens/K-MEASUREMENTS.md` §5.2). P1 was therefore proved only on a
+(`WSC/goldens/K-MEASUREMENTS.md` §9). P1 was therefore proved only on a
 hand-transcribed SOURCE MODEL, bridged by the whole-validator faithfulness axiom
 `WSC.Model.globalModel_faithful` — **an axiom that was later shown FALSE and
 RETRACTED** (`WSC/Model/GlobalModelRefuted.lean`). The theorems below

@@ -123,7 +123,7 @@ mistakes the counterexamples for a defect a small edit removes.
    is derived from a `✅ Valid` negative control rather than from a direct verdict, and C1 at
    L2R is `⚠️ Undetermined` and is not asserted.
 10. **Do not believe the prep-cost figures produced with `lake env lean`.** They are 6–57×
-    pessimistic; the authoritative table is `WSC/goldens/K-MEASUREMENTS.md` §5.1a. Measure
+    pessimistic; the authoritative table is `WSC/goldens/K-MEASUREMENTS.md` §9. Measure
     with `lake build`.
 11. **Do not believe `Coverage.lean`'s refutation extends to a family it does not name**
     (§1's bookkeeping caveat), and do not believe the shapes were chosen neutrally —

@@ -226,6 +226,6 @@ When those preps land, the same six-theorem pattern applies verbatim to
 using `byteStringOfHex` (`WSC/Goldens/Decode.lean`) for their `CurrencySymbol` /
 `ScriptHash` parameters instead of `credentialOfHex`.  `programmableSeize`'s
 cheapest accepting golden needs 2,570 steps and has no affordable prep
-(`K-MEASUREMENTS.md` §5.2). -/
+(`K-MEASUREMENTS.md` §9). -/
 
 end WSC.Goldens.Witness

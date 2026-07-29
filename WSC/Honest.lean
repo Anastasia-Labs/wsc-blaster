@@ -115,7 +115,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 12. Prep-cost figures quoted in this file's docstrings were RE-MEASURED under
     `lake build` (audit **F5**): base 1.35 s, minting@900 1.53 s,
     global@1600 37.8 s — against 11 s / 27.6 s / 2,143 s as published. Never quote
-    K-MEASUREMENTS §5.1's original table.
+    K-MEASUREMENTS §9's original table.
 
 RECONSTRUCTION FLAG (retained from the previous revision): the binding
 `arch-final.md` was not available when the axiom STATEMENTS were first drafted.
@@ -965,7 +965,7 @@ golden runs, measured on the fully-applied closed programs
 `PlutusCore.UPLC.CekMachine.step`, cross-checked to the UNIT against the
 ledger's `ExBudget` for all 9 accepting goldens — PLUS, for the shaped budgets,
 the in-library per-shape witnesses named in each constant's docstring below.
-**Do NOT use K-MEASUREMENTS §5.1's prep-cost table for anything**: it was
+**Do NOT use K-MEASUREMENTS §9's prep-cost table for anything**: it was
 measured under `lake env lean` without `--load-dynlib` and is 6-58x pessimistic;
 §5.1 now carries the superseding `lake build` figures (audit F5). -/
 
@@ -1024,7 +1024,7 @@ the prep budget of `WSC/Prep/Base.lean`.
   `native_decide` witness rather than a `blaster` one, so `baseNonVacuous` no
   longer carries `sorryAx`.
 * PREP COST RE-MEASURED (`lake build`, cold module): **1.35 s**
-  (K-MEASUREMENTS §5.1's superseding table; the old "≈11 s class" figure was a
+  (K-MEASUREMENTS §9's superseding table; the old "≈11 s class" figure was a
   `lake env lean` artifact).
 * SHAPE COVERED: `K_max` over accepting base goldens is also 208, so 600 covers
   every base-spend shape in the golden suite with margin.
@@ -1043,7 +1043,7 @@ BURN-ONLY-sized transactions. For the three custody arms use `K_mint_custody`.
   in-library witness is `WSC.P4Witness.ctx` (`exec_accepts_at_900`).
 * NON-VACUITY THEOREM: `WSC.Composition.mintingNonVacuous : MintingNonVacuous K_mint`.
 * PREP COST RE-MEASURED (`lake build`, cold module): **1.53 s**
-  (published as 27.6 s — an 18x overstatement; see K-MEASUREMENTS §5.1).
+  (published as 27.6 s — an 18x overstatement; see K-MEASUREMENTS §9).
 * SHAPE COVERED: burn-only-sized minting transactions, i.e. SHAPES M1/M2, which
   is exactly what `WSC/Props/P4_Minting.lean` and `Props/Shaped/P4Shaped*.lean`
   are stated at.
@@ -1063,7 +1063,7 @@ WHY IT COULD NOT BE PUBLISHED BEFORE, and why it can now. P4's `Local`,
 `DelegateTransfer` and `DelegateSeize` arms are proved at SHAPES L1/L2/DT1/DS1,
 whose preps bake budget **2500**; their concrete accepting witnesses cost
 K = 1681 / 1257 / 1466. An UNSHAPED `#prep_uplc` at 2500 is unaffordable
-(K-MEASUREMENTS §5.1: minting at 1700 did not finish in 48.6 min), so under the
+(K-MEASUREMENTS §9: minting at 1700 did not finish in 48.6 min), so under the
 old `appliedX_K.prop` form there was no term to state a 2500 bridge against — the
 gap `WSC/Composition.lean` §9.5 records and audit F12 repeats. `Runs.mintingRun
 2500` needs no prep, so the bridge is now statable, and its non-vacuity is a
@@ -1134,7 +1134,7 @@ and it is ≥ every measured accepting K for this validator.
   theorem named above; nothing in Lean depended on it.)
 * PREP COST. Symbolic (fully unshaped) `#prep_uplc` of this validator at budget
   1600 costs **37.8 s** (`lake build`, cold module — the figure
-  K-MEASUREMENTS §5.1 published as 2,143 s = 35.7 min is a 57x overstatement,
+  K-MEASUREMENTS §9 published as 2,143 s = 35.7 min is a 57x overstatement,
   audit F5). Even so there is no unshaped 4400 prep and none is needed: the
   run-form restatement puts the ledger side on `Runs.globalRun 4400`, which costs nothing
   to elaborate. SHAPED prep at 4400 is **1.00 s**
@@ -1202,7 +1202,7 @@ applied to and does not survive the run-form restatement. Both halves are record
 here, because the old warning is the more important of the two.**
 
 WHAT THE OLD ENTRY SAID, and it was correct: there is no affordable UNSHAPED
-`#prep_uplc` for this validator above ~1,000 steps (K-MEASUREMENTS §4/§5.2:
+`#prep_uplc` for this validator above ~1,000 steps (K-MEASUREMENTS §4/§9:
 symbolic prep at 2,000 never completed in 77 min; 3,002 extrapolates to ≥ 15
 days), the cheapest accepting seize run costs **3,002** steps, and therefore every
 affordable prep budget is PROVABLY VACUOUS — the E2 spike's probes at 600 and
