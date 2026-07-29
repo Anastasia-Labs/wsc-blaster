@@ -39,7 +39,7 @@ Three branch pins, and **all three are load-bearing**:
   branch — carries the ledger-API ordering fix (`ScriptPurpose`/`Credential`
   compared in the ledger's order, not the Plutus constructor order) and the
   transcription of Conway UTXOW's `hasExactSetOfRedeemers`.  Both are prerequisites
-  for every realizability result here; see `README.md`
+  for every realizability result here; see `README.md`.
 
 `Blaster` is required FIRST on purpose: `PlutusCore`'s own lakefile requires
 `Blaster` from `input-output-hk/Lean-blaster` @ `"main"`, and lake resolves a
