@@ -1,7 +1,7 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
 WSC/Model/GlobalGoldens.lean — DIFFERENTIAL TEST of `WSC/Model/GlobalModel.lean`
-against the real compiled `programmableLogicGlobal` bytecode.
+against the real compiled `programmableLogicGlobal` bytecode (task Z4 step 2).
 
 WHAT THIS ESTABLISHES.  The model of §11 of `WSC/Model/GlobalModel.lean` is a
 hand transcription; the only way to know the transcription is right is to run it
@@ -28,7 +28,7 @@ EVALUATION STRATEGY.  `native_decide`, for the reasons given in
 
 SCOPE NOTE (honest).  The goldens are run AS THEY ARE.  They are
 benchmark-harness-built, not chain-captured, so they carry the four artifacts
-catalogued in `docs/METHOD.md` §7 / `docs/RESULTS.md` D3 (`txInfoFee = 0`
+catalogued in `WSC/LR-CTX-AUDIT.md` / `WSC/STATUS.md` §3 D3 (`txInfoFee = 0`
 above all).  That is a statement about CLAB's `validRewardingContext`, not about
 the bytecode: the real script accepted/rejected these contexts anyway, which is
 precisely what makes them usable as a differential oracle for the model.
@@ -86,7 +86,7 @@ theorem globals_covers_all :
     globals.all (fun v => v.validator == "programmableLogicGlobal") = true := by
   native_decide
 
-/-! ## Per-golden results (ADDENDUM E9: report per golden) -/
+/-! ## Per-golden results (ADDENDUM E9 / task Z4 step 2: report per golden) -/
 
 /-- **ACCEPTING 1 / 3 — `transfer-member-single-policy`.**  The catalogue's
 `globalTransferCtx` with redeemer `TransferAct [1] [1] [] 0`: one registered
@@ -134,7 +134,7 @@ theorem model_matches_bytecode_containment_violation :
 /-- **AGGREGATE (4/4).**  The model's verdict equals the real bytecode's verdict
 on every global golden — 3 accepting and 1 rejecting.  This is the empirical
 evidence that WAS cited in the docstring of the `globalModel_faithful` axiom —
-and it was not enough.  **That axiom is FALSE and was RETRACTED**
+and it was not enough.  **That axiom is FALSE and was RETRACTED at task R1**
 (`WSC/Model/GlobalModelRefuted.lean`), and one of the two refutations runs
 through THIS suite: the model accepts `transfer-member-single-policy`, whose
 bytecode run costs K = 2,782 CEK steps, against the axiom's own 1,600-step
@@ -143,7 +143,7 @@ theorem model_agrees_with_bytecode_on_all_global_goldens :
     globals.all agrees = true := by
   native_decide
 
-/-! ## Model-level positive witness (`docs/METHOD.md` Tier 0.2)
+/-! ## Model-level positive witness (ARCHITECTURE.md Tier 0.2)
 
 The accepting goldens double as the model's non-vacuity witnesses: the model does
 accept something, so `globalModel … = true → POST` theorems are not vacuous. -/

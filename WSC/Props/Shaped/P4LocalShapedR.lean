@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P4LocalShapedR.lean — **P4's `Local` custody arm, re-proved over
-the NODE-REALIZABLE SHAPE L1R**.
+the NODE-REALIZABLE SHAPE L1R** (task C2).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED FROM `WSC/Props/Shaped/P4LocalShaped.lean`
@@ -36,7 +36,7 @@ balance rule forces that output to carry `ownCS`, the per-output disjunction
 collapses to a credential comparison, and the `¬hasCS` branch is never taken. At
 two, output 1 (ada-only) discharges through the value branch and output 0 through
 the credential branch. A statement for all output counts needs an induction the
-shaped layer cannot express (`docs/METHOD.md` §2) and is NOT closed here.
+shaped layer cannot express (`WSC/SHAPING-RESULTS.md` §7) and is NOT closed here.
 
 **Bound 2c — the index fields stay concrete AT SHAPE L1R.**
 `mrMintingLogicWdrlIdx = 0`, `mrParamsRefIdx = 0`, registration index `= 1`. The
@@ -55,7 +55,7 @@ THE SHAPE L2 RUNG IS NOW RE-CUT TOO (audit finding **F19**)
 SHAPE L2 (`WSC/Shaped/MintingLocalShapedIdx.lean`, the free-registration-index
 rung) carries `P4_local_noEscape_shapedIdx` over a class
 `ShapeRealizability.l1_class_is_empty_under_coverage` proves EMPTY, which is why
-`README.md` and `docs/RESULTS.md` say it must not be quoted. **SHAPE L2R**
+`WSC/README.md` and `WSC/STATUS.md` say it must not be quoted. **SHAPE L2R**
 (`WSC/Shaped/MintingLocalShapedRIdx.lean`) is that rung over the realizable cut,
 and the stanzas at the foot of this module give it the full four-item bar:
 `P4_local_noEscape_RIdx` (the theorem), `P4_local_RIdx_vacuity_probe` (its own
@@ -681,7 +681,7 @@ one stanza the re-cut cannot inherit from anywhere: neither SHAPE L1R's probe (a
 different prep term, a different class) nor SHAPE L2's (a different, proved-EMPTY
 withdrawal/redeemer shape) covers it. Freeing the registration index while ALSO
 shrinking the withdrawal map is exactly the combination that could have produced an
-accept-UNSAT class, and SHAPE G6 at budget 2500 is this library's proof that this
+accept-UNSAT class, and SHAPE G6 at budget 2500 is the campaign's proof that this
 happens silently and that only the probe catches it. "No accepting shape-L2R
 context exists within 2500 CEK steps" must be FALSIFIED. -/
 def P4_local_RIdx_vacuity_probe : Prop :=

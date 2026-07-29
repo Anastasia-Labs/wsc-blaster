@@ -1,15 +1,15 @@
--- ✅ LIVE, and NOT a source model. This module is GROUND-TRUTH VOCABULARY over `ScriptContext` fields only (`docs/METHOD.md` D3 / Tier 0.1); it is consumed by the UPLC-level shaped theorems and by WSC/Composition.lean. Its `import WSC.Model.GlobalModel` was cut deliberately, so that nothing live depends — even transitively — on the retracted pre-#112 transcription.
+-- ✅ LIVE, and NOT a source model. This module is GROUND-TRUTH VOCABULARY over `ScriptContext` fields only (ARCHITECTURE.md D3 / Tier 0.1); it is consumed by the UPLC-level shaped theorems and by WSC/Composition.lean. Task R1 cut its `import WSC.Model.GlobalModel` so that nothing live depends, even transitively, on the retracted pre-#112 transcription.
 /-
 WSC/Model/Ground.lean — GROUND-TRUTH vocabulary and the ledger-canonicity
-toolkit that the model-level P1/P6 proofs need.
+toolkit that the model-level P1/P6 proofs need (task Z4 step 3).
 
-`docs/METHOD.md` D3 / Tier 0.1 is a HARD GATE here: nothing in this file may
+ARCHITECTURE.md D3 / Tier 0.1 is a HARD GATE here: nothing in this file may
 mention a validator-computed accumulator.  Everything below is a function of
 `ScriptContext` fields only:
 
 * `outSum` / `inSum` — the per-asset sums at the mini-ledger base payment
   credential, over CLAB's `valueOf` (`CardanoLedgerApi/V1/Value.lean:85`).  These
-  are the §3 `outAtBase`/`inAtBase` of `docs/METHOD.md`, in the *sum* form the
+  are the §3 `outAtBase`/`inAtBase` of ARCHITECTURE.md, in the *sum* form the
   theorems need (`WSC/Spec.lean`'s same-named definitions are the per-output
   membership predicates; both are re-used, they are not in conflict).
 * `outSumLk` — the same sum computed with PlutusCoreBlaster's `Data`-level
@@ -39,7 +39,7 @@ open PlutusCore.Value (lookupDataInner lookupDataOuter)
 /-! ## 1. The ground-truth sums -/
 
 /-- Ground truth: the amount of `(cs, tn)` sitting at outputs whose PAYMENT
-credential is the mini-ledger base `base` (`docs/METHOD.md` §3 `outAtBase`, sum
+credential is the mini-ledger base `base` (ARCHITECTURE.md §3 `outAtBase`, sum
 form).  Note the deliberate scope: this is aggregate containment at the shared
 base payment credential, NOT per-holder ownership (Tier 3.3). -/
 def outSum (base : Credential) (cs : CurrencySymbol) (tn : TokenName) : List TxOut → Integer
@@ -49,7 +49,7 @@ def outSum (base : Credential) (cs : CurrencySymbol) (tn : TokenName) : List TxO
       + outSum base cs tn rest
 
 /-- Ground truth: the amount of `(cs, tn)` coming from inputs spent at the
-mini-ledger base credential (`docs/METHOD.md` §3 `inAtBase`, sum form). -/
+mini-ledger base credential (ARCHITECTURE.md §3 `inAtBase`, sum form). -/
 def inSum (base : Credential) (cs : CurrencySymbol) (tn : TokenName) : List TxInInfo → Integer
   | [] => 0
   | i :: rest =>

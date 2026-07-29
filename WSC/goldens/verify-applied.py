@@ -7,7 +7,7 @@ import json, sys, os, collections
 log = sys.argv[1]
 # argv[2] lets the script run against a working COPY of the repo (task N2 ran it
 # from a scratch clone); defaults to the canonical checkout.
-gdir = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.abspath(__file__))
+gdir = sys.argv[2] if len(sys.argv) > 2 else "WSC/goldens"
 
 # Task N5: the N2 BLOCKED set is now EMPTY.  N2 had to exempt the three
 # programmableSeize goldens because PCB @ 9f9ca8c could not decode the post-#112

@@ -1,8 +1,8 @@
--- ⚠️ PRE-#112 SOURCE-MODEL ARTEFACT, WITH NO BRIDGE TO THE BYTECODE. The faithfulness axiom this module used to declare (`globalModel_faithful`) is FALSE and was RETRACTED — machine-checked refutations in WSC/Model/GlobalModelRefuted.lean. NOTHING here is a statement about production. P1/P5/P6 against production live in WSC/Props/Shaped/.
+-- ⚠️ PRE-#112 SOURCE-MODEL ARTEFACT, WITH NO BRIDGE TO THE BYTECODE. The faithfulness axiom this module used to declare (`globalModel_faithful`) is FALSE and was RETRACTED at task R1 — machine-checked refutations in WSC/Model/GlobalModelRefuted.lean. NOTHING here is a statement about production. P1/P5/P6 against production live in WSC/Props/Shaped/.
 /-
 WSC/Props/P1_Transfer.lean — P1 (containment) on the source model of the global
-transfer validator.  **The faithfulness axiom that used to
-connect the model to the production bytecode was RETRACTED
+transfer validator (task Z4 step 3).  **The faithfulness axiom that used to
+connect the model to the production bytecode (step 4) was RETRACTED at task R1
 because it is FALSE** — see the retraction block below, and
 `WSC/Model/GlobalModelRefuted.lean` for the two machine-checked refutations.
 What remains is a pre-#112 transcription plus the specification vocabulary the
@@ -15,15 +15,15 @@ explicit `Prop` definitions with their status, exactly as `WSC/Props/P4_Minting.
 and `WSC/Props/P5_NonMember.lean` record their un-discharged bytecode
 obligations.  Nothing is claimed that is not machine-checked.
 
-WHY A MODEL AT ALL (ADDENDUM E2/E10, `docs/RESULTS.md` P1 row).  P1 is
+WHY A MODEL AT ALL (ADDENDUM E2/E10, `WSC/STATUS.md` §1 P1 row).  P1 is
 unreachable at UPLC: the containment-carrying accepting runs cost 3,262 and 3,726
 CEK steps, symbolic `#prep_uplc` at 3,300 never completes, and at the affordable
 budget 1,600 every bytecode obligation over a fully symbolic `Data`
 ScriptContext comes back Undetermined even with 3,300 s of Z3
-(`WSC/Props/P5_NonMember.lean`).  `docs/METHOD.md` §2 B3 was the sanctioned
+(`WSC/Props/P5_NonMember.lean`).  ARCHITECTURE.md §2 B3 was the sanctioned
 fallback, with **one** explicit `_faithful` axiom and golden cross-checks — which
 is what this file used to ship.  **That premise is now obsolete and the route is
-dead.**  Shaped-context UPLC broke the wall it was a fallback
+dead.**  Shaped-context UPLC (task V1 onward) broke the wall it was a fallback
 from: P1 is proved against the real compiled bytecode over named node-realizable
 shapes at budget 4400 with no faithfulness axiom.  B3's axiom then turned out to
 be false on top of that, so the route lost both its motivation and its
@@ -50,7 +50,7 @@ open PlutusCore.Value (ValueRep valueSorted lookupCoin lookupDataOuter lookupDat
 
 /-! ## L1.1 — CONTAINMENT SOUNDNESS
 
-`docs/METHOD.md` Tier 3.1 (binding): `poutputsContainExpectedValueAtCred` has
+ARCHITECTURE.md Tier 3.1 (binding): `poutputsContainExpectedValueAtCred` has
 THREE dispatch paths and each must INDEPENDENTLY imply the aggregate per-asset
 containment, because the source comment at `ProgrammableLogicBase.hs:560`
 asserting their equivalence is not a theorem.  The three sub-results below are
@@ -172,7 +172,7 @@ equality, :648-674) both depend on LEDGER CANONICITY of the output values —
   the aggregate sum.
 
 Both are stated below as `Prop` definitions with their status recorded; neither is
-proved here (see OBLIGATION STATUS). -/
+proved in this session (see OBLIGATION STATUS). -/
 
 /-- **L1.1a (Path A is containment-sound)** — STATED, NOT PROVED (see OBLIGATION
 STATUS §A).  Hypotheses are exactly the ledger canonicity `validRewardingContext`
@@ -195,7 +195,7 @@ def L1_1b_pathB_sound : Prop :=
     lookupDataOuter cs tn expected ≤ outSumLk base cs tn outs
 
 
-/-! ## Ground-truth mint quantities (`docs/METHOD.md` §3) -/
+/-! ## Ground-truth mint quantities (ARCHITECTURE.md §3) -/
 
 /-- Signed minted quantity of `(cs, tn)` — ground truth, `txInfoMint` lookup.
 (Same as `WSC.mintOf`; restated here so the P1 statement reads in one
@@ -203,7 +203,7 @@ vocabulary.) -/
 def mintSigned (cs : CurrencySymbol) (tn : TokenName) (mint : MintValue) : Integer :=
   valueOf cs tn mint
 
-/-- Positive part of the minted quantity (`docs/METHOD.md` §3 `mintPos`). -/
+/-- Positive part of the minted quantity (ARCHITECTURE.md §3 `mintPos`). -/
 def mintPosOf (cs : CurrencySymbol) (tn : TokenName) (mint : MintValue) : Integer :=
   let m := mintSigned cs tn mint
   if m > 0 then m else 0
@@ -233,10 +233,10 @@ def coveringNodeExists (dirCS : CurrencySymbol) (cs : CurrencySymbol) :
        | _ => false)
       || coveringNodeExists dirCS cs rest
 
-/-- **⚠️ SUPERSEDED — the finding below WAS acted on;
+/-- **⚠️ SUPERSEDED (task U3 audit, 2026-07-25) — the finding below WAS acted on;
 this `Prop` is kept only as the historical record of the gap.**
 
-WHAT CHANGED. The missing INTERVAL conjunct was added as `DirWF`'s **fourth**
+WHAT CHANGED. Task V4 added the missing INTERVAL conjunct as `DirWF`'s **fourth**
 conjunct (`WSC/Honest.lean`, ADDENDUM E4), and the bridge that consumes it is now
 a PROVED THEOREM, not an obligation:
 
@@ -245,7 +245,7 @@ a PROVED THEOREM, not an obligation:
   a kernel-checked consequence of the strengthened `DirWF`;
 * `WSC.Composition.covering_excludes_ledger_registration`
   (`WSC/Composition.lean:1105`) — the ledger-level half, from `DIRWF_L`;
-* `WSC.Composition.coveringRaw_false_of_registered` (§7.1) — closes the
+* `WSC.Composition.coveringRaw_false_of_registered` (task U2, §7.1) — closes the
   gap in the exact RAW vocabulary the theorems below use
   (`Model.coveringNodeExists`), at a cost of `WSC.TS3` and the two ledger axioms
   `LedgerStep` / `lr_inputs_in_ledger`, and NOT `WSC.TS5`.
@@ -258,7 +258,7 @@ now a proved implication from the axiom base instead of a missing conjunct.
 
 ORIGINAL FINDING (historical). `WSC/Honest.lean`'s `DirWF` (ADDENDUM E4) had
 three conjuncts — insert-only, key-uniqueness, NFT-name/datum binding — but did
-NOT state the INTERVAL-PARTITION property that `docs/METHOD.md` §5.3's
+NOT state the INTERVAL-PARTITION property that ARCHITECTURE.md §5.3's
 `directory_partition` row describes ("(key,next) intervals partition the key
 space; hence an authentic node with `key < cs < next` witnesses `cs ∉ keys`").
 Key-uniqueness alone does not forbid a covering node for a registered `cs` — the
@@ -349,13 +349,13 @@ Formally: for every asset slot of a policy that cannot be exempted (no covering
 directory node), the amount at mini-ledger outputs is at least the amount that
 came from mini-ledger inputs plus the SIGNED minted amount.
 
-**FINDING — why SIGNED and not `mintPos`.**  `docs/METHOD.md` §3-P1 states the
+**FINDING — why SIGNED and not `mintPos`.**  ARCHITECTURE.md §3-P1 states the
 inequality with `mintPos` (the positive part).  That form is REFUTED by any
 transaction that burns a registered asset out of a mini-ledger input: with
 `inSum = 5` and `mintSigned = -3` the validator's expected value is
 `5 + (-3) = 2` (`pcurrencyPairsUnionFast` then `pfilterPositiveCurrencyPairs`,
 :1235-1251), so `outSum = 2 < 5 = inSum + mintPos`.  The SIGNED form below is the
-one that is true, and it is also the one `docs/METHOD.md` §5.2's Preservation
+one that is true, and it is also the one ARCHITECTURE.md §5.2's Preservation
 reduction actually consumes ("`B_out(cs) ≥ B_in(cs) + mint(cs)`").  Where they
 differ the signed form is weaker, and where the escape risk lives — positive mint
 — the two coincide (`P1_model_mintPos_form` below). -/
@@ -385,7 +385,7 @@ def P6_model (ppCS : CurrencySymbol) (ctx : ScriptContext) (base : Credential)
   outSum base cs tn ctx.scriptContextTxInfo.txInfoOutputs
     ≥ mintPosOf cs tn ctx.scriptContextTxInfo.txInfoMint
 
-/-! ## THE FAITHFULNESS AXIOM — **RETRACTED** (2026-07-28)
+/-! ## THE FAITHFULNESS AXIOM — **RETRACTED at task R1** (2026-07-28)
 
 An axiom stood here:
 
@@ -453,10 +453,10 @@ WHAT SURVIVES IN THIS FILE, and in which category.  `pathC_sound` and
 model's Path-C accumulation — true of the model, not claims about the bytecode.
 `mintSigned`, `mintPosOf`, `coveringNodeExists` and `paramsPinned` are
 SPECIFICATION VOCABULARY consumed by the live shaped P1/P6 theorems and by
-`WSC/Composition.lean`.  Neither category needs a bridge.  See `docs/LIMITATIONS.md`
+`WSC/Composition.lean`.  Neither category needs a bridge.  See `WSC/AUDIT.md`
 entry **R1**. -/
 
-/-! ## Controls (`docs/METHOD.md` Tier 0.2 / 0.3, ADDENDUM E9)
+/-! ## Controls (ARCHITECTURE.md Tier 0.2 / 0.3, ADDENDUM E9)
 
 * **Model-level POSITIVE witness**: `WSC.Model.Goldens.model_is_non_vacuous` —
   the model accepts a real off-chain-produced golden, so the
@@ -468,7 +468,7 @@ entry **R1**. -/
 * **Anti-tautology**: every quantity in `P1_model`/`P6_model` is `outSum`/`inSum`/
   `mintSigned`/`mintPosOf`, i.e. CLAB `valueOf` over `ScriptContext` fields.  No
   postcondition mentions `expectedProgrammableOutputValue`,
-  `totalProgTokenValue`, or any other validator accumulator (`docs/METHOD.md` D3 /
+  `totalProgTokenValue`, or any other validator accumulator (ARCHITECTURE.md D3 /
   Tier 0.1). -/
 
 /-- The negative control, restated locally so it is visible next to the theorem it
@@ -481,7 +481,7 @@ theorem P1_negative_control_model_rejects_violation :
 
 /-! ## OBLIGATION STATUS (read before citing anything above)
 
-**PROVED here, no `sorry`, no `blaster`, no `native_decide`:**
+**PROVED in this session, no `sorry`, no `blaster`, no `native_decide`:**
 
 | # | Result | Where |
 |---|---|---|
@@ -508,7 +508,7 @@ shape); L1.3 is the three-phase hybrid and is the largest single item; L1.4/L1.5
 are lockstep-walk inductions of the shape the E2 spike closed in 2.9 s (row A3).
 
 **ASSUMED (§B).**  **NOTHING.  This module declares NO axiom.**  It used to
-declare `globalModel_faithful`; that axiom is FALSE and was RETRACTED
+declare `globalModel_faithful`; that axiom is FALSE and was RETRACTED at task R1
 together with `P1_bytecode`, `P1_bytecode_of_P1_model`, `P6_bytecode` and
 `P6_bytecode_of_P6_model`.  See the retraction block above and
 `WSC/Model/GlobalModelRefuted.lean`.  Consequence for this table: the file no

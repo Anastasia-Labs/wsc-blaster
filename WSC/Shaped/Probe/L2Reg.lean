@@ -1,4 +1,4 @@
-/- Attribution probe.  Which SHAPE L2 stanza is expensive? -/
+/- Task V3: attribution probe.  Which SHAPE L2 stanza is expensive? -/
 import WSC.Shaped.MintingLocalShapedIdx
 import WSC.Spec
 import Blaster

@@ -1,7 +1,7 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
 WSC/Props/Shaped/RealizableLeavesS1R.lean — **the SEIZE-purpose counterpart of
-`WSC/Props/Shaped/RealizableLeaves.lean`**.
+`WSC/Props/Shaped/RealizableLeaves.lean`** (task E1 step 3).
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS
@@ -555,7 +555,7 @@ theorem no_tokens_outside_mini_ledger_on_seize_class
 
 /-! ## §5 THE SEIZE CLASS IS NOT EMPTY
 
-`WSC.P2RWitness.ctxAccept` is the certified SHAPE-S1R instance: it
+`WSC.P2RWitness.ctxAccept` is the SHAPE-S1R instance task C2 certified: it
 satisfies `validRewardingContext`, both halves of Conway's `redeemersExactAllPlutus`, and
 is ACCEPTED by the real compiled `programmableSeize` in 3,004 CEK steps
 (`WSC.s1r_realizable`, `WSC.NonVacuity.seizeNonVacuous_at_3800`). Its leaves make

@@ -1,7 +1,7 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
-WSC/Props/Shaped/P6Bridge.lean — connects the shaped P6 theorem to the
-COMPOSITION layer's vocabulary (`WSC/Composition.lean`), which landed in
+WSC/Props/Shaped/P6Bridge.lean — connects the shaped P6 theorem (task V3) to the
+COMPOSITION layer's vocabulary (task V4, `WSC/Composition.lean`), which landed in
 parallel.
 
 WHY THIS FILE. The two tasks independently defined the same two ground-truth
@@ -38,7 +38,7 @@ open PlutusCore.UPLC.Utils (isSuccessful)
 
 /-! ## The two vocabularies coincide -/
 
-/-- `WSC.outAtBaseQty` IS `WSC.Composition.outAtB`. -/
+/-- `WSC.outAtBaseQty` (task V3) IS `WSC.Composition.outAtB` (task V4). -/
 theorem outAtBaseQty_eq_outAtB (base : Credential) (cs : CurrencySymbol) (tn : TokenName)
     (ctx : ScriptContext) :
     outAtBaseQty base cs tn ctx.scriptContextTxInfo.txInfoOutputs
@@ -49,7 +49,7 @@ theorem outAtBaseQty_eq_outAtB (base : Credential) (cs : CurrencySymbol) (tn : T
   | cons o rest ih =>
       simp only [outAtBaseQty, Composition.sumOutsIf, Composition.atBaseB, ih]
 
-/-- `WSC.inAtBaseQty` IS `WSC.Composition.inAtB`. -/
+/-- `WSC.inAtBaseQty` (task V3) IS `WSC.Composition.inAtB` (task V4). -/
 theorem inAtBaseQty_eq_inAtB (base : Credential) (cs : CurrencySymbol) (tn : TokenName)
     (ctx : ScriptContext) :
     inAtBaseQty base cs tn ctx.scriptContextTxInfo.txInfoInputs

@@ -1,10 +1,10 @@
--- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Shaped/GlobalMemberShaped.lean — SHAPED prep of the production transfer
 validator `programmableLogicGlobal` on a **`Member` mint classification**, at CEK
-step budget **3300** (rung 4 — the P6 shape).
+step budget **3300** (task V3 rung 4 — the P6 shape).
 
-⚠ NODE-REALIZABILITY: SHAPE G6 below is EMPTY as a class of ledger
+⚠ NODE-REALIZABILITY (task C1): SHAPE G6 below is EMPTY as a class of ledger
 transactions (two script withdrawals, one redeemer entry —
 `WSC.g6_class_is_empty_under_coverage`). The re-cut, redeemer-covered version is
 SHAPE G6R in WSC/Shaped/GlobalShapedR.lean.
@@ -13,7 +13,7 @@ Mechanism (i) (WSC/Shaped/Shape.lean): the shape is baked into the `#prep_uplc`
 inputs function. Same flat and same imported program object as
 WSC/Prep/Global1600.lean (`programmableLogicGlobal1600`); only the budget and the
 context argument differ. Shaped prep is essentially budget-independent
-(`docs/METHOD.md` §2), so 3300 costs the same as 1600.
+(WSC/SHAPING-RESULTS.md §2.5), so 3300 costs the same as 1600.
 
 ════════════════════════════════════════════════════════════════════════════
 SHAPE G6 — "a transfer whose only programmable value is a NONZERO MINT that the

@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P2ShapedR.lean — **P2, BOTH conjuncts, re-proved over the
-NODE-REALIZABLE SHAPE S1R**.
+NODE-REALIZABLE SHAPE S1R** (task C2).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED FROM `WSC/Props/Shaped/P2Shaped.lean`
@@ -21,26 +21,35 @@ rather than by inspection: SHAPE S1R reuses `seizeShapedIn0`, `seizeShapedIn1`,
 `WSC/Shaped/SeizeShaped.lean`. Same flat, same budget 3800, same postconditions.
 
 ════════════════════════════════════════════════════════════════════════════
-WHICH STRUCTURAL FACTS THE PROOF CONSUMES — the re-cut bar asks this explicitly
+WHICH STRUCTURAL FACTS THE PROOF CONSUMES — task C2 asks this explicitly
 ════════════════════════════════════════════════════════════════════════════
-P2b (containment of the seized delta) is **FALSE in general on the source model**:
-`WSC/Props/P2_Seize.lean` §5 records two machine-checked counterexamples to
-obligation B1, one with DUPLICATE token names in a `Value`'s token map and one
-with an UNSORTED token map. It closes at SHAPE S1 — and at SHAPE S1R — because of
-exactly two canonicity facts, both properties of the SHAPE and not of the ledger
-predicate:
+⚠️ **THE ANSWER THAT STOOD HERE WAS WRONG, AND IT UNDERSTATED THE RESULT.** It
+said P2b is "FALSE in general on the source model", cited the two `tokensContain`
+counterexamples in `WSC/Props/P2_Seize.lean`, and attributed P2b's success to two
+properties OF THE SHAPE: one token name per value, and one token name in the mint
+field. Both halves have since been checked and both are wrong.
 
-1. **Every `Value` in the shape is `Shape.adaPlusOne`**, i.e. `[(B "", Map [(B "",
-   I n)]), (B cs, Map [(B tn, I q)])]`. A one-entry token map is trivially
-   duplicate-free and trivially sorted, so NEITHER counterexample can be
-   instantiated inside the class. This is the fact P2b consumes.
-2. **The mint field is `Shape.mintOne`**, one policy and one token name, so the
-   `tokensForCS key txInfoMint` walk (ProgrammableLogicBase.hs:1318-1319) sees a
-   list of length ≤ 1 and `WSC.mintOf` is a single lookup.
+1. The two counterexample witnesses are values **no ledger can produce**. Each
+   carries a NEGATIVE quantity, and one of them additionally repeats a token name
+   and one has an unsorted required list — all three forbidden by CLAB's own
+   `[LEDGER-RULE]` `validTxOutValue` (CardanoLedgerApi/V1/Contexts.lean:787-802),
+   which is a conjunct of the `validRewardingContext` hypothesis every theorem in
+   this file already carries. `WSC.P2.counterexample_witnesses_are_not_canonical`
+   checks that by computation, and `WSC.P2.tokensContain_sound` proves in the
+   Lean kernel that `tokensContain` IS sound once the ledger rule holds — using
+   only its NON-NEGATIVITY conjunct, not sortedness and not duplicate-freeness.
+2. The one-token-name restriction was never needed. `WSC/Props/Shaped/
+   P2ShapedR2.lean` re-proves the containment conjunct over SHAPE S1R2, which is
+   this shape with TWO token names under the non-ada policy of every value the
+   conjunct reads and TWO token names in the mint field: `✅ Valid` at the same
+   budget 3800, with its own vacuity probe `✅ Expected Falsified`, its own
+   two-sided CEK witness (K = 2739) and its own realizability certificate.
 
-The re-cut changes NEITHER — the values and the mint field are the same terms —
-so P2b's ground is the same at S1R as at S1. Anyone quoting P2b must quote both
-facts: the theorem is about one-policy-one-token-name canonical values.
+WHAT REMAINS TRUE. This module's theorems are still bounded by SHAPE S1R — one
+non-ada policy per value, one minted policy, fixed list lengths, DEFECT-D4
+sharing, budget 3800 — and quoting them requires quoting that. What must NOT be
+quoted any more is "one token name", and what must not be quoted at all is
+"P2b is false in general".
 
 P2a (structure preservation) consumes, in addition, the three by-construction
 equalities DEFECT D4 forces on SHAPE S1 (`WSC/Shaped/SeizeShaped.lean`'s header):
@@ -162,7 +171,7 @@ Postcondition is `WSC.seizeStructurePreservedAdaTopUp` verbatim (WSC/Spec.lean).
 ⚠️ **CHANGED BY PR #112 — the postcondition is WEAKER than it was, because the
 bytecode is.** Until #112 this theorem carried `WSC.seizeStructurePreserved`,
 whose per-pair rule demands every non-seized policy equal **ada included**. That
-statement is now ❌ FALSIFIED against production (measured): the
+statement is now ❌ FALSIFIED against production (task N5, measured): the
 counterexample's sole defect is `i0Ada = 23101` against `o0Ada = 36307`, an ada
 top-up. #112 legalised it on purpose — see the `adaToppedUp` rationale quoted in
 `WSC/Spec.lean`. The clause that replaces equality is an INEQUALITY IN ONE
@@ -267,9 +276,11 @@ on the mini-ledger base credential is at least the total holding at inputs spent
 from it, plus the (signed) net mint of that asset.*
 
 Read the module header's "WHICH STRUCTURAL FACTS THE PROOF CONSUMES" before
-quoting this: it closes because SHAPE S1R's values are one-policy /
-one-token-name canonical, which is what makes the two machine-checked
-counterexamples to the general statement uninstantiable inside the class. -/
+quoting this. In particular it does NOT close "because the values carry one token
+name": `WSC/Props/Shaped/P2ShapedR2.lean` proves the same conjunct over
+two-token-name values. What it consumes is the ledger canonicity that
+`validRewardingContext` supplies, plus SHAPE S1R's remaining bounds (one non-ada
+policy per value, fixed list lengths, budget 3800). -/
 theorem P2b_R_containment :
   ∀ (ppCS : CurrencySymbol)
     (mlH inStk : ByteString) (i0Ada : Integer) (mlCS mlTn : ByteString) (i0Qty : Integer)
@@ -690,7 +701,7 @@ theorem exec_rejects_escape_and_theft :
               (WSC.seizeInputs ppCS ctxStolen) 20000) = false := by native_decide
 
 /-- **EXACT WITNESS Ks — `2301` (accepting) and `2412` (residual)**, re-measured
-against the PR #112 bytecode. Both pinned TWO-SIDED: the machine halts
+against the PR #112 bytecode (task N5). Both pinned TWO-SIDED: the machine halts
 at K and budget-errors at K−1.
 
 PRE-#112 these were `3004` and `3328`, so the optimisation is worth **−23.4 %**
@@ -714,14 +725,14 @@ end P2RWitness
 
 end WSC
 
-/-! ## §Axiom census
+/-! ## §Axiom census (task N5)
 
 `WSC.SeizeModel.seizeModel_faithful` was REFUTED at wsc-poc `2306678`
-(`WSC/Model/SeizeModelRefuted.lean`) and **DELETED**, together with
+(`WSC/Model/SeizeModelRefuted.lean`) and **DELETED at task R1**, together with
 `WSC.P2.P2a_bytecode` / `P2b_bytecode` / `P2b_model_implies_bytecode`. This
 module imports `WSC/Props/P2_Seize.lean`, which USED that axiom, so the census
 below was written to demonstrate rather than assert that none of the results
-above travels through it; after the retraction it is also the record that the axiom is gone
+above travels through it; post-R1 it is also the record that the axiom is gone
 from the environment entirely. The shaped route talks to the bytecode directly
 and cites no model.
 

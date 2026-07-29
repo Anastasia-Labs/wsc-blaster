@@ -77,6 +77,139 @@ verdict and no verdict.
 Same flats, same budgets, same postconditions, full control set. Nothing was weakened
 except the class of transactions quantified over — and that class is published in full.
 
+> ### ⚠ CORRECTION — the first row of that table is a BADLY CHOSEN EXAMPLE, and we are
+> ### not quietly swapping in a different one
+>
+> **P4a now has an UNSHAPED proof, and it takes 1.9 s.**
+> `WSC/Props/P4_MintingIdx.lean`'s `P4a_idx_burn0` proves exactly the obligation in row
+> 1 — same flat, same UNSHAPED prep `WSC.appliedMinting900`, same budget 900, same
+> postcondition, and *without* the `validMintingContext` hypothesis the original
+> statement carries, so it is strictly stronger — by adding ONE hypothesis: the
+> redeemer is the literal `BurnOnly 0`. Every list length in the context, including the
+> withdrawal map's, stays symbolic. The class contains this library's own certified
+> K = 784 accepting witness (`P4Idx.mctx_in_burn0`, kernel-checked).
+>
+> So the specific measurement chosen to motivate shaping had a cheaper route that we
+> did not find until much later. That is a defect in the argument as presented, and it
+> is recorded here rather than repaired by substituting a luckier example.
+>
+> **What survives, and it is the substance of the section:**
+>
+> * **Shaping is still necessary for the heavy validators, and that is now measured
+>   rather than argued.** Row 2 (P5) is untouched — no unshaped route to it exists.
+>   Against the *unshaped* P4a and P3 goals we swept `smt.random-seed` (0–31 and 0–23
+>   respectively, plus 3/7/42/1337 at a **900 s** cap) and **eleven** distinct Z3
+>   configurations (proofs off, `auto_config` on, `mbqi` off, no
+>   `pull-nested-quantifiers`, `macro_finder` off, `qi.eager_threshold 100`,
+>   `case_split 5`, `relevancy 0`, `arith.solver 2`, `threads 4`, baseline):
+>   **0 hits, 11/11 timeout.** No seed and no Z3 configuration touches an unshaped
+>   goal. The prep-cost half of the argument (below) is untouched by any of this.
+> * **The SMT-level reason, which is a 2-second check on any new goal.** Dumping the
+>   query Blaster emits (`only-smt-lib` + `dump-smt-lib`) shows term size is *not* the
+>   predictor — every query is 200–310 KB — but the count of quantified
+>   well-formedness axioms is: **3–4** `isList`/`isData` axioms for the shaped queries
+>   against **14** for the unshaped ones, one per symbolic recursive `TxInfo`
+>   structure that survives shaping. *That* is what prep-shaping buys, measured at the
+>   SMT level.
+> * **What P4a's cheap proof actually shows** is that pinning ONE `Data` field to a
+>   LITERAL can drop a goal out of the 14-axiom class without freezing a single list —
+>   for the base and issuance validators only, and only up to a measured index. It is
+>   a second, incomparable technique, not a replacement. Its own residual is described
+>   in [`LIMITATIONS.md`](LIMITATIONS.md).
+
+### 2.1 Prior art, corrected: the entire upstream suite is unshaped
+
+An earlier draft of this document contrasted upstream CLAB's `Governance` proofs
+("over a symbolic context") with ours ("shaped"), which reads as a technique gap on our
+side. **That contrast was wrong, and the corrected version is a stronger claim, not a
+weaker one.**
+
+`Governance`'s prep is `#prep_uplc appliedGovernance governance proposingInputs 9000`,
+and `proposingInputs` (`CardanoLedgerApi/V3/Contexts.lean:741`) is
+
+```lean
+def proposingInputs (ctx : ScriptContext) : List Term :=
+  match ctx.scriptContextScriptInfo with
+  | .ProposingScript .. => [toTerm ctx]
+  | _ => [Term.Error]
+```
+
+— a **purpose discriminator**, not a shape. It freezes no list length, no constructor
+tag and no `Option` presence. It is the *same class of inputs function as our own*
+`WSC.baseInputs` and `WSC.mintingPolicyInputs900`. The same is true of every other
+inputs function upstream ships: `spendingInputs` (HelloWorld 10000, UnlockPIN 10000,
+SellNFT 1800), `mintingPolicyInputs` (1200), `oracleInputs` (10000). **The entire
+upstream test suite is unshaped, and upstream has never needed prep-shaping.** The real
+finding is that **our validators are the first ones where unshaped does not scale.**
+
+The mechanism that makes Governance close is in its *hypotheses*, not its prep:
+`hasParamProposalWithValue` pins a `Data` **skeleton at the exact field the validator
+navigates** — `proposal.ppGovernanceAction = Data.Constr 0 [_, Data.Map changes, _]`,
+tag 0, exactly 3 fields, middle one a `Map` — while leaving the length of `changes`
+free. That is a *value* equation the Lean-level optimizer can substitute. Ours would
+have to pin a list **length**, which no hypothesis folds away. §"What does not work"
+below has the controlled measurement.
+
+One thing our bar has that theirs does not: **there is no vacuity probe anywhere in the
+upstream Governance module.** If a `hasParamProposalWithValue` class were empty, the
+corresponding theorem would be `Valid` and say nothing, and nothing upstream would
+catch it.
+
+Calibration on our hardware, so the comparison is not hypothetical: Governance prep at
+fuel 9000 = **66.5 s**; its `Properties.lean`, 20/20 `✅ Valid` = **33 s**. The
+technique reproduces.
+
+### 2.2 What does NOT work — measured negatives, so nobody spends the weeks again
+
+Every row here cost real time to establish. They are recorded with numbers because a
+measured negative is the cheapest thing this project can hand the next person.
+
+| attempted technique | what was measured | verdict |
+|---|---|---|
+| **Hypothesis-shaping as a REPLACEMENT for prep-shaping** (impose the shape as a `Bool` predicate over an unshaped prep, Governance-style) | The **same class** — a 2-entry withdrawal map — is `✅ Valid` in **4.6 s** when frozen in the prep (SHAPE B1W, `WSC/Props/P3_BaseWdrl.lean`) and `⚠️ Undetermined` at **608 s** when imposed as a hypothesis. The hypothesis *is* reaching the solver: its vacuity probe returns `✅ Expected Falsified` in 0.99 s. `wdrlLenLe2`, `wdrlLen3` and a redeemer-skeleton predicate all behave the same way. | **DEAD as a replacement.** A hypothesis helps only when it is an equation to a **closed term the Lean-level optimizer can substitute** — which is why Governance's `Data`-value hypothesis works and our list-length hypotheses do not. |
+| **Collapsing the redeemer-index ladder with a bounded symbolic index** | `0 ≤ i ≤ 2` with `i` symbolic: `⚠️ Undetermined` at **608 s**. Each of i = 0, 1, 2 individually: `✅ Valid` in **1.8 s**. | **DEAD with the current stack.** This is the minimal reproducer for the one Blaster change that would generalise the index family: case-split a bounded symbolic index at the **Lean** level (substitute each literal and fold) instead of handing Z3 the disjunction. |
+| **Closed-term extraction** — lift a helper (`poutputsContainExpectedValueAtCred`) to its own closed UPLC term and verify it standalone | At an identical budget of 800 the **4.5×-smaller** extracted helper (603 UPLC nodes vs 2,785) cost **152 s of prep against 2.40 s for the whole validator — a 63× REGRESSION**. Cause: with a symbolic `ScriptContext` the validator spends its first ~800 steps in deterministic decoding, whereas the helper's arguments **are** the list it walks, so symbolic branching starts at step ~0. And composition back is infeasible: only **20 of 603 nodes (3.3 %)** of the extracted term occur verbatim in the production validator (35 % under index-blind equality), because Plutarch hoists and inlines the helper differently in context — so no syntactic substitution lemma exists. | **DEAD as a tractability technique.** Extraction front-loads branching rather than removing it. It yields standalone lemmas that cannot be composed into end-to-end results. |
+| **`unfold-depth`** (Blaster option, documented default 100) | `grep -rn unfoldDepth` over the whole pinned package returns exactly **two** hits: the field declaration (`Blaster/Command/Options.lean:29`) and the parser (`Blaster/Command/Syntax.lean:50`). It is **written and read nowhere**. There is no Blaster-side unfolding to bound: recursive Lean functions are emitted as SMT-LIB `define-fun-rec` (`Blaster/Smt/EmitCommand.lean:296-307`), so the unfolding is done by **Z3's recfun engine**, whose expansion budget Blaster does not expose at all. Confirmed empirically: `unfold-depth: 0` on a goal that *needs* recursion decided is still `✅ Valid`, and 0 / 100 / 5000 give per-phase timings of 0.611 / 0.601 / 0.593 s — noise. | **DEAD KNOB. Do not sweep it.** |
+| **`max-depth`** (default 10) | Read only by `Blaster/StateMachine/StateMachine.lean:71,74`, consumed only by `StateMachine/{BMC,KInduction}.lean`, and reachable only through the separate `#bmc` / `#kind` command elaborators. `#blaster` never enters that module. | **DEAD KNOB on this code path.** |
+| **More solver time** | P4a unshaped returns `⚠️ Undetermined` at 296 s, 1,748 s and 3,208 s — three *identical* verdicts. `z3 -st` on a comparable goal shows why: at a winning seed it is `unsat` in 0.28 s with 153 conflicts and 27.8 MB peak; at a losing one it times out having allocated 1.1 × 10¹¹ words. The behaviour is **bimodal, not slow**. | **DEAD.** If a goal returns identical `Undetermined` at 300 s and 3,000 s it will return it at 30,000 s. Give it one honest attempt with an explicit cap. |
+
+The one knob that is **not** dead is `random-seed` — see §2.3.
+
+### 2.3 `random-seed` — live, useful, and dangerous if used globally
+
+`random-seed` reaches Z3 (`Blaster/Smt/Env.lean:614`, `(set-option :smt.random-seed n)`).
+Note `Blaster/Command/Syntax.lean:101` maps **`0 → none`**, so `random-seed: 0` is the
+*no-seed control*, not "seed zero"; Z3's own default seed **is** 0 and it is pathological
+on some of our queries.
+
+Pinning a measured seed per stanza closed **three obligations this library previously
+recorded as `⚠️ Undetermined`**, two of which were open audit riders (F19):
+
+| goal | at the default | at the pinned seed | hit rate over seeds 0–99 |
+|---|---|---|---|
+| SHAPE L2R, the `noEscape` headline, proved DIRECTLY | `⚠️ Undetermined` @ 300 s | **`✅ Valid`, seed 7** | 56 / 100 |
+| SHAPE L2R, the C1 minting-logic conjunct | `⚠️ Undetermined` @ 300 s | **`✅ Valid`, seed 7** | 94 / 100 |
+| SHAPE G3's P5 | `⚠️ Undetermined` @ 906 s | `✅ Valid`, seeds 8 and 32 | 2 / 80 |
+
+**Rules, all of them measured:**
+
+1. **Never set a seed globally.** Seed 17 turns `L2Probe.lean`'s `L2_noEscape` — `✅ Valid`
+   at the default — into `⚠️ Undetermined`. Pin per stanza against a measured value.
+2. **Always ship a guard that must be SAT at the same seed.** A `Valid` is an `unsat` on
+   the negated goal, which an *inconsistent* encoding would also produce. The vacuity and
+   tightness stanzas re-run at the same seed are the only cheap discriminator.
+3. **Record the hit rate next to the seed.** 94 % and 2.5 % are very different maintenance
+   stories: a 2.5 % seed will need re-hunting after any perturbation.
+4. **The failure mode is safe.** `Undetermined` never admits — a re-rolled seed (a z3 bump,
+   a re-prep, an edit to the statement) breaks the build loudly. It cannot manufacture a
+   false proof. It is deterministic, not probabilistic: same seed + same query + same z3 ⟹
+   same answer.
+5. **Sweep against the dumped query, not through `lake build`.**
+   `#blaster (only-smt-lib: 1) (dump-smt-lib: 1)` reconstructs the exact query in ~2 s;
+   sweeping z3 directly costs ~0.5 s per point instead of one `lake build` per point
+   (a 100-seed sweep is ~1 min instead of ~8 h), and reaches Z3 options Blaster does not
+   expose.
+
 **The prep-cost wall is the other half of the argument.** Unshaped `#prep_uplc` is
 exponential in the budget with a steepening slope: `programmableLogicGlobal` at 600 is
 2.0 s and at 1600 is ≈38 s, and at 3300 it has never completed (killed at >75 min);

@@ -18,7 +18,7 @@ independently:
 * WSC/Prep/Seize.lean   — `appliedSeize`   (rewarding, budget 600)
 * WSC/Prep/Global.lean  — `appliedGlobal`  (rewarding, budget 600; CIP-153
   builtins — requires the `cip153-value-builtins` PlutusCoreBlaster, see
-  `docs/METHOD.md` "Substrate pins")
+  ARCHITECTURE.md "Substrate pins")
 
 The .flat files are the raw TextEnvelope `cborHex` strings of the UNAPPLIED
 production scripts, so `double_cbor_hex` is the correct decoder (TextEnvelope

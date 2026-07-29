@@ -1,6 +1,6 @@
 /-
-WSC/Shaped/Calib/P3Unshaped.lean — CALIBRATION BASELINE (rung 1),
-**RETIRED AS AN EXECUTABLE RUNG** (wsc-poc PR #112).
+WSC/Shaped/Calib/P3Unshaped.lean — CALIBRATION BASELINE (task Z2, rung 1),
+**RETIRED AS AN EXECUTABLE RUNG BY TASK N3** (wsc-poc PR #112).
 
 WHAT THIS MODULE USED TO BE.  P3 and its vacuity probe against the UNSHAPED prep
 (`WSC/Prep/Base.lean`, fully symbolic `ScriptContext`, budget 600), in a module
@@ -34,7 +34,7 @@ just not built.
 
 CROSS-REFERENCES: `WSC/Props/P3_Base.lean` §MEASUREMENT (the full table,
 including two further escalations that also fail — a redeemer-only shape, and a
-smaller prep budget), `docs/RESULTS.md` §7.
+smaller prep budget), `WSC/IMPACT-PR112.md` APPENDIX N3.
 -/
 import WSC.Prep.Base
 

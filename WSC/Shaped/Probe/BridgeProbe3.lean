@@ -1,9 +1,9 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
-PROBE — `isSuccessful X.prop ↔ isSuccessful X.exec` via `blaster` at
+PROBE (task U1) — `isSuccessful X.prop ↔ isSuccessful X.exec` via `blaster` at
 budget 600.  MEASURED `Valid` in ~1 s; that cheapness is the evidence that
 `blaster` discharges it by re-normalising both sides with the same optimizer
-(`docs/METHOD.md` §4 health warning).
+(WSC/SHAPE-BRIDGE.md §5.2 health warning).
 -/
 import WSC.Shaped.BaseShaped
 set_option maxHeartbeats 0

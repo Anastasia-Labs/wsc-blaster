@@ -1,4 +1,4 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
 WSC/Props/P5_NonMember.lean — P5, the ESCAPE-CRITICAL property
 (arch §3-P5, ADDENDUM E3, unit U6).
@@ -19,7 +19,7 @@ covering-node witness, NOT `¬ IsRegistered`):
 ══════════════════════════════════════════════════════════════════════════════
 OBLIGATION STATUS (READ FIRST) — **P5 IS NOT PROVED IN THIS MODULE.**
 ══════════════════════════════════════════════════════════════════════════════
-Measured on 2026-07-25, 32-core box, `lake build`, `maxHeartbeats 0`,
+Measured on 2026-07-25 (task Y1), 32-core box, `lake build`, `maxHeartbeats 0`,
 against the real bytecode prepped at budget 1600 (WSC/Prep/Global1600.lean):
 
 | obligation | invocation | outcome |
@@ -84,7 +84,7 @@ in-budget acceptance is `WSC.NonVacuity.globalNonVacuous_at_1600`, at the
 SHAPE-G1 witness, K = 1541; the golden's 1554 is a measurement, not a Lean
 term.) It does NOT
 cover the containment-carrying transfers (K = 3262 / 3726, P1's shapes), whose
-symbolic prep is out of reach (K-MEASUREMENTS §9).
+symbolic prep is out of reach (K-MEASUREMENTS §5.2).
 
 P5's STRENGTH IS EXACTLY DirWF's STRENGTH (ADDENDUM E4). What P5 CLAIMS (and
 what a discharge of the obligation below would establish) is the covering-node
@@ -197,7 +197,7 @@ import Blaster
 -- The 1600-step prep is a large residual term; blaster's solve on it must not
 -- be cut short by the default heartbeat cap.
 set_option maxHeartbeats 0
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
+-- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 
@@ -219,7 +219,7 @@ namespace P5
 negative index behaves as `drop 0` and an out-of-range index leaves `[]`, on
 which the validator's `phead` `perror`s. `nthFrom l i.toNat` is exactly
 `(l.drop i.toNat).head?`, written as a pattern-match recursion because blaster
-does not digest the stdlib list combinators (`docs/METHOD.md` §2, F row). -/
+does not digest the stdlib list combinators (SPIKE-FINDINGS, F row). -/
 def nthFrom : List TxInInfo → Nat → Option TxInInfo
   | [], _ => none
   | t :: _, 0 => some t
@@ -399,7 +399,7 @@ READ THE "OBLIGATION STATUS" BLOCK IN THE MODULE HEADER FIRST. The bytecode
 obligation below is STATED, not discharged: `#blaster` did not return a verdict
 on it within 87 minutes. Nothing in this section asserts that the property
 holds; the only `theorem`s here are the pure-Lean REDUCTIONS between the three
-postcondition strengths (i)/(ii)/(iii) of the weakening ladder below, which are
+postcondition strengths (i)/(ii)/(iii) of the task's weakening ladder, which are
 proved unconditionally and are what a future discharge would be plugged into. -/
 
 open P5
@@ -415,7 +415,7 @@ input at `nodeIdx` really is authenticated as a directory node of the policy
 The two conclusions are, verbatim, the three `pand'List` conditions of the
 `PNonMember` branch (ProgrammableLogicBase.hs:1009-1011): `dirNodeAuthH` is
 `phasCSH`, `coversCS` is `nodeKey #< currCS` ∧ `currCS #< nodeNext`. Together
-they are strengths (ii) + (iii) of that ladder; `P5_exists_of_indexed` below turns
+they are the task's strength (ii) + (iii); `P5_exists_of_indexed` below turns
 them into strength (i), ADDENDUM E3's ∃-form, so (ii)+(iii) ⟹ (i) is a THEOREM
 here, not a hand-wave — the only thing (i) needs beyond them is the index
 witness, discharged by `nthFrom_mem`.
@@ -547,7 +547,7 @@ def P5_tightness : Prop :=
     ¬(dirNodeAuthH dirCS node.txInInfoResolved = true
       ∧ coversCS cs node.txInInfoResolved = true)
 
-/-- MANDATORY vacuity probe (`docs/METHOD.md` §2 / ADDENDUM E9) — ATTEMPTED, NO
+/-- MANDATORY vacuity probe (SPIKE-FINDINGS / ADDENDUM E9) — ATTEMPTED, NO
 VERDICT. "No accepting context exists within 1600 CEK steps" must be FALSIFIED
 for any `accept → POST` theorem at this budget to be non-vacuous.
 

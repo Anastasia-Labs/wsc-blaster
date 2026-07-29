@@ -1,11 +1,11 @@
--- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Props/Shaped/P6Shaped.lean — **P6 (the `Member` claim is self-penalizing),
 PROVED at UPLC level against the real compiled transfer bytecode, over SHAPE G6**
-(rung 4).
+(task V3 rung 4).
 
 ════════════════════════════════════════════════════════════════════════════
-⚠ SHAPE-CLASS STATUS — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
+⚠ SHAPE-CLASS STATUS (task C1) — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
 ════════════════════════════════════════════════════════════════════════════
 Every theorem below is TRUE and unchanged. But SHAPE G6's class is **EMPTY as a
 class of ledger transactions** under Conway UTXOW's `MissingRedeemers` rule —
@@ -58,7 +58,7 @@ output/input `Value`s, and `txInfoMint`. Nothing refers to the validator's
 computed quantity.
 
 **WHY THE SIGNED FORM, NOT `≥ mintPos`.** ARCHITECTURE §3-P6 writes
-`outAtBase ≥ mintPos`. An earlier correction (a) established that the
+`outAtBase ≥ mintPos`. Task Z5's Stage-5 correction (a) established that the
 `mintPos` form is **REFUTED for burns** — with `inSum = 5` and `mintOf = −3` the
 validator's expected value is `filterPos(5 − 3) = 2 < 5` — and that the inequality
 which actually holds, and which the composition consumes, is the SIGNED
@@ -85,8 +85,8 @@ SCOPE — TWO BOUNDS, BOTH BINDING
 MEASURED FLOOR, and a warning for anyone reusing these shapes: the concrete SHAPE
 G6 witness costs **K = 2837** steps, so the first attempt at budget **2500 was
 provably VACUOUS** — its vacuity probe came back `Valid` (accept-UNSAT) and the
-witness `Error`ed on budget exhaustion. The vacuous theorem is preserved as
-`WSC/Shaped/Probe/G6Vacuous2500.lean`. The interesting part is WHY 2837 ≫ SHAPE G1's 1541:
+witness `Error`ed on budget exhaustion. The full ladder is in
+`WSC/status-fragments/V3.md`. The interesting part is WHY 2837 ≫ SHAPE G1's 1541:
 under a `NonMember` claim the mint entry is DROPPED, so
 `expectedProgrammableOutputValue` is empty and
 `poutputsContainExpectedValueAtCred`'s dispatch (ProgrammableLogicBase.hs:678-701)
@@ -140,7 +140,7 @@ The `PTransferAct` path is :1189-1262. The chain this theorem certifies:
    paramsRefIdx)` (:1201-1203) yields `pprogLogicCred`, the base credential the
    postcondition names. SHAPE G6 pins `paramsRefIdx = 0` and reference input 0 IS
    the params node — the lesson of the SHAPE G2 falsification
-   (`docs/METHOD.md` §2) is that this record must be named through the
+   (WSC/SHAPING-RESULTS.md §6.1) is that this record must be named through the
    redeemer's own index, never through a chosen reference position.
 2. `pvalueFromCred progLogicCred signatories withdrawalEntries inputs`
    (:1206-1212) — contributes nothing at this shape (the sole input is at a pubkey
@@ -174,7 +174,7 @@ import WSC.Props.Shaped.P6Vocab
 import WSC.Spec
 import Blaster
 
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 
@@ -190,7 +190,7 @@ open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 /-! ## Ground-truth vocabulary for the containment inequality
 
 These two belong in `WSC/Spec.lean` alongside `outAtBase` / `inAtBase` / `mintOf`;
-they live here rather than in the
+they live here for this stage only, to avoid cross-agent edit collisions in the
 shared spec module. They mention nothing but ledger data. -/
 
 /-- AUDIT (published scope, not a hidden assumption): SHAPE G6 has NO mini-ledger
@@ -368,7 +368,7 @@ namespace P6ShapedWitness
 set_option maxRecDepth 4000000
 
 -- `ppCS` / `base` / `cs` / `tn` / `isHaltB` / `isHaltB_sound` moved to
--- WSC/Props/Shaped/P6Vocab.lean and are in scope from there.
+-- WSC/Props/Shaped/P6Vocab.lean (task N4) and are in scope from there.
 
 def ctx : ScriptContext :=
   memberShapedCtx (ByteString.mk "MMM") (ByteString.mk "TOK") 7
@@ -418,7 +418,7 @@ the expected value is empty and the dispatch at ProgrammableLogicBase.hs:678-701
 short-circuits. P6's self-penalization is therefore visible even in the step count,
 before any theorem is proved.
 
-RE-MEASURED against the PR #112 bytecode, two-sided. It is IDENTICAL
+RE-MEASURED against the PR #112 bytecode (task N4), two-sided. It is IDENTICAL
 to the re-cut sibling's value in `WSC/Props/Shaped/P6ShapedR.lean` on the same witness leaves — redeemer
 coverage costs zero CEK steps, as before. -/
 theorem K_is_2196 :

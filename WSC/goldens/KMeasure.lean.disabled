@@ -4,11 +4,10 @@
 -- contain this scratchpad path — the `…claude-1000/-home-…` segment contains
 -- `/-`, which opens a nested comment and breaks the file):
 --
---   workspace: <SCRATCH>/pcb-kmeasure, a `cp -a` of a PlutusCoreBlaster checkout
---              at branch cip153-value-builtins @ 9f9ca8c (warm .lake).
---              <SCRATCH> and <REPO> are placeholders: substitute your own
---              scratch directory and your clone of THIS repository.
---   inputs:    <REPO>/WSC/goldens/applied/*.flat (absolute, below)
+--   workspace: <SCRATCH>/pcb-kmeasure, a `cp -a` of /home/gumbo/iohk/PlutusCoreBlaster
+--              at branch cip153-value-builtins @ 9f9ca8c (warm .lake), where
+--              <SCRATCH> = /tmp/claude-1000/-home-gumbo-iohk-wsc-poc/7ad8fab7-3c95-4aef-a618-398aa216c728/scratchpad
+--   inputs:    /home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/*.flat (absolute, below)
 --   command:   cd <SCRATCH>/pcb-kmeasure && lake env lean KMeasure.lean
 --
 -- This file is committed in CardanoLedgerApiBlaster as
@@ -191,19 +190,19 @@ open KMeasure
 -- ═══════════════════════════════════════════════════════════════════════════
 
 
-#import_uplc g01_base_transfer PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableLogicBase.base-spend-transfer-tx.flat"
-#import_uplc g02_base_reject PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableLogicBase.base-spend-no-global-or-seize-invoked-REJECT.flat"
-#import_uplc g03_mint_byref PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableTokenMinting.mint-local-registered-by-ref.flat"
-#import_uplc g04_mint_burnonly PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableTokenMinting.mint-burnonly.flat"
-#import_uplc g05_mint_topup PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableTokenMinting.mint-delegate-transfer-topup.flat"
-#import_uplc g06_mint_reject PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableTokenMinting.mint-local-empty-withdrawals-REJECT.flat"
--- BLOCKED (task N2): #import_uplc g07_seize_1in PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableSeize.seize-1-input.flat"
--- BLOCKED (task N2): #import_uplc g08_seize_noise PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableSeize.seize-2-inputs-partial-with-noise.flat"
--- BLOCKED (task N2): #import_uplc g09_seize_reject PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableSeize.seize-1-input-missing-residual-output-REJECT.flat"
-#import_uplc g10_global_member PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableLogicGlobal.transfer-member-single-policy.flat"
-#import_uplc g11_global_nonmember PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableLogicGlobal.transfer-nonmember-covering-node.flat"
-#import_uplc g12_global_mixed PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableLogicGlobal.transfer-mixed-many-policies.flat"
-#import_uplc g13_global_reject PlutusV3 double_cbor_hex "<REPO>/WSC/goldens/applied/programmableLogicGlobal.transfer-containment-violation-REJECT.flat"
+#import_uplc g01_base_transfer PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableLogicBase.base-spend-transfer-tx.flat"
+#import_uplc g02_base_reject PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableLogicBase.base-spend-no-global-or-seize-invoked-REJECT.flat"
+#import_uplc g03_mint_byref PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableTokenMinting.mint-local-registered-by-ref.flat"
+#import_uplc g04_mint_burnonly PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableTokenMinting.mint-burnonly.flat"
+#import_uplc g05_mint_topup PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableTokenMinting.mint-delegate-transfer-topup.flat"
+#import_uplc g06_mint_reject PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableTokenMinting.mint-local-empty-withdrawals-REJECT.flat"
+-- BLOCKED (task N2): #import_uplc g07_seize_1in PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableSeize.seize-1-input.flat"
+-- BLOCKED (task N2): #import_uplc g08_seize_noise PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableSeize.seize-2-inputs-partial-with-noise.flat"
+-- BLOCKED (task N2): #import_uplc g09_seize_reject PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableSeize.seize-1-input-missing-residual-output-REJECT.flat"
+#import_uplc g10_global_member PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableLogicGlobal.transfer-member-single-policy.flat"
+#import_uplc g11_global_nonmember PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableLogicGlobal.transfer-nonmember-covering-node.flat"
+#import_uplc g12_global_mixed PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableLogicGlobal.transfer-mixed-many-policies.flat"
+#import_uplc g13_global_reject PlutusV3 double_cbor_hex "/home/gumbo/iohk/CardanoLedgerApiBlaster/WSC/goldens/applied/programmableLogicGlobal.transfer-containment-violation-REJECT.flat"
 
 #eval! measure "programmableLogicBase.base-spend-transfer-tx" g01_base_transfer
 #eval! measure "programmableLogicBase.base-spend-no-global-or-seize-invoked-REJECT" g02_base_reject

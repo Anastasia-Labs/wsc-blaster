@@ -10,7 +10,7 @@
 #   python3 WSC/goldens/ctx-audit/GenCtxAuditDetail.py > /dev/null      # writes ./CtxAuditDetail.lean
 #   lake env lean CtxAuditDetail.lean
 #
-# MEASURED RESULT (2026-07-25, all 13 goldens, recorded in `docs/RESULTS.md` D3
+# MEASURED RESULT (2026-07-25, all 13 goldens, recorded in WSC/STATUS.md §3 D3
 # and in WSC/Honest.lean's LR_CTX audit table):
 #   * seize goldens: withdrawal credentials 0x40*28 then 0x14*28 (DESCENDING).
 #   * seize-1-input / seize-2-inputs: one output value is

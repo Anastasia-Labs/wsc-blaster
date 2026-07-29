@@ -1,7 +1,7 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
 /-
 WSC/Honest.lean — the honest-deployment vocabulary (arch §4.2) and the FULL
-assumption base of the WSC containment proofs.
+assumption base of the WSC containment campaign.
 
 Every axiom is a SIGNATURE ONLY (no proof obligations discharged here); each
 carries a plain-English doc comment, a statement of WHY it is unavoidable, and
@@ -9,7 +9,7 @@ an audit note naming the real-world audit or future proof that discharges it.
 There is no `sorry` anywhere in this library — every stub is either an axiom or
 a complete definition.
 
-## Layout (`docs/METHOD.md` §5.3 grouping)
+## Layout (ARCHITECTURE.md §5.3 grouping)
 
 * `§TS` TRUSTED-SETUP — one-time deployment audit of components OUTSIDE the four
   imported validators.
@@ -21,7 +21,7 @@ a complete definition.
 ## NUMBERING COLLISION (read this before citing an axiom name)
 
 The names `TS1…TS5` and `LR1…LR7` in THIS FILE do **not** mean the same things
-as `TS1…TS5` / `LR1…LR7` in `docs/METHOD.md` §5.3. The collision is historical
+as `TS1…TS5` / `LR1…LR7` in ARCHITECTURE.md §5.3. The collision is historical
 and is recorded rather than silently "fixed", because P3_Base.lean, the goldens
 docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 
@@ -43,7 +43,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 | DirWF `directory_partition` | `DirWF` / `DIRWF` | three conjuncts per ADDENDUM E4 |
 | LR1…LR7 (this file) | per-tx `valid*` conjuncts | consequences of `LR_CTX`; kept named so each proof cites exactly the rule it needs |
 
-## CORRECTION LOG, ENTRIES 1-6 (2026-07-25)
+## CORRECTION LOG (task Y3, 2026-07-25)
 
 1. `LR_BUDGET_*` restated: the bound is on **CEK STEPS** (not `txSize`, which was
    a proxy with no proven relation to step count) and the constants are
@@ -56,8 +56,8 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
    **weakened** by a `CLABMapOrderAgrees` side condition, because two of
    `validScriptContext`'s conjuncts (rows L, M) were not entailed by any ledger
    rule — CLAB compared `ScriptPurpose`s and `Credential`s in the PLUTUS
-   constructor order, not the ledger's. That was CLAB defect D1/D2, since
-   **fixed at the source**, so rows L and M are now JUSTIFIED and the side
+   constructor order, not the ledger's. That was CLAB defect D1/D2 and task Z1
+   **fixed it at the source**, so rows L and M are now JUSTIFIED and the side
    condition has been DELETED (see `LR_CTX`'s docstring for the full record).
    `LR4`/`LR5` remain in the weakened, justified-core form: it is all the proofs
    need, and a weaker axiom is a smaller trust surface.
@@ -70,10 +70,10 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 6. Added the missing §5.3 ledger-trigger axioms and `TS_MINTING_IDENTITY`;
    recorded the three §5.3 items that are deliberately NOT stated here.
 
-## CORRECTION LOG, ENTRY 7 (2026-07-25)
+## CORRECTION LOG (task V4, 2026-07-25)
 
 7. `DirWF` gained its FOURTH conjunct, `(iv) dirNoOverlap … (dirPreState ctx)` —
-   the interval-partition property of `docs/METHOD.md` §5.3's
+   the interval-partition property of ARCHITECTURE.md §5.3's
    `directory_partition` / ADDENDUM E4, whose absence was reported (not patched)
    by `WSC/Props/P1_Transfer.lean`'s `DirWF_partition_conjunct_missing`. With it,
    `covering_node_excludes_registration` (ADDENDUM E3's required bridge) is a
@@ -85,18 +85,18 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
    for every directory insert. Escape-critical; same discharge (U10).
    Ledger-level counterpart: `DIRWF_L` in `WSC/Composition.lean`.
 
-## CORRECTION LOG, ENTRIES 8-9 (2026-07-25)
+## CORRECTION LOG (task A1, 2026-07-25)
 
 8. **The four `LR_BUDGET_*` axioms are restated against `Runs.XRun K`**
    (`WSC/Runs.lean`) instead of `appliedX_K.prop`. This is audit finding **F3**'s
-   repair; the full rationale, the four
+   repair and task U1's own top recommendation; the full rationale, the four
    consequences and — importantly — the four things that did NOT change are in the
    §LR-BUDGET RESTATEMENT block below. Read that block before citing any of them.
-9. **`GlobalPreppedAt` DELETED** (it was an abstract "this term really is the
+9. **`GlobalPreppedAt` DELETED** (it was U2's abstract "this term really is the
    prep of that flat at that budget" side condition; a `Runs.XRun K` right-hand
    side makes it vacuous). This file's `axiom` count goes **38 → 37** and the
    library's **51 → 50** (`grep -c '^axiom ' WSC/**/*.lean`).
-   MEASUREMENT NOTE, reported not silently corrected: `docs/LIMITATIONS.md` publishes
+   MEASUREMENT NOTE, reported not silently corrected: `WSC/AUDIT.md` §2 publishes
    "47 `axiom` declarations … `WSC/Honest.lean` (35) … `P1_Transfer.lean` (1)". At
    the audited revision `grep -c '^axiom '` gives 51 / 38 / 2. The audit's split by
    FILE and its conclusion ("no `axiom` hides in any `Prep/*`, `Shaped/*` or
@@ -115,11 +115,11 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 12. Prep-cost figures quoted in this file's docstrings were RE-MEASURED under
     `lake build` (audit **F5**): base 1.35 s, minting@900 1.53 s,
     global@1600 37.8 s — against 11 s / 27.6 s / 2,143 s as published. Never quote
-    K-MEASUREMENTS §9's original table.
+    K-MEASUREMENTS §5.1's original table.
 
 RECONSTRUCTION FLAG (retained from the previous revision): the binding
 `arch-final.md` was not available when the axiom STATEMENTS were first drafted.
-`docs/METHOD.md` (base document + ADDENDUM v3, canonical on
+`WSC/ARCHITECTURE.md` (base document + ADDENDUM v3, canonical on
 `wsc-containment-proofs`) is now the reference used by this revision, and the
 E1/E4/E5/E6 allocations below were re-read from it verbatim.
 -/
@@ -240,7 +240,7 @@ not synthesised). All LR-axioms condition on this.
 
 WHY UNAVOIDABLE: it is the bridge between the model and the chain — the
 proposition "this Lean value is what the node actually built". It also carries
-`docs/METHOD.md` §5.3's `lr_scriptcontext_faithful` (LR6 there): the fields of
+ARCHITECTURE.md §5.3's `lr_scriptcontext_faithful` (LR6 there): the fields of
 `ctx` faithfully reflect the transaction's inputs/refs/outputs/mint/wdrl.
 Declared abstract; it is never discharged in Lean. AUDIT: the golden vectors
 (`WSC/goldens/`) are the empirical stand-in — and note they are NOT captured
@@ -357,7 +357,7 @@ construction) about every REAL script invocation. CLAB encodes them as the
 satisfy them.
 
 Ledger source of truth used for the citations below is the `cardano-ledger`
-checkout at `IntersectMBO/cardano-ledger` @ `cd8b7fab8` (Conway era,
+checkout at `IntersectMBO/cardano-ledger @ cd8b7fab8` @ `cd8b7fab8` (Conway era,
 V3 context construction in
 `eras/conway/impl/src/Cardano/Ledger/Conway/TxInfo.hs`). -/
 
@@ -426,7 +426,7 @@ unambiguously.
 
 WHAT WAS REMOVED AND WHY: the previous revision asserted CLAB's
 `validWithdrawals` (strict credential ASCENT). At the time that was
-order-convention dependent and not entailed by any ledger rule; since CLAB
+order-convention dependent and not entailed by any ledger rule; since task Z1
 fixed `ltCredential` to the ledger's `ScriptHashObj < KeyHashObj` (defect D2) it
 IS entailed (audit row L), but this axiom is deliberately left in the weaker
 duplicate-freeness form — it is all the proofs consume. -/
@@ -458,7 +458,7 @@ rewarding clause.
 
 WHAT WAS REMOVED AND WHY: the previous revision also asserted
 `validRedeemerMap` (strict ASCENT of purposes). That was REFUTED for WSC's own
-transactions by CLAB defect D1, since fixed: `ltScriptPurpose` now uses the ledger's
+transactions by CLAB defect D1; task Z1 fixed `ltScriptPurpose` to the ledger's
 `ConwayPlutusPurpose` order, so it IS now entailed (audit row M), but this axiom
 is deliberately left in the weaker duplicate-freeness form.
 
@@ -501,7 +501,7 @@ axiom LR7 : ∀ (ctx : ScriptContext), OnChain ctx → isBalanced ctx
 /-! ### Ledger triggers (§5.3 LR1/LR2/LR3) — what forces a validator to run
 
 These are the axioms the composition uses to say "and therefore validator X ran
-on the SAME transaction" (`docs/METHOD.md` Tier 5.1: one shared `TxInfo`, never
+on the SAME transaction" (ARCHITECTURE.md Tier 5.1: one shared `TxInfo`, never
 independently quantified contexts). Each is stated as "there is a context with
 the SAME `txInfoTxInfo` and the matching `scriptInfo` which the node accepted". -/
 
@@ -616,16 +616,16 @@ ledger line numbers are the `cardano-ledger` checkout @ `cd8b7fab8`.
 | G | `validInputs`: inputs strictly ascending in `TxOutRef` (:1025) | `Set.toList txInputs` over an ordered `Set TxIn` (`Conway/TxInfo.hs:490`); ledger `TxIn` Ord = (`TxId`,`TxIx`) = CLAB `ltTxOutRef` (`V3/Tx.lean:62-64`) | **JUSTIFIED** |
 | H | `validInputs`/`validReferenceInputs`/`validOutputs`: `validTxOutValue` on every value — ada-first, ada > 0, policies+names strictly ascending, quantities > 0 (`V1/Contexts.lean:769-784`) | ascending order from `Map.foldrWithKey'` in `transMultiAsset` (`Alonzo/Plutus/TxInfo.hs:327-334`); ada > 0 from min-ada (`validateOutputTooSmallUTxO`, `Babbage/Rules/Utxo.hs:303`); quantities > 0 because a UTxO cannot hold a non-positive amount | **JUSTIFIED** |
 | I | `validReferenceInputs`: refs ascending, may be empty (:1052-1061) | `Set.toList refInputs` (`Conway/TxInfo.hs:491`) | **JUSTIFIED** |
-| J | `txInfoFee > 0` (:1201) | `FeeTooSmallUTxO` (`Conway/Rules/Utxo.hs:85`) with mainnet `minFeeB = 155381 > 0` | **JUSTIFIED, PARAMETER-DEPENDENT** — it is a protocol-parameter fact, not a pure rule. No WSC proof uses it. (An earlier revision of this row said "all 13 goldens have `fee = 0`, so no golden satisfies `validXContext`". **That is STALE and was corrected**: the builder fix re-dumped every golden with a positive fee — measured `500000` or `2000000` on all 13 — and all 9 accepting goldens now satisfy `validXContext` verbatim. See the corrected empirical row-set below.) |
+| J | `txInfoFee > 0` (:1201) | `FeeTooSmallUTxO` (`Conway/Rules/Utxo.hs:85`) with mainnet `minFeeB = 155381 > 0` | **JUSTIFIED, PARAMETER-DEPENDENT** — it is a protocol-parameter fact, not a pure rule. No WSC proof uses it. (An earlier revision of this row said "all 13 goldens have `fee = 0`, so no golden satisfies `validXContext`". **That is STALE and was corrected by task C3**: the builder fix re-dumped every golden with a positive fee — measured `500000` or `2000000` on all 13 — and all 9 accepting goldens now satisfy `validXContext` verbatim. See the corrected empirical row-set below.) |
 | K | `validMintValue`: ada-free, ascending, quantities ≠ 0 (:801-813) | `transMintValue` over `MultiAsset` (`Conway/TxInfo.hs:540-541`) | **JUSTIFIED at PV11+** (ada-freeness is version-dependent) |
-| L | `validWithdrawals`: withdrawals strictly ASCENDING in CLAB's `Credential` order (`validWithdrawals`, V3/Contexts) | `transMap … (unWithdrawals …)` = `unsafeFromList ∘ map ∘ Map.toList` — NO re-sorting (`Conway/TxInfo.hs:544-546, 692-694`); the ledger's key order is `AccountAddress` = (`Network`, `Credential`) with **`ScriptHashObj < KeyHashObj`** (`libs/cardano-ledger-core/src/Cardano/Ledger/Credential.hs:96-99`, `Address.hs:183-191`); `ltCredential` (`V1/Credential.lean`) was **FIXED to that order** (it previously had the Plutus order `PubKeyCredential < ScriptCredential`) | **JUSTIFIED** (was ⚠ REFUTED for mixed maps — defect D2, now repaired). Side fact, itself a ledger rule: Plutus' key drops the `Network` component, harmless because `validateWrongNetworkWithdrawal` (`Shelley/Rules/Utxo.hs:181,384`) admits only one network per transaction, on which (`Network`,`Credential`) order restricts to `Credential` order. |
-| M | `validRedeemerMap`: redeemers strictly ASCENDING in CLAB's `ScriptPurpose` order (`validRedeemerMap`, V3/Contexts) | `transTxRedeemers = unsafeFromList ∘ mapM … ∘ Map.toList` over `Redeemers` keyed by `PlutusPurpose AsIx` — NO re-sorting (`Babbage/TxInfo.hs:217-221`, used for V3 at `Conway/TxInfo.hs:499,512`); ledger tag order is **`ConwaySpending < ConwayMinting < ConwayCertifying < ConwayRewarding < ConwayVoting < ConwayProposing`** (`Conway/Scripts.hs:202-213`, derived `Ord`); `ltScriptPurpose` (`V3/Contexts.lean`) was **FIXED to that order** (it previously had the Plutus constructor order `Minting < Spending < Rewarding < Certifying < …`) | **JUSTIFIED** (was ⚠⚠ REFUTED for every WSC issuance transaction — defect D1, now repaired; that defect is why every `validMintingContext` theorem was vacuous on its own class). Side fact: INTRA-kind, the ledger's `AsIx` index enumerates an already-sorted collection and each Plutus key's leading component sorts the same way (inputs by `TxIn`≡`ltTxOutRef`; policies by `PolicyID`≡`CurrencySymbol`; withdrawals by `Credential` per row L; `Certifying`/`Proposing` compare the index itself; `Voting` by `Voter`, whose ledger `Ord` (`Conway/Governance/Procedures.hs:338-342`) matches `ltVoter`). |
+| L | `validWithdrawals`: withdrawals strictly ASCENDING in CLAB's `Credential` order (`validWithdrawals`, V3/Contexts) | `transMap … (unWithdrawals …)` = `unsafeFromList ∘ map ∘ Map.toList` — NO re-sorting (`Conway/TxInfo.hs:544-546, 692-694`); the ledger's key order is `AccountAddress` = (`Network`, `Credential`) with **`ScriptHashObj < KeyHashObj`** (`libs/cardano-ledger-core/src/Cardano/Ledger/Credential.hs:96-99`, `Address.hs:183-191`); `ltCredential` (`V1/Credential.lean`) was **FIXED to that order by task Z1** (it previously had the Plutus order `PubKeyCredential < ScriptCredential`) | **JUSTIFIED** (was ⚠ REFUTED for mixed maps — defect D2, now repaired). Side fact, itself a ledger rule: Plutus' key drops the `Network` component, harmless because `validateWrongNetworkWithdrawal` (`Shelley/Rules/Utxo.hs:181,384`) admits only one network per transaction, on which (`Network`,`Credential`) order restricts to `Credential` order. |
+| M | `validRedeemerMap`: redeemers strictly ASCENDING in CLAB's `ScriptPurpose` order (`validRedeemerMap`, V3/Contexts) | `transTxRedeemers = unsafeFromList ∘ mapM … ∘ Map.toList` over `Redeemers` keyed by `PlutusPurpose AsIx` — NO re-sorting (`Babbage/TxInfo.hs:217-221`, used for V3 at `Conway/TxInfo.hs:499,512`); ledger tag order is **`ConwaySpending < ConwayMinting < ConwayCertifying < ConwayRewarding < ConwayVoting < ConwayProposing`** (`Conway/Scripts.hs:202-213`, derived `Ord`); `ltScriptPurpose` (`V3/Contexts.lean`) was **FIXED to that order by task Z1** (it previously had the Plutus constructor order `Minting < Spending < Rewarding < Certifying < …`) | **JUSTIFIED** (was ⚠⚠ REFUTED for every WSC issuance transaction — defect D1, now repaired; that defect is why every `validMintingContext` theorem was vacuous on its own class). Side fact: INTRA-kind, the ledger's `AsIx` index enumerates an already-sorted collection and each Plutus key's leading component sorts the same way (inputs by `TxIn`≡`ltTxOutRef`; policies by `PolicyID`≡`CurrencySymbol`; withdrawals by `Credential` per row L; `Certifying`/`Proposing` compare the index itself; `Voting` by `Voter`, whose ledger `Ord` (`Conway/Governance/Procedures.hs:338-342`) matches `ltVoter`). |
 | N | `validTxRange`: validity range non-empty (:1204, `V1/Contexts.lean:964-967`) | `OutsideValidityIntervalUTxO` (`Alonzo/Rules/Utxo.hs:124,519`) — the current slot lies inside, hence non-empty | **JUSTIFIED** |
 | O | `validSigners`: required signers strictly ascending (:1205, `V1/Contexts.lean:977-984`) | `Set.toList` of `KeyHash` (`transTxBodyReqSignerHashes`, `Alonzo/Plutus/TxInfo.hs:312`) | **JUSTIFIED** |
 | P | `validDatumMap`: datum witnesses ascending by hash (:1207, `V1/Contexts.lean:995-1002`) | `Map.toList` of `TxDats` (`transTxWitsDatums`, `Alonzo/Plutus/TxInfo.hs:316`) | **JUSTIFIED** |
 | Q | `validVoterMap`, `validTreasuryAmount`, `validTreasuryDonation` (:1208-1210) | `transVotingProcedures` over ordered maps (`Conway/TxInfo.hs:696-699`); treasury fields are `Maybe Coin` and `Nothing`/positive by construction (`:518-523`) | **JUSTIFIED**; unused by WSC |
 | R | `isBalanced` (:1211, :1150-1154) | Conway `UTXO` `ValueNotConservedUTxO` | **JUSTIFIED** |
-| **S** | **NOT A CONJUNCT OF `validScriptContext`** — the redeemer map covers EVERY script the transaction needs, not only the running one. CLAB states it separately as `redeemerCoverageAllPlutus` / `noExtraRedeemersAllPlutus` / `redeemersExactAllPlutus` (`CardanoLedgerApi/V3/Contexts.lean`, added) and it is assumed here as `LR_REDEEMER_COVERAGE` below | `hasExactSetOfRedeemers` (`eras/alonzo/impl/src/Cardano/Ledger/Alonzo/Rules/Utxow.hs:239-262`), spec comment at `:237-238`: `dom (txrdmrs tx) = { rdptr txb sp ∣ (sp,h) ∈ scriptsNeeded utxo tx, h ↦ s ∈ txscripts txw, s ∈ Scriptph2 }`. Reached from Conway via `ConwayUTXOW.transitionRules = [Babbage.babbageUtxowTransition]` (`Conway/Rules/Utxow.hs:195`) → `Babbage/Rules/Utxow.hs:351`. **EXACT SET EQUALITY**, both halves enforced by `extSymmetricDifference` (`Utxow.hs:378-383`): `ExtraRedeemers` and `MissingRedeemers` (`:259-262`). `scriptsNeeded = getConwayScriptsNeeded` (`Conway/UTxO.hs:63-74`) quantifies over SIX sources — spending inputs at script addresses (`Alonzo/UTxO.hs:360-373`), script-credential withdrawals (`:375-384`), **every** mint policy id (`:386-394`), script-witnessed certificates (`Conway/TxCert.hs:736-758`), script-credential voters, guardrails-carrying proposals | **THE ROW THAT WAS MISSING.** Its absence is audit finding **F2**: a shape with two script-credential withdrawals and a ONE-entry redeemer map satisfies `validRewardingContext` (rows A–R) while being unbuildable, because rows B/E constrain only the RUNNING script's entry. Now stated. **NOT** folded into `validScriptContext` on purpose: the ledger filters `scriptsNeeded` to non-native scripts (`Utxow.hs:247-251`) and `TxInfo` does not record a script's language, so a coverage CONJUNCT would be over-strong — it would reject a genuine transaction witnessed by a native timelock, for which the rule requires no entry and the `ExtraRedeemers` half forbids one. See the `redeemerCoverageAllPlutus` section header in CLAB for the full argument |
+| **S** | **NOT A CONJUNCT OF `validScriptContext`** — the redeemer map covers EVERY script the transaction needs, not only the running one. CLAB states it separately as `redeemerCoverageAllPlutus` / `noExtraRedeemersAllPlutus` / `redeemersExactAllPlutus` (`CardanoLedgerApi/V3/Contexts.lean`, added by task C3) and it is assumed here as `LR_REDEEMER_COVERAGE` below | `hasExactSetOfRedeemers` (`eras/alonzo/impl/src/Cardano/Ledger/Alonzo/Rules/Utxow.hs:239-262`), spec comment at `:237-238`: `dom (txrdmrs tx) = { rdptr txb sp ∣ (sp,h) ∈ scriptsNeeded utxo tx, h ↦ s ∈ txscripts txw, s ∈ Scriptph2 }`. Reached from Conway via `ConwayUTXOW.transitionRules = [Babbage.babbageUtxowTransition]` (`Conway/Rules/Utxow.hs:195`) → `Babbage/Rules/Utxow.hs:351`. **EXACT SET EQUALITY**, both halves enforced by `extSymmetricDifference` (`Utxow.hs:378-383`): `ExtraRedeemers` and `MissingRedeemers` (`:259-262`). `scriptsNeeded = getConwayScriptsNeeded` (`Conway/UTxO.hs:63-74`) quantifies over SIX sources — spending inputs at script addresses (`Alonzo/UTxO.hs:360-373`), script-credential withdrawals (`:375-384`), **every** mint policy id (`:386-394`), script-witnessed certificates (`Conway/TxCert.hs:736-758`), script-credential voters, guardrails-carrying proposals | **THE ROW THAT WAS MISSING.** Its absence is audit finding **F2**: a shape with two script-credential withdrawals and a ONE-entry redeemer map satisfies `validRewardingContext` (rows A–R) while being unbuildable, because rows B/E constrain only the RUNNING script's entry. Now stated. **NOT** folded into `validScriptContext` on purpose: the ledger filters `scriptsNeeded` to non-native scripts (`Utxow.hs:247-251`) and `TxInfo` does not record a script's language, so a coverage CONJUNCT would be over-strong — it would reject a genuine transaction witnessed by a native timelock, for which the rule requires no entry and the `ExtraRedeemers` half forbids one. See the `redeemerCoverageAllPlutus` section header in CLAB for the full argument |
 
 MISSING-BUT-SOUND (ledger rules CLAB does NOT assert; omitting them only
 weakens the precondition, which strengthens the theorems):
@@ -634,15 +634,15 @@ weakens the precondition, which strengthens the theorems):
 * collateral inputs must be pubkey-addressed (§5.3 LR7): **not expressible** —
   PlutusV3 `TxInfo` carries no collateral field at all.
 
-EMPIRICAL CORROBORATION. All 13 golden
+EMPIRICAL CORROBORATION (task Y3, this session). All 13 golden
 `scriptContextHex` values were CBOR-decoded into Lean `ScriptContext`s and every
 `validTxInfo` conjunct evaluated (`#eval`, probe generators committed at
 `WSC/goldens/ctx-audit/GenCtxAudit.py` and
 `WSC/goldens/ctx-audit/GenCtxAuditDetail.py`; each writes a Lean file to run
 with `lake env lean`):
 
-**THIS BLOCK WAS STALE AND IS CORRECTED.** It described the goldens as
-they stood BEFORE CLAB was fixed (defects D1/D2) and before the wsc-poc
+**THIS BLOCK WAS STALE AND IS CORRECTED BY TASK C3.** It described the goldens as
+they stood BEFORE task Z1 fixed CLAB (defects D1/D2) and before the wsc-poc
 builder fix re-dumped every vector (positive fee, ledger-ordered withdrawals,
 min-ada on every output). Every bullet below is re-measured at this revision and
 names the `WSC/Goldens/Audit.lean` theorem that pins it. The four superseded
@@ -657,7 +657,7 @@ claims are listed at the end so the record is not silently rewritten.
   empirical support for all four validator shapes**, and the goldens — not only
   the hand-built `WSC.P3Witness.ctx` — now serve as `validXContext` anti-vacuity
   witnesses.
-* **Row S, re-measured.** All 13 goldens satisfy `redeemerCoverageAllPlutus`
+* **Row S, re-measured (task C3).** All 13 goldens satisfy `redeemerCoverageAllPlutus`
   (`every_golden_is_redeemer_covered`), and all 9 accepting goldens satisfy the
   FULL exact-set rule `redeemersExactAllPlutus` — the needed-purpose multiset matches
   `txInfoRedeemers` entry-for-entry, at 2–5 entries, across `Spending`,
@@ -666,7 +666,7 @@ claims are listed at the end so the record is not silently rewritten.
   `redeemer_needed_and_present_counts`). **This is the evidence that row S is not
   over-strong: the real vectors are redeemer-covered, while every shape in
   `WSC/Shaped/` is not.**
-* **NEW FINDING, and it is the reason row S matters beyond the shapes.**
+* **NEW FINDING (task C3), and it is the reason row S matters beyond the shapes.**
   `mint-local-empty-withdrawals-REJECT` violates `ExtraRedeemers`: its tamper
   empties `txInfoWdrl` but leaves the `Rewarding` redeemer entry behind, so it
   needs one purpose and carries two
@@ -677,7 +677,7 @@ claims are listed at the end so the record is not silently rewritten.
   ledger context and rejected by the bytecode.
 * Row M: `validRedeemerMap` was false for the 2 minting goldens with purposes
   `[Spending, Minting, Rewarding, Rewarding, Rewarding]` — row M's refutation,
-  reproduced independently. Since `ltScriptPurpose` was fixed **both goldens
+  reproduced independently. Since task Z1 fixed `ltScriptPurpose` **both goldens
   PASS**, and post-builder-fix they have **no failing conjunct at all**
   (`fail_mint_burnonly`, `fail_mint_delegate_transfer_topup`,
   `no_purpose_kind_order_violation_remains`).
@@ -685,8 +685,7 @@ claims are listed at the end so the record is not silently rewritten.
   13** (`no_order_violations_remain`, `order_failures_are_order_only`).
 
 SUPERSEDED CLAIMS, kept so the correction is auditable — each was true of the
-golden vectors AS THEY WERE DUMPED BEFORE the builder fix, and is FALSE of the
-vectors in `WSC/goldens/` today:
+pre-fix vectors under `WSC/goldens/pre-fix/` and is FALSE at this revision:
 1. *"`validXContext` = false for all 13 — every golden has `txInfoFee = 0`"* —
    fees are now `500000`/`2000000` on all 13 (row J).
 2. *"no golden can serve as a `validXContext` anti-vacuity witness"* — 10 can.
@@ -710,7 +709,7 @@ WHY UNAVOIDABLE: it is the axiom that lets theorems proved under
 
 AUDIT / DISCHARGE: rows A–R of the table are each a cited Cardano ledger rule.
 
-**THE `CLABMapOrderAgrees` SIDE CONDITION IS GONE.** Earlier revisions
+**THE `CLABMapOrderAgrees` SIDE CONDITION IS GONE (task Z1).** Earlier revisions
 read `OnChain ctx → CLABMapOrderAgrees ctx → validScriptContext ctx`, where
 
     CLABMapOrderAgrees ctx :=
@@ -770,7 +769,7 @@ Three reasons, in order of force:
    conjunction changes every such site. Two axioms compose, one conjunction does
    not.
 3. **It keeps the trust surface honest and countable.** This is a genuinely NEW
-   assumption — the library did not always have it — and it should appear
+   assumption — the library did not have it before task C3 — and it should appear
    in the axiom census as one, not be absorbed into an existing name.
 
 WHAT IT IS ASSUMED FOR: `WSC/Props/Shaped/ShapeRealizability.lean` states the
@@ -811,7 +810,7 @@ satisfies `OnChain` and FALSIFIES this axiom's conclusion**, because the ledger
 requires no redeemer entry for it and the `ExtraRedeemers` half forbids one.
 
 CONSEQUENCE FOR CONSUMERS, and it splits by direction:
-* Used to DISCHARGE coverage about a transaction this library is constructing
+* Used to DISCHARGE coverage about a transaction the campaign is constructing
   (every realizability inhabitant) the all-Plutus reading is conservative and
   the axiom is not needed at all — those go through `native_decide`.
 * Used to ASSUME coverage about an arbitrary on-chain transaction — which is
@@ -822,7 +821,7 @@ CONSEQUENCE FOR CONSUMERS, and it splits by direction:
   `WSC/Props/Shaped/ShapeRealizability.lean` §2.2.
 
 The axiom is retained under its original name (renaming it would silently
-renumber this library's axiom census) but its statement now reads
+renumber the campaign's axiom census) but its statement now reads
 `redeemerCoverageAllPlutus`, which is the point: the over-strength is visible at
 the axiom and at every use site. -/
 axiom LR_REDEEMER_COVERAGE : ∀ (ctx : ScriptContext),
@@ -892,16 +891,16 @@ halts within K CEK steps, ledger-accept ⟺ `isSuccessful (appliedX.prop …)`. 
 per-validator and must be computed and published (empirically calibrated with
 concrete accepting ctxs run through `cekExecuteProgram`)."*
 
-ALL results of this library are therefore BOUNDED-TRANSACTION model checking of
+ALL results of this campaign are therefore BOUNDED-TRANSACTION model checking of
 the real bytecode. They must never be claimed unbounded.
 
-WHAT WAS WRONG BEFORE: the axioms quantified over `txSize ctx ≤ K`
+WHAT WAS WRONG BEFORE (task Y3): the axioms quantified over `txSize ctx ≤ K`
 — a transaction-SIZE proxy whose relation to CEK step count is unproven — and
 used `∃ K`, which pins nothing and is exactly what a reviewer reads as "any K,
 including a vacuous one". The bound is now on CEK steps and the constants are
 published `def`s.
 
-## RESTATEMENT — READ THIS BEFORE CITING ANY `LR_BUDGET_*`
+## RESTATEMENT (task A1) — READ THIS BEFORE CITING ANY `LR_BUDGET_*`
 
 **What changed.** The four axioms used to name `appliedX_K.prop` — an
 `Optimize.main` output produced by `#prep_uplc`, `noncomputable`, not
@@ -912,14 +911,14 @@ kernel-reducible, reachable only through a `blaster` verdict. They now name
     Runs.XRun K params ctx = cekExecuteProgram <imported flat>.script
                                (<WSC/Prep inputs fn> params ctx) K
 
-This was audit finding **F3**'s repair
-(`docs/METHOD.md` §4). Four consequences, each independently checkable:
+This was audit finding **F3**'s repair and task U1's own top recommendation
+(`WSC/SHAPE-BRIDGE.md` §9). Four consequences, each independently checkable:
 
 1. **The bridge from a shaped theorem to the ledger side is now a kernel-checked
    `rfl`, not a solver verdict.** `WSC/ShapeBridge.lean`'s sixteen `exec_<SHAPE>`
    theorems are `appliedXShaped.exec <leaves> = Runs.XRun K <params> (σ <leaves>)`
    — `rfl`, `[propext, Classical.choice, Quot.sound]`, **no `sorryAx`**, and they
-   hold at EVERY budget. Before it the right-hand side of `LR_BUDGET_*` was a term
+   hold at EVERY budget. Before A1 the right-hand side of `LR_BUDGET_*` was a term
    no `rfl` could reach.
 2. **`GlobalPreppedAt` is DELETED.** It was the meta-level side condition "the
    term you handed me really is the prep of the right flat at budget `K`", and it
@@ -927,11 +926,11 @@ This was audit finding **F3**'s repair
    `Runs.globalRun K` exhibits the flat, the inputs function and the budget in its
    own definition, so the condition is discharged by reading it. The axiom count
    of this file drops by one.
-3. **The four bridges are now available at EVERY budget this library proves
+3. **The four bridges are now available at EVERY budget the campaign proves
    things at** — 2500 (P4's custody arms), 3300 (P6), 3800 (P2), 4400 (P1) — not
    only at the three where an unshaped `#prep_uplc` is affordable (600 / 900 /
    1600). This is why `K_mint_custody`, `K_global_member` and `K_seize` can be
-   published below at all; before the restatement they could not be, for lack of a term to
+   published below at all; before A1 they could not be, for lack of a term to
    name. Each is `K`-parametric for exactly this reason.
 4. **`PropExecFaithful` is no longer on the base/keystone path.**
    `WSC/Props/P3_BaseRun.lean` proves P3 with its accept hypothesis on
@@ -947,25 +946,25 @@ This was audit finding **F3**'s repair
   run returns `Error` on exhaustion, and the needed `runSteps` monotonicity fact
   (terminal states are returned as-is; fuel-0 becomes `Error` only in a
   non-terminal state, `PlutusCore/UPLC/CekMachine.lean:229-241`) is a meta-theorem
-  the substrate cannot state (`docs/METHOD.md` §2).
+  the substrate cannot state (SPIKE-FINDINGS).
 * The results are still bounded twice: by `K` **and**, for every P1/P2/P4-arm/P5/P6
-  result, by a SHAPE. The restatement does nothing about shape coverage (audit **F2**), and
+  result, by a SHAPE. A1 does nothing about shape coverage (audit **F2**), and
   restating an axiom cannot.
 * `PropExecFaithful` is **still a dependency of the shaped layer**, because every
   shaped P-theorem is still stated on `appliedXShaped.prop` and reaches the ledger
-  side through `ShapeBridge.bridge_<S>` rather than through `exec_<S>`. It removes
+  side through `ShapeBridge.bridge_<S>` rather than through `exec_<S>`. A1 removes
   it from ONE path (base/P3) and demonstrates by measurement that the same removal
   is feasible for the rest; it does not perform that removal. See
   `WSC/Props/P3_BaseRun.lean` §FOLLOW-ON.
 
 MEASUREMENT PROVENANCE for every constant below:
-`WSC/goldens/K-MEASUREMENTS.md` — true CEK step counts of the 13
+`WSC/goldens/K-MEASUREMENTS.md` (task X1) — true CEK step counts of the 13
 golden runs, measured on the fully-applied closed programs
 (`WSC/goldens/applied/*.flat`) by iterating the real
 `PlutusCore.UPLC.CekMachine.step`, cross-checked to the UNIT against the
 ledger's `ExBudget` for all 9 accepting goldens — PLUS, for the shaped budgets,
 the in-library per-shape witnesses named in each constant's docstring below.
-**Do NOT use K-MEASUREMENTS §9's prep-cost table for anything**: it was
+**Do NOT use K-MEASUREMENTS §5.1's prep-cost table for anything**: it was
 measured under `lake env lean` without `--load-dynlib` and is 6-58x pessimistic;
 §5.1 now carries the superseding `lake build` figures (audit F5). -/
 
@@ -987,7 +986,7 @@ axiom nodeStepsSeize : CurrencySymbol → ScriptContext → Nat
 
 /-! #### The published K constants
 
-REPUBLISHED against the rule the task set: **every constant is ≥ the
+REPUBLISHED BY TASK A1 against the rule the task set: **every constant is ≥ the
 measured accepting step count of a NAMED in-library witness, and that witness is
 named in the docstring.** The witnesses are `native_decide` runs of the REAL
 imported bytecode through `cekExecuteProgram` — no solver, no prep, no
@@ -1020,11 +1019,11 @@ the prep budget of `WSC/Prep/Base.lean`.
   `P3_run_vacuity_probe` at the RUN term `Runs.baseRun 600`
   (`WSC/Props/P3_BaseRun.lean`).
 * NON-VACUITY THEOREM: `WSC.Composition.baseNonVacuous : BaseNonVacuous K_base`,
-  discharged from `P3Witness.exec_accepts` — which is a
+  discharged from `P3Witness.exec_accepts` — which, after A1, is a
   `native_decide` witness rather than a `blaster` one, so `baseNonVacuous` no
   longer carries `sorryAx`.
-* PREP COST RE-MEASURED (`lake build`, cold module): **1.35 s**
-  (K-MEASUREMENTS §9's superseding table; the old "≈11 s class" figure was a
+* PREP COST RE-MEASURED (task A1, `lake build`, cold module): **1.35 s**
+  (K-MEASUREMENTS §5.1's superseding table; the old "≈11 s class" figure was a
   `lake env lean` artifact).
 * SHAPE COVERED: `K_max` over accepting base goldens is also 208, so 600 covers
   every base-spend shape in the golden suite with margin.
@@ -1042,28 +1041,28 @@ BURN-ONLY-sized transactions. For the three custody arms use `K_mint_custody`.
   run; 600 does NOT (600 < 784), which is why the budget must be raised. The
   in-library witness is `WSC.P4Witness.ctx` (`exec_accepts_at_900`).
 * NON-VACUITY THEOREM: `WSC.Composition.mintingNonVacuous : MintingNonVacuous K_mint`.
-* PREP COST RE-MEASURED (`lake build`, cold module): **1.53 s**
-  (published as 27.6 s — an 18x overstatement; see K-MEASUREMENTS §9).
+* PREP COST RE-MEASURED (task A1, `lake build`, cold module): **1.53 s**
+  (published as 27.6 s — an 18x overstatement; see K-MEASUREMENTS §5.1).
 * SHAPE COVERED: burn-only-sized minting transactions, i.e. SHAPES M1/M2, which
   is exactly what `WSC/Props/P4_Minting.lean` and `Props/Shaped/P4Shaped*.lean`
   are stated at.
 
-PREP THIS CONSTANT WAS MATCHED TO: `WSC/Prep/Minting900.lean`'s
-`appliedMinting900`. The axiom no longer names a prep at all — it
+PREP THIS CONSTANT WAS MATCHED TO (task U2): `WSC/Prep/Minting900.lean`'s
+`appliedMinting900`. AFTER TASK A1 the axiom no longer names a prep at all — it
 names `Runs.mintingRun K_mint`, which is the SAME imported flat and the SAME
 inputs function under an explicit meter. The budget-600 `appliedMinting` of
 `WSC/Prep/Minting.lean` is retained only for the pipeline/decode gate and for the
 machine-checked vacuity characterization `WSC.minting600_is_vacuous`. -/
 def K_mint : Nat := 900
 
-/-- **K_mint_custody = 2500.** The published CEK step bound for
+/-- **K_mint_custody = 2500 — NEW IN TASK A1.** The published CEK step bound for
 the issuance policy on the three CUSTODY-FORWARDING arms.
 
 WHY IT COULD NOT BE PUBLISHED BEFORE, and why it can now. P4's `Local`,
 `DelegateTransfer` and `DelegateSeize` arms are proved at SHAPES L1/L2/DT1/DS1,
 whose preps bake budget **2500**; their concrete accepting witnesses cost
 K = 1681 / 1257 / 1466. An UNSHAPED `#prep_uplc` at 2500 is unaffordable
-(K-MEASUREMENTS §9: minting at 1700 did not finish in 48.6 min), so under the
+(K-MEASUREMENTS §5.1: minting at 1700 did not finish in 48.6 min), so under the
 old `appliedX_K.prop` form there was no term to state a 2500 bridge against — the
 gap `WSC/Composition.lean` §9.5 records and audit F12 repeats. `Runs.mintingRun
 2500` needs no prep, so the bridge is now statable, and its non-vacuity is a
@@ -1078,7 +1077,7 @@ THEOREM.
 * COVERS: the other two arms too — DT1 at K = 1257 (`ctxDT_K_is_1257`) and DS1 at
   K = 1466 (`ctxDS_K_is_1466`) are both < 2500.
 
-NOT YET CONSUMED, and that is deliberate:
+NOT YET CONSUMED, and this is a deliberate limit of A1's scope:
 `WSC/Composition.lean`'s `WithinBudget` still bounds the minting clause by
 `K_mint = 900`. Raising it to `K_mint_custody` would ADMIT more transactions into
 `HonestTx`, which STRENGTHENS `top_claim`'s statement and correspondingly
@@ -1089,10 +1088,10 @@ def K_mint_custody : Nat := 2500
 
 /-- **K_global = 4400** — the published CEK step bound for the global
 (transfer) validator, sized for the CONTAINMENT (P1) shapes. **REPUBLISHED FROM
-1600**; read the CORRECTION paragraph below before citing the old
+1600 BY TASK U2**; read the CORRECTION paragraph below before citing the old
 value.
 
-CORRECTION. The constant was published at **1600**, calibrated on the
+CORRECTION (task U2). The constant was published at **1600**, calibrated on the
 single cheapest accepting global golden (`transfer-nonmember-covering-node`,
 K = 1,554 — K-MEASUREMENTS §3), which is P5's subject shape. That value is TOO
 TIGHT for the class the library now proves things about: the P1 (containment)
@@ -1123,7 +1122,7 @@ and it is ≥ every measured accepting K for this validator.
   obligation below is now discharged rather than merely "dischargeable".
   Lower bracket: `P1ShapedWitness.exec_rejects_at_600` (budget 600 ⟹ `Error`) and
   `K_T1_is_2603` (`Halt` at 2603, `Error` at 2602).
-* NON-VACUITY THEOREM: `WSC.NonVacuity.globalNonVacuous_at_4400`.
+* NON-VACUITY THEOREM (task A1): `WSC.NonVacuity.globalNonVacuous_at_4400`.
 * SECOND WITNESS, at the OLD value: `WSC.P5ShapedWitness.exec_accepts_at_1600_unshaped`
   (theorem-grade) — HALT at 1600 — packaged as the non-vacuity theorem
   `WSC.NonVacuity.globalNonVacuous_at_1600`. The corroborating figure on the real
@@ -1133,20 +1132,20 @@ and it is ≥ every measured accepting K for this validator.
   same two facts about the applied golden, has been deleted as redundant with the
   theorem named above; nothing in Lean depended on it.)
 * PREP COST. Symbolic (fully unshaped) `#prep_uplc` of this validator at budget
-  1600 costs **37.8 s** (`lake build`, cold module — the figure
-  K-MEASUREMENTS §9 published as 2,143 s = 35.7 min is a 57x overstatement,
-  audit F5). Even so there is no unshaped 4400 prep and none is needed: the
-  run-form restatement puts the ledger side on `Runs.globalRun 4400`, which costs nothing
+  1600 costs **37.8 s** (task A1, `lake build`, cold module — the figure
+  K-MEASUREMENTS §5.1 published as 2,143 s = 35.7 min is a 57x overstatement,
+  audit F5). Even so there is no unshaped 4400 prep and none is needed: A1's
+  restatement puts the ledger side on `Runs.globalRun 4400`, which costs nothing
   to elaborate. SHAPED prep at 4400 is **1.00 s**
   (`WSC/Props/Shaped/P1Shaped.lean` header, measured).
 
-CONSEQUENCE FOR THE BRIDGES — **CHANGED.** It used to read: "raising
+CONSEQUENCE FOR THE BRIDGES — **CHANGED BY TASK A1.** It used to read: "raising
 this constant does NOT by itself produce a usable global budget bridge, because
 the only global prep at 4400 is SHAPED". That is no longer the binding
 constraint: `LR_BUDGET_global` at `K = 4400` names `Runs.globalRun 4400`, whose
 non-vacuity is proved and which requires no prep. What a SHAPED leaf still owes
 is the SHAPE BRIDGE (`ShapeBridge.bridge_T1`/`T2`/`T6`/`T7`, `blaster`-verified,
-Tier B — read `docs/METHOD.md` §4's health warning) and, above all, shape
+Tier B — read `WSC/SHAPE-BRIDGE.md` §5.2's health warning) and, above all, shape
 COVERAGE, which nothing in this library supplies (audit F2). -/
 def K_global : Nat := 4400
 
@@ -1156,7 +1155,7 @@ P5 is stated at (`WSC/Props/P5_NonMember.lean`, `WSC/Props/Shaped/P5Shaped.lean`
 SHAPE G1), and the smallest round budget above the cheapest accepting global
 golden's K = 1,554.
 
-Kept as a SEPARATE constant rather than folded into `K_global`,
+Kept as a SEPARATE constant by task U2 rather than folded into `K_global`,
 because a budget bridge is only sound at the budget its RIGHT-HAND SIDE actually
 meters: a transaction taking 3,000 CEK steps satisfies `nodeStepsGlobal … ≤
 K_global` but `Runs.globalRun 1600` returns `Error` on it, so quoting the 1600
@@ -1167,8 +1166,8 @@ why `LR_BUDGET_global` is `K`-parametric.
   step (`K_is_1541`), `validRewardingContext`-true with zero failing conjuncts
   (`ctx_valid`), accepted at 1600 on the UNSHAPED bytecode
   (`exec_accepts_at_1600_unshaped`).
-* NON-VACUITY THEOREM: `WSC.NonVacuity.globalNonVacuous_at_1600`. This
-  CLOSES audit finding **F7**. Note that this discharge is strictly cleaner than
+* NON-VACUITY THEOREM (task A1): `WSC.NonVacuity.globalNonVacuous_at_1600`. This
+  CLOSES audit finding **F7**. Note that A1's discharge is strictly cleaner than
   the one F7 pointed at (`ShapeBridge.G1NonVacuity.globalNonVacuous_at_1600`, a
   `blaster` verdict on `appliedGlobal1600.prop`, hence `sorryAx`): stated on
   `Runs.globalRun 1600` the obligation is closed by `native_decide` on the real
@@ -1176,7 +1175,7 @@ why `LR_BUDGET_global` is `K`-parametric.
   independent corroboration on the `prop` term. -/
 def K_global_nonmember : Nat := 1600
 
-/-- **K_global_member = 3300.** The MEMBER-claim sub-bound of
+/-- **K_global_member = 3300 — NEW IN TASK A1.** The MEMBER-claim sub-bound of
 the global validator: the budget `WSC/Shaped/GlobalMemberShaped.lean` preps at
 and the budget P6 is stated at (SHAPE G6).
 
@@ -1190,19 +1189,19 @@ docstring). Quoting either bound at the other's run term would be unsound.
   in full (`ctx_valid`).
 * NON-VACUITY THEOREM: `WSC.NonVacuity.globalNonVacuous_at_3300`.
 * THE REASON THE BUDGET IS 3300 AND NOT 2500 is the most instructive negative
-  result in this library and must travel with this constant: P6 was first stated
-  at SHAPE G6 budget **2500**, got `✅ Valid`, and the mandatory vacuity probe
+  result in the campaign and must travel with this constant: task V3 first stated
+  P6 at SHAPE G6 budget **2500**, got `✅ Valid`, and the mandatory vacuity probe
   then showed the accept class was UNSAT — the theorem was EMPTY. Preserved as
   `WSC/Shaped/Probe/G6Vacuous2500.lean`. 2500 < 2837 is exactly why. -/
 def K_global_member : Nat := 3300
 
-/-- **K_seize = 3800.** An earlier revision of this file said a `K_seize`
-DELIBERATELY DID NOT EXIST; that reasoning was sound for the axiom form it
-applied to and does not survive the run-form restatement. Both halves are recorded
+/-- **K_seize = 3800 — NEW IN TASK A1. The previous revision of this file said a
+`K_seize` DELIBERATELY DID NOT EXIST; that reasoning was sound for the axiom form
+it applied to and does not survive A1's restatement. Both halves are recorded
 here, because the old warning is the more important of the two.**
 
 WHAT THE OLD ENTRY SAID, and it was correct: there is no affordable UNSHAPED
-`#prep_uplc` for this validator above ~1,000 steps (K-MEASUREMENTS §4/§9:
+`#prep_uplc` for this validator above ~1,000 steps (K-MEASUREMENTS §4/§5.2:
 symbolic prep at 2,000 never completed in 77 min; 3,002 extrapolates to ≥ 15
 days), the cheapest accepting seize run costs **3,002** steps, and therefore every
 affordable prep budget is PROVABLY VACUOUS — the E2 spike's probes at 600 and
@@ -1219,7 +1218,7 @@ measured answer.
   to the step, and `ctxResidual` at **K = 3328** (`K_is_3004_and_3328`: `Halt` at
   K, `Error` at K-1). Both satisfy `validRewardingContext` IN FULL, including
   `isBalanced` (`all_four_valid`). For comparison the two accepting seize GOLDENS
-  cost **3,002** and **5,079** steps (re-measured on the current
+  cost **3,002** and **5,079** steps (re-measured by task C3 on the current
   applied flats; the figures 2,570 / 4,647 published before it are the pre-fix
   vectors' — `K-MEASUREMENTS.md` Appendix A′), so 3800 covers the 1-input
   golden's regime (3,002 ≤ 3800) and NOT the 2-input one (5,079 > 3800) — a real
@@ -1231,14 +1230,18 @@ measured answer.
 * STILL NOT CONSUMED: `WSC/Composition.lean` has no seize clause in
   `WithinBudget` and calls `LR_BUDGET_seize` nowhere; P2's leaf (`LeafSet.p2`) is
   untouched (audit F1). Publishing this constant does not close that gap, and the
-  shape bound on P2 is the essential one (audit F2 / §5.2 of the audit: P2b is
-  FALSE-in-general on the source model and closes at SHAPE S1 only). -/
+  shape bound on P2 is the essential one (audit F2 / §5.2 of the audit). The
+  parenthetical here used to add "P2b is FALSE-in-general on the source model and
+  closes at SHAPE S1 only"; **that was wrong and is retracted** — see AUDIT.md
+  §5.2. `WSC.P2.tokensContain_sound` proves the obligation that claim rested on,
+  and `WSC/Props/Shaped/P2ShapedR2.lean` closes P2b over a strictly larger shape.
+  The shape bound is real; "false in general" was not. -/
 def K_seize : Nat := 3800
 
 /-- Non-vacuity of the base validator at budget `K`: some ledger-normalized
 context is ACCEPTED by `Runs.baseRun K`.
 
-**RESTATED** from `isSuccessful (appliedBase.prop g s ctx)` to the run
+**RESTATED BY TASK A1** from `isSuccessful (appliedBase.prop g s ctx)` to the run
 form, and made `K`-parametric. DISCHARGED at `K_base` by
 `WSC.Composition.baseNonVacuous` from `WSC.P3Witness` — and note what the
 restatement bought: the old discharge went through `P3Witness.prop_accepts`
@@ -1252,7 +1255,7 @@ def BaseNonVacuous (K : Nat) : Prop :=
 /-- Non-vacuity of the issuance policy at budget `K`: some ledger-normalized
 minting context is ACCEPTED by `Runs.mintingRun K`.
 
-**RESTATED** from `appliedMinting900.prop` to the run form, and made
+**RESTATED BY TASK A1** from `appliedMinting900.prop` to the run form, and made
 `K`-parametric so the custody budget can be reached. HISTORY, kept because it is
 the sharpest vacuity lesson in the minting class: the predicate once named
 `appliedMinting.prop` (budget 600), whose negation is MACHINE-CHECKED — see
@@ -1264,7 +1267,7 @@ accepting run costing 784 steps. So the statement was FALSE and
 DISCHARGED at BOTH published budgets:
 * `K_mint = 900` — `WSC.Composition.mintingNonVacuous`, from the concrete
   `BurnOnly` witness `WSC.P4Witness` (`ctx_valid` + `exec_accepts_at_900`, both
-  `native_decide`). Also free of `sorryAx` after the run-form restatement, for the same reason
+  `native_decide`). Also free of `sorryAx` after A1, for the same reason
   `baseNonVacuous` is: the old proof used `blaster` on `appliedMinting900.prop`.
 * `K_mint_custody = 2500` — `WSC.NonVacuity.mintingNonVacuous_at_2500`, from
   `WSC.P4LocalShapedWitness` (SHAPE L1, K = 1681). NEW; there was previously no
@@ -1276,7 +1279,7 @@ def MintingNonVacuous (K : Nat) : Prop :=
 /-- Non-vacuity of the global (transfer) validator at budget `K`: some
 ledger-normalized rewarding context is ACCEPTED by `Runs.globalRun K`.
 
-**RESTATED.** This predicate was once parametric over the PREPPED
+**RESTATED BY TASK A1.** Task U2 made this predicate parametric over the PREPPED
 TERM (`globalProp : CurrencySymbol → ScriptContext → State`) because the global
 theorems live at three different budgets and hard-wiring one prep would either
 pin the axiom to a single budget or keep a known-vacuous statement. That was the
@@ -1311,12 +1314,12 @@ def GlobalNonVacuous (K : Nat) : Prop :=
 /-- Non-vacuity of the seize validator at budget `K`: some ledger-normalized
 rewarding context is ACCEPTED by `Runs.seizeRun K`.
 
-**RESTATED, and DISCHARGED — reversing a "MEASURED FALSE" entry.**
+**RESTATED BY TASK A1, and DISCHARGED — reversing a "MEASURED FALSE" entry.**
 The previous form named `appliedSeize.prop` (budget 600) and was MEASURED FALSE
 there and at 1,000 (E2 spike vacuity probes returned `Valid` for the negation),
 with no affordable prep budget able to reach the cheapest accepting run of 3,002
-steps (2,570 as published pre-fix; since re-measured). The resulting
-prep-naming defect was recorded and deliberately left
+steps (2,570 as published pre-fix; re-measured by task C3). Task U2
+recorded the resulting prep-naming defect and deliberately left it
 alone, since the seize bridge was unusable by design and had no consumer.
 
 Both of those facts were about `#prep_uplc` cost, and neither survives the move
@@ -1335,7 +1338,7 @@ def SeizeNonVacuous (K : Nat) : Prop :=
 halts within `K` CEK steps, ledger acceptance is EQUIVALENT to
 `isSuccessful (Runs.baseRun K …)`.
 
-**RESTATED** — see this section's RESTATEMENT block. The right-hand
+**RESTATED BY TASK A1** — see this section's RESTATEMENT block. The right-hand
 side is now a plain Lean definition (imported flat + audited inputs function +
 `cekExecuteProgram`), so nothing on this path passes through `Optimize.main`,
 `#prep_uplc` or `PropExecFaithful`. `K` is explicit rather than hard-wired to
@@ -1358,7 +1361,7 @@ must keep:
   terminal states are returned as-is; fuel-0 becomes `Error` only in a
   non-terminal state (`PlutusCore/UPLC/CekMachine.lean:229-241`). Formalizing
   that inside Lean would discharge this axiom; it is not available today
-  (`docs/METHOD.md` §2: "budget monotonicity is a meta-theorem SMT doesn't have").
+  (SPIKE-FINDINGS: "budget monotonicity is a meta-theorem SMT doesn't have").
   `nodeStepsBase` is the same counter `#prep_uplc` bounds, which is what makes
   the hypothesis the right one. -/
 axiom LR_BUDGET_base :
@@ -1370,8 +1373,8 @@ axiom LR_BUDGET_base :
 
 /-- **LR_BUDGET_minting**: same statement shape, over `Runs.mintingRun K`.
 
-**RESTATED** from `appliedMinting900.prop` (itself a repointing that corrected a
-bridge naming the machine-checked-vacuous budget-600 prep)
+**RESTATED BY TASK A1** from `appliedMinting900.prop` (task U2's repointing, which
+itself corrected a bridge that named the machine-checked-vacuous budget-600 prep)
 to the run form, and made `K`-parametric.
 
 USABLE AT TWO PUBLISHED BUDGETS, both with a PROVED non-vacuity hypothesis:
@@ -1380,14 +1383,14 @@ USABLE AT TWO PUBLISHED BUDGETS, both with a PROVED non-vacuity hypothesis:
 * `K := K_mint_custody = 2500` — the `Local` / `DelegateTransfer` /
   `DelegateSeize` arms (K = 1,681 / 1,257 / 1,466), i.e. SHAPES L1/L2/DT1/DS1.
   Hypothesis: `NonVacuity.mintingNonVacuous_at_2500`. **This is the bridge that
-  did not exist before the restatement** (`WSC/Composition.lean` §9.5, audit F12's last
+  did not exist before A1** (`WSC/Composition.lean` §9.5, audit F12's last
   bullet): the shaped modules prep at 2500 and no unshaped 2500 prep is
   affordable, so there was no term to state it over.
 
 SCOPE, unchanged and still binding: the bound is per-transaction-shape and says
 nothing about arbitrarily large minting transactions. `WithinBudget`'s minting
 clause is still `K_mint = 900` — see `K_mint_custody`'s docstring for why raising
-it is a composition-core change and deliberately out of scope here.
+it is a composition-core change and not part of A1.
 
 AUDIT / DISCHARGE of the axiom itself: identical to `LR_BUDGET_base`. -/
 axiom LR_BUDGET_minting :
@@ -1399,7 +1402,7 @@ axiom LR_BUDGET_minting :
 
 /-- **LR_BUDGET_global**: same statement shape, over `Runs.globalRun K`.
 
-**RESTATED, AND SIMPLIFIED.** The history matters because two separate
+**RESTATED BY TASK A1, AND SIMPLIFIED.** The history matters because two separate
 defects were fixed by two separate tasks:
 
 1. The ORIGINAL axiom read `GlobalNonVacuous → ∀ …, nodeStepsGlobal pcs ctx ≤
@@ -1410,11 +1413,11 @@ defects were fixed by two separate tasks:
    `K > 600` the right-hand side is `Error` (budget exhaustion) on every
    transaction costing more than 600 steps, so the equivalence would have
    asserted `NodeAcceptsGlobal … ↔ False`.
-2. That was fixed by making the PREPPED TERM and its budget explicit
+2. Task U2 fixed that by making the PREPPED TERM and its budget explicit
    parameters, with a `GlobalPreppedAt globalProp K` side condition — a NEW
    abstract declaration — to stop a caller substituting an arbitrary function for
    `globalProp`.
-3. The current form parametrises over `K` ONLY. `Runs.globalRun K` pins the flat and the
+3. Task A1 parametrises over `K` ONLY. `Runs.globalRun K` pins the flat and the
    inputs function in its own definition, so the side condition has nothing left
    to say and **`GlobalPreppedAt` is deleted**. The prep/budget mismatch of (1)
    is still excluded by construction, since the `K` in the step bound is the same
@@ -1429,9 +1432,9 @@ NOT as strong as that TODO's name suggests.** The TODO said a shaped leaf needed
 this axiom at the shaped prep's budget, which did not exist. It now exists at
 every budget. What a shaped leaf still owes is (i) `ShapeBridge.bridge_<S>` to get
 from `appliedXShaped.prop` to `Runs.globalRun K` — `blaster`-verified, Tier B,
-carrying `docs/METHOD.md` §4's health warning and `PropExecFaithful` — and
+carrying `WSC/SHAPE-BRIDGE.md` §5.2's health warning and `PropExecFaithful` — and
 (ii) shape COVERAGE, which nothing in this library supplies (audit F2). Neither
-is provided by this axiom and neither is closed by the restatement.
+is provided by this axiom and neither is closed by A1.
 
 AUDIT / DISCHARGE of the axiom itself: identical to `LR_BUDGET_base`. -/
 axiom LR_BUDGET_global :
@@ -1443,7 +1446,7 @@ axiom LR_BUDGET_global :
 
 /-- **LR_BUDGET_seize**: same statement shape, over `Runs.seizeRun K`.
 
-**RESTATED, and the accompanying "READ THIS AS UNAVAILABLE" warning is
+**RESTATED BY TASK A1, and the accompanying "READ THIS AS UNAVAILABLE" warning is
 WITHDRAWN — with a replacement warning that is narrower but still real.**
 
 The previous entry said: "There is no `K_seize`: the statement is quantified over
@@ -1451,7 +1454,7 @@ an arbitrary `K` and gated on a non-vacuity hypothesis that is MEASURED FALSE at
 every affordable prep budget. Read this as 'the seize bridge is UNAVAILABLE'."
 That was accurate for a right-hand side of `appliedSeize.prop` — see
 `SeizeNonVacuous` for the measurements. It listed three routes to availability,
-of which the restatement takes the second in a stronger form than anticipated: shaped contexts
+of which A1 takes the second in a stronger form than anticipated: shaped contexts
 with per-shape measured K, but with the LEDGER side stated on `Runs.seizeRun K`
 so no seize prep is needed at all.
 
@@ -1479,7 +1482,7 @@ The single named top trust assumption, ESCAPE-CRITICAL: P5's strength is exactly
 DirWF's strength. `U10` — formalizing `mkDirectoryNodeMP` at UPLC and proving
 DirWF preservation per insert, then lifting over history — is what converts this
 from ASSUMED to PROVEN, and is the highest-assurance-ROI follow-on in the plan
-(`docs/METHOD.md` §5.4 DEFERRED-2, §7 U10). -/
+(ARCHITECTURE.md §5.4 DEFERRED-2, §7 U10). -/
 
 /-- Key-uniqueness among the authentic directory nodes of one `TxOut` list.
 
@@ -1500,7 +1503,8 @@ def dirKeyUniqueIns (dirCS : CurrencySymbol) (ts : List TxInInfo) : Prop :=
     authenticDirNode dirCS t₁.txInInfoResolved → authenticDirNode dirCS t₂.txInInfoResolved →
     dirNodeKey t₁.txInInfoResolved = dirNodeKey t₂.txInInfoResolved → t₁ = t₂
 
-/-! ### The interval-partition vocabulary (ADDENDUM E4 conjunct (iv))
+/-! ### The interval-partition vocabulary (ADDENDUM E4 conjunct (iv), added by
+task V4)
 
 `WSC/Props/P1_Transfer.lean`'s `DirWF_partition_conjunct_missing` recorded the
 gap this section closes: without an interval statement, key-uniqueness does NOT
@@ -1529,7 +1533,7 @@ This is the exact strength `covering_node_excludes_registration` consumes, and
 nothing more. TWO deliberate scope decisions, both recorded rather than silently
 made:
 
-* **The COVERAGE half is not asserted.** `docs/METHOD.md` §5.3's
+* **The COVERAGE half is not asserted.** ARCHITECTURE.md §5.3's
   `directory_partition` row says the intervals "partition the key space", which
   also asserts that every non-key symbol IS covered by some node. That half is a
   *liveness* fact (it says an honest NonMember proof can always be built); no
@@ -1549,7 +1553,7 @@ def dirNoOverlap (dirCS : CurrencySymbol) (os : List TxOut) : Prop :=
 reference inputs and resolved spent inputs. Both come out of the ledger's UTxO
 set as it was *before* the transaction; the produced outputs do NOT.
 
-WHY THE DISTINCTION IS LOAD-BEARING (finding): stating the non-overlap
+WHY THE DISTINCTION IS LOAD-BEARING (finding, task V4): stating the non-overlap
 conjunct over `dirCandidates` (which includes outputs) would make it **FALSE for
 every directory INSERT**. An insert spends the node `(key = k, next = n)` and
 produces `(k, cs)` together with `(cs, n)`; the spent input still carries
@@ -1606,7 +1610,7 @@ theorem registeredIn_of_IsRegistered {dirCS cs : CurrencySymbol} :
 
 /-- **DirWF (ADDENDUM E4)**: the directory linked list is well-formed in the
 view of one transaction. FOUR conjuncts, all binding per the adversarial
-review (conjunct (iv) added — see the CORRECTION LOG entry 7):
+review (conjunct (iv) added by task V4 — see the CORRECTION LOG entry 7):
 
 **(i) INSERT-ONLY / NO KEY REMOVAL** (⟹ `L-monotone`; no deregistration
 attack; ESCAPE-CRITICAL). Every authentic directory node CONSUMED by the
@@ -1628,7 +1632,7 @@ issuance policy's datum-free `hasNodeNFT` check (Issuance.hs:154-157) sound, and
 what makes a covering-interval witness (`key < cs < next`) meaningful at all.
 
 **(iv) INTERVAL NON-OVERLAP** (ESCAPE-CRITICAL; ADDENDUM E4's "partition",
-§5.3's `directory_partition`; ADDED). No authentic node's key lies
+§5.3's `directory_partition`; ADDED BY TASK V4). No authentic node's key lies
 strictly inside another authentic node's `(key, next)` interval, over the
 transaction's PRE-STATE snapshot (`dirPreState`: resolved reference inputs and
 resolved spent inputs — NOT the outputs, see `dirPreState`'s docstring for why
@@ -1665,7 +1669,7 @@ def DirWF (hp : HonestParams) (ctx : ScriptContext) : Prop :=
      ∃ d, dirNodeDatum o = some d ∧
           d.key < d.next ∧
           csTokens hp.directoryNodeCS o.txOutValue = some [(Data.B d.key, Data.I 1)]) ∧
-  -- (iv) interval non-overlap over the PRE-STATE snapshot
+  -- (iv) interval non-overlap over the PRE-STATE snapshot (task V4)
   dirNoOverlap hp.directoryNodeCS (dirPreState ctx)
 
 /-- Conjunct (iv) of `DirWF`, projected out. -/

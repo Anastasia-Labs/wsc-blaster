@@ -1,6 +1,6 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
 /-
-WSC/Props/Shaped/RealizableShapes.lean — **the re-cut acceptance ledger: every
+WSC/Props/Shaped/RealizableShapes.lean — **the task-C2 acceptance ledger: every
 re-cut minting/seize shape's realizability theorem in one place, next to the
 machine-checked failure of the shape it replaces.**
 
@@ -8,7 +8,7 @@ machine-checked failure of the shape it replaces.**
 WHAT C2 WAS FOR
 ════════════════════════════════════════════════════════════════════════════
 Audit finding F2 (`WSC/Props/Shaped/ShapeRealizability.lean`): every shape in the
-pre-re-cut library bakes a redeemer map too small to witness the script witnesses the
+pre-C2 library bakes a redeemer map too small to witness the script witnesses the
 same shape bakes, so — by Conway UTXOW's `MissingRedeemers` — each shape class is
 EMPTY as a class of ledger transactions. The P-theorems over them are TRUE and
 UNCOMPOSABLE.
@@ -21,11 +21,11 @@ them. C1 owns the global shapes; C3 owns CLAB and the docs.
 ════════════════════════════════════════════════════════════════════════════
 THE BEFORE / AFTER, MACHINE-CHECKED
 ════════════════════════════════════════════════════════════════════════════
-§1 below is the point of this module: for each pre-re-cut shape's own accepting witness
+§1 below is the point of this module: for each pre-C2 shape's own accepting witness
 the library already had, `Realizability.redeemerCovered` is **`false`**; for each
 re-cut shape's witness it is **`true`**, and the withdrawal/spending/mint coverage
 holds at EVERY member of the re-cut class — twice over: §2 in this task's own
-∀-form vocabulary, and **§2c in CLAB's own, i.e.
+∀-form vocabulary, and **§2c in CLAB's, i.e. task C3's
 `CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus` over all six `scriptsNeeded`
 sources**. §4 adds `redeemersExactAllPlutus` (BOTH halves of Conway's
 `hasExactSetOfRedeemers`) at every witness. All of it is `native_decide` /
@@ -112,7 +112,7 @@ open PlutusCore.Integer (Integer)
 /-! # §1 BEFORE / AFTER, in one theorem per validator
 
 Each statement pairs the OLD shape's own accepting witness — the one its P-theorem
-library was calibrated on — with the NEW shape's, and shows the coverage bit
+campaign was calibrated on — with the NEW shape's, and shows the coverage bit
 flipping from `false` to `true`. The `false` half is the machine-checked form of
 audit F2; the `true` half is the machine-checked form of its repair. -/
 
@@ -141,7 +141,7 @@ theorem delegateSeize_before_after :
     Realizability.redeemerCovered WSC.DelegateRWitness.ctxDS = true := by native_decide
 
 /-- **SEIZE.** All four SHAPE-S1 instances are uncovered; all four SHAPE-S1R
-instances are covered — including the two this library needs to be REJECTED, which
+instances are covered — including the two the campaign needs to be REJECTED, which
 is what upgrades them from "a context the bytecode refuses" to "a transaction an
 attacker could really build and the bytecode refuses". -/
 theorem seize_before_after :
@@ -172,7 +172,7 @@ theorem m2r_realizable : Realizability.Realizable WSC.M2RWitness.ctx :=
 theorem l1r_realizable : Realizability.Realizable WSC.L1RWitness.ctx :=
   WSC.L1RWitness.ctx_realizable
 
-/-- **SHAPE L2R** (`Local`, REGISTRATION index symbolic) — added later so
+/-- **SHAPE L2R** (`Local`, REGISTRATION index symbolic) — added at the G stage so
 that the roster is 13 of 13 and no re-cut shape is missing from it.
 
 A plain alias of `WSC.L2RWitness.ctx_realizable`
@@ -188,7 +188,7 @@ SYMBOLIC quantification in `WSC.P4_local_noEscape_RIdx` and the REJECTING witnes
 at `regIdx = 0` (`L2RWitness.exec_rejects_regIdx0`), neither of which is a
 realizability fact. Deliberately NOT given a `#print axioms` line in §3: it is a
 definitional alias, and this hygiene pass does not move the sealed axiom census of
-`docs/LIMITATIONS.md` -/
+`WSC/AUDIT.md` §3. -/
 theorem l2r_realizable : Realizability.Realizable WSC.L2RWitness.ctx :=
   WSC.L2RWitness.ctx_realizable
 
@@ -212,12 +212,12 @@ theorem s1r_residual_realizable : Realizability.Realizable WSC.P2RWitness.ctxRes
 /-! # §2c THE SAME COVERAGE, AT CLASS LEVEL, IN CLAB'S OWN VOCABULARY
 
 §2's coverage theorems are stated with this task's `Realizability.*Covered`
-predicates. The six below say the same thing with CLAB's
+predicates. The six below say the same thing with task C3's
 `CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus`, i.e. against CLAB's own
 transcription of `scriptsNeeded` over ALL SIX sources — so the certificate, vote
 and proposal arms are discharged too (empty in every shape here), and the
 statement is the class-level one: it holds for EVERY leaf assignment, not only at
-the witnesses of §4. Same shape of proof as `WSC.g1R_class_coverage`. -/
+the witnesses of §4. Same shape of proof as `WSC.g1R_class_coverage` (task C1). -/
 
 theorem m1r_class_coverage
     (ownCS tn : ByteString) (q : Integer) (owner : ByteString) (inAda qIn : Integer)
@@ -457,7 +457,7 @@ theorem s1r_class_coverage
 
 /-! # §4 AGAINST C3's CLAB PREDICATE — the SECOND, INDEPENDENT transcription
 
-Conway's `hasExactSetOfRedeemers` landed inside CLAB while these shapes were being cut
+Task C3 landed Conway's `hasExactSetOfRedeemers` inside CLAB while C2 was cutting
 the shapes (`CardanoLedgerApi/V3/Contexts.lean`): `scriptPurposesWitnessed` is the
 six-source `getConwayScriptsNeeded` (spending inputs at script addresses,
 script-credential withdrawals, EVERY mint policy, script-witnessed certificates,
@@ -472,7 +472,7 @@ which the `#red = #scriptIn + #mintPol + #scriptWdrl` count they were cut to hit
 is exactly the statement of. -/
 
 /-- **EVERY RE-CUT WITNESS SATISFIES CONWAY'S EXACT-SET RULE, both halves**, as
-transcribed independently in CLAB. -/
+transcribed independently by task C3 in CLAB. -/
 theorem all_recut_witnesses_redeemersExact :
     CardanoLedgerApi.V3.Contexts.redeemersExactAllPlutus WSC.M1RWitness.ctx.scriptContextTxInfo = true ∧
     CardanoLedgerApi.V3.Contexts.redeemersExactAllPlutus WSC.M2RWitness.ctx.scriptContextTxInfo = true ∧
@@ -488,7 +488,7 @@ theorem all_recut_witnesses_redeemersExact :
 /-- **AND EVERY PRE-C2 WITNESS FAILS C3's COVERAGE HALF** — the same verdict §1
 reaches through this task's own predicate, now confirmed against CLAB's.
 
-**F18: STATEMENT SURVIVES, INTERPRETATION IS DOWNGRADED.** This is a
+**F18: STATEMENT SURVIVES, INTERPRETATION IS DOWNGRADED (task G2).** This is a
 closed `native_decide` about `Bool`s and it stays true verbatim. What it no
 longer licenses is the reading "therefore these five witnesses are
 unrealizable": `redeemerCoverageAllPlutus` is the ALL-PLUTUS reading of
@@ -499,7 +499,7 @@ predicate while passing Conway. The five witnesses' uncovered purposes are
 `Rewarding` purposes at free symbolic hashes, nothing pins them to Plutus
 scripts, so the unrealizability reading needs a non-native side condition — see
 `WSC/Props/Shaped/ShapeRealizability.lean` §2.3, last row. Nothing in the
-library's positive results depends on this theorem. -/
+campaign's positive results depends on this theorem. -/
 theorem all_old_witnesses_fail_c3_coverage :
     CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus WSC.P4ShapedWitness.ctx.scriptContextTxInfo = false ∧
     CardanoLedgerApi.V3.Contexts.redeemerCoverageAllPlutus

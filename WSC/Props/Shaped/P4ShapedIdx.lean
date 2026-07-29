@@ -1,7 +1,7 @@
 /-
 WSC/Props/Shaped/P4ShapedIdx.lean — **P4a and the BurnOnly scan over SHAPE M2**:
 the SAME two theorems as WSC/Props/Shaped/P4Shaped.lean, but with the redeemer's
-withdrawal-index field SYMBOLIC (loosening rung).
+withdrawal-index field SYMBOLIC (task Z2, loosening rung).
 
 WHY THIS FILE EXISTS. The task's shaping doctrine allows fixing the redeemer's
 index fields, on the grounds that they are self-validating hints. This module
@@ -10,7 +10,7 @@ is **no**: with `pboMintingLogicWdrlIdx` a free `Integer` — so that the `dropL
 inside `pcheckedDrop` (Issuance.hs:126-130) cannot be reduced at prep time —
 `blaster` still returns `✅ Valid` in ≈1 s.
 
-Consequence for the method (recorded in `docs/METHOD.md` §2): for this
+Consequence for the method (recorded in WSC/SHAPING-RESULTS.md): for this
 validator the SMT wall is broken by fixing the `Data` SKELETON (list lengths,
 constructor tags, `Option`s) alone. Concrete redeemer indices are a convenience,
 not a load-bearing part of the technique. The theorems here therefore SUPERSEDE

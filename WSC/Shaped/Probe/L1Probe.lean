@@ -1,4 +1,4 @@
-/- Probe: the SHAPE L1 no-escape obligation + vacuity probe at budget 2500. -/
+/- Task V3 probe: the SHAPE L1 no-escape obligation + vacuity probe at budget 2500. -/
 import WSC.Shaped.MintingLocalShaped
 import WSC.Spec
 import Blaster

@@ -1,5 +1,5 @@
 /-
-WSC/Shaped/Probe/P3WdrlLadder.lean — how far SHAPE B1W's withdrawal map can be widened.
+WSC/Shaped/Probe/P3WdrlLadder.lean — task N6, EXPERIMENT 2.
 
 How far does the withdrawal-map-only cut generalise?  Three axes, measured:
   (cc) both script PARAMETERS and both withdrawal CREDENTIALS fully symbolic

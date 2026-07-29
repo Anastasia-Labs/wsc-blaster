@@ -7,7 +7,7 @@ path; renaming it would churn modules owned by other units for no proof value.
 Read the name as "the module that used to fail".
 
 ════════════════════════════════════════════════════════════════════════════
-WHAT IT USED TO DO, AND WHAT CHANGED (2026-07-28)
+WHAT IT USED TO DO, AND WHAT CHANGED (task N6, 2026-07-28)
 ════════════════════════════════════════════════════════════════════════════
 SHAPE T3 (`WSC/Shaped/GlobalShapedP1.lean:476`) is SHAPE T1 with TWO token names
 per policy, so `poutputsContainExpectedValueAtCred`'s dispatch
@@ -28,7 +28,7 @@ i.e. the optimizer rewrote the ELSE branch's binder TYPE (`¬(true = b)` ⇝
 `false = b`) without updating the `Blaster.dite'` motive — defect **D6**.
 
 **D6 IS FIXED** in Blaster `wsc-d6-dite-branch-retype` @ `4d320dd`
-(`Blaster/Optimize/Rewriting/OptimizeITE.lean`): `optimizeDITE` now
+(`Blaster/Optimize/Rewriting/OptimizeITE.lean`, task N5): `optimizeDITE` now
 rebuilds BOTH branch binder types from the final condition. MEASURED at that
 commit, warm:
 
@@ -44,7 +44,7 @@ WHAT THIS DOES AND DOES NOT BUY THE CAMPAIGN — READ BEFORE QUOTING
 **RETRACTED.** The previous version of this docstring ended:
 
 > CONSEQUENCE FOR THE CAMPAIGN: PATHS B and C of the containment dispatch are
-> NOT reachable at UPLC with this substrate, at any shape […] `docs/METHOD.md`
+> NOT reachable at UPLC with this substrate, at any shape […] ARCHITECTURE.md
 > Tier 3.1's "all three paths" therefore stands at 1 of 3 at UPLC.
 
 **That claim is now FALSE and is withdrawn.** The prep completes, the residual is
@@ -55,7 +55,7 @@ and C are reachable at UPLC.
 
 **BUT NO P1 RESULT AT T3 IS CLAIMED, AND ONE SHOULD NOT BE STATED HERE AS THINGS
 STAND.** SHAPE T3 is a PRE-RE-CUT shape and is *provably unbuildable* on a real
-node, exactly like the old SHAPES T1/T2 before the node-realizable re-cut (audit **F2**).
+node, exactly like the old SHAPES T1/T2 before the C1/C2 re-cut (audit **F2**).
 Counted from the builder:
 
   * script inputs  : 1  (input 0 at `.ScriptCredential plc`, :437-439)
@@ -66,11 +66,11 @@ Counted from the builder:
 
 So a P1 theorem at T3 today would live over an EMPTY class of node-realizable
 transactions and would be worth nothing — which is precisely the trap the re-cut
-library exists to avoid.
+campaign exists to avoid.
 
 **THE HONEST STATUS OF PATHS B/C** was therefore: *no longer blocked by the
 substrate; blocked only by the absence of a re-cut.* — **AND THAT RE-CUT NOW
-EXISTS (2026-07-28).** SHAPE **T3R** is SHAPE T3 with two further
+EXISTS (task H2, 2026-07-28).** SHAPE **T3R** is SHAPE T3 with two further
 redeemer entries so the map is exact (`WSC/Shaped/GlobalShapedP1BC.lean` §1); its
 prep is `appliedGlobalShapedT3R` at the same budget 4400
 (`WSC/Shaped/GlobalShapedP1BCPrep.lean`), and P1 is proved over it for BOTH token
@@ -81,7 +81,7 @@ SHAPE T4R does the same for `T4PrepFAILS.lean`'s shape.
 **THIS MODULE IS THEREFORE A REGRESSION TEST AND NOTHING ELSE.** Nothing here is
 a P1 result; the probe below is retained because it is the historical measurement
 that the accept class was non-empty BEFORE the re-cut existed, and because a
-returning D6 must go red somewhere. Quote `docs/LIMITATIONS.md` entry **H2**, not this
+returning D6 must go red somewhere. Quote `WSC/AUDIT.md` entry **H2**, not this
 file, for the dispatch-path status.
 -/
 import WSC.Shaped.GlobalShapedP1
@@ -100,7 +100,7 @@ open PlutusCore.UPLC.Utils (isSuccessful)
 
 #prep_uplc appliedGlobalShapedT3 programmableLogicGlobal1600 p1ShapedTwoInputs 4400
 
-/-! ## The evidence that Paths B/C are genuinely reachable
+/-! ## The evidence that Paths B/C are genuinely reachable (task N6)
 
 A prep that merely COMPLETES proves only that the optimizer stopped crashing. It
 does not prove the residual is satisfiable, and a residual nobody can satisfy is

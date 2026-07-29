@@ -1,17 +1,16 @@
--- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Shaped/GlobalShapedP1Out.lean — **SHAPE T6 / T7**: SHAPE T1 / T2 grown along
 the OUTPUT-side aggregation dimension — TWO mini-ledger outputs, so containment
-must AGGREGATE across them.
+must AGGREGATE across them (task V1 step 4).
 
-WHY THIS DIMENSION, AND NOT THE INPUT SIDE. The natural growth step would have
-been two mini-ledger INPUTS. That is UNREACHABLE with the current substrate: two
+WHY THIS DIMENSION, AND NOT THE INPUT SIDE. The task's preferred growth step was
+two mini-ledger INPUTS. That is UNREACHABLE with the current substrate: two
 contributing inputs put `pvalueFromCred` into its PHASE 3 `goBuiltin`
 (ProgrammableLogicBase.hs:446-458), whose accumulator is the CIP-153 builtin
-`punionValue`, and `#prep_uplc` then emits a KERNEL-ILL-TYPED term. Measured and
-reproducible in `WSC/Shaped/Probe/T4PrepFAILS.lean`, which is kept as the probe
-(the defect was later fixed upstream, so it now builds, and the input side is
-proved over the re-cut SHAPE T4R). Note that
+`punionValue`, and `#prep_uplc` then emits a KERNEL-ILL-TYPED term. Measured,
+reproducible, and recorded in full in WSC/status-fragments/V1-P1-shaped.md
+(`WSC/Shaped/Probe/T4PrepFAILS.lean` is kept as the failing probe). Note that
 `punionValue` always sums the LOVELACE entry of two canonical values, so the
 overflow guard that triggers the defect fires for EVERY two-contributing-input
 shape, not just for shapes that aggregate one policy.

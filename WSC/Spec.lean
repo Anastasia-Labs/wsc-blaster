@@ -91,9 +91,9 @@ def transferMintProofs (r : Data) : Option (List MintProof) :=
   -- FOUR wildcards, not three: PR #112 gave `TransferAct` a THIRD field of
   -- five, `ownerWdrlIdxs` (`ProgrammableLogicBase.hs:1046`,
   -- `WSC/Redeemer.lean`), so `mintProofs` is now the FOURTH positional field.
-  -- Applied (identified earlier and left unapplied so that concurrent edits
-  -- would not collide on one line); the same change was reached independently
-  -- while re-cutting the seize shapes, and the two agree.
+  -- Applied by task N3 (identified and left unapplied by N1 to avoid three
+  -- parallel units colliding on one line); N5 reached the same line
+  -- independently and made the identical code change, so the two agree.
   | some (.TransferAct _ _ _ ms _) => some ms
   | _ => none
 
@@ -417,7 +417,7 @@ entirely would let a seizure drain the continuing output's lovelace, which the
 bytecode also refuses (`P2a_R_negative_control`).
 
 The ada clause is GUARDED by `seizedCS ≠ adaSymbol`, and that guard is not
-cosmetic — it was forced by a second measured counterexample. When the
+cosmetic — it was forced by a second measured counterexample (task N5). When the
 seized policy IS ada, ada's movement is the seizure itself and no top-up rule
 can apply. The guard mirrors the validator's own dispatch exactly
 (`pvalueEqualsDeltaCurrencySymbol`): the leading entry of the delta is tested

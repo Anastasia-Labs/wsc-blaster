@@ -13,8 +13,8 @@ SHAPE L1's withdrawal/redeemer maps — TWO script withdrawals against ONE redee
 entry — and `WSC/Props/Shaped/ShapeRealizability.lean`'s
 `l1_class_is_empty_under_coverage` proves that class EMPTY as a class of ledger
 transactions (Conway `MissingRedeemers`). So the strongest `Local`-arm statement in
-the library ranged over a class with no inhabitants, which is why `README.md`
-and `docs/RESULTS.md` both instruct the reader NOT to quote it. This module re-cuts
+the library ranged over a class with no inhabitants, which is why `WSC/README.md`
+and `WSC/STATUS.md` both instruct the reader NOT to quote it. This module re-cuts
 that rung the way `WSC/Shaped/MintingLocalShapedR.lean` re-cut SHAPE L1, so the
 measurement survives over a class that has a certified member.
 

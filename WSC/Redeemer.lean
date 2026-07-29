@@ -9,7 +9,7 @@ citation (file:line into input-output-hk/wsc-poc at commit
 and the commit the four `WSC/flats/*.flat` are exported from; see
 WSC/flats/PROVENANCE.md).
 
-**CUT AGAINST wsc-poc main @ 2306678 (PR #112).** The previous revision of this
+**RE-BASED ON PR #112 (task N1, 2026-07-28).** The previous revision of this
 file cited f918ec6 (PR #110). PR #112 changed two of the four mirrored redeemer
 encodings; both changes are transcribed here and both are load-bearing:
 

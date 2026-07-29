@@ -1,7 +1,7 @@
--- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Props/Shaped/P1ShapedR.lean — **P1 (containment) re-proved over the
-NODE-REALIZABLE re-cut SHAPES T1R / T2R / T6R / T7R**.
+NODE-REALIZABLE re-cut SHAPES T1R / T2R / T6R / T7R** (task C1).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS
@@ -59,7 +59,7 @@ MEASURED (this task): all four `✅ Valid`; witness K unchanged at 2603 (T1R),
 ⚠ THE K VALUES IN THE PARAGRAPH ABOVE ARE PRE-#112 and were superseded when task
 N4 re-cut the shapes against wsc-poc `main` @ 2306678. The K's this module
 actually pins are `K_T1R_is_2343`, `K_T2R_is_2567`, `K_T6R_is_2777`,
-`K_T7R_is_2567` and — new — `K_T8R_is_2288`.
+`K_T7R_is_2567` and — new at task H1 — `K_T8R_is_2288`.
 
 ADDENDUM H1 (2026-07-28) — **audit finding F23 closed**. §6 of the witness
 namespace adds SHAPE T8R's missing point (c): a concrete accepting CEK run
@@ -77,7 +77,7 @@ import WSC.Shaped.GlobalShapedP1ROutMintPrep
 import WSC.Props.Shaped.P1Shaped
 import Blaster
 
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 
@@ -817,7 +817,7 @@ theorem K_T6R_is_2777 :
       programmableLogicGlobal1600.script (globalInputs1600 ppCS ctxOut) 2776) = false := by
   native_decide
 
-/-- **`docs/METHOD.md` §3-P1's `mintPos` FORM IS REFUTED AT THE REALIZABLE CUT
+/-- **ARCHITECTURE.md §3-P1's `mintPos` FORM IS REFUTED AT THE REALIZABLE CUT
 TOO.** On the burn witness — accepted by the real CEK, ledger-legal,
 redeemer-covered, no covering node — the SIGNED requirement is met (`1 ≥ 5 − 4`)
 and the `mintPos` requirement is not (`1 ≥ 5 + 0` is false). -/
@@ -843,7 +843,7 @@ theorem model_agrees_on_witnesses :
     ∧ Model.globalModel ppCS ctxOut = true
     ∧ Model.globalModel ppCS ctxOutBurn = true := by native_decide
 
-/-! ### §6 — SHAPE T8R's CONCRETE WITNESSES (audit finding **F23**)
+/-! ### §6 — SHAPE T8R's CONCRETE WITNESSES (audit finding **F23**, task H1)
 
 Until this stanza landed, SHAPE T8R was the ONE shape in the library below the
 four-point bar: it had its theorem (`P1R_T8`, :507) and its vacuity probe at its
@@ -1104,7 +1104,7 @@ one: on `ctxSOwnMisindexed` the MODEL ACCEPTS and the BYTECODE REJECTS, so the
 model is UNSOUND (not merely incomplete) at this context.
 
 Consequence, stated plainly: `WSC.Model.globalModel_faithful` was FALSE of the
-post-#112 program, and this context is a counterexample to it. **The
+post-#112 program, and this context is a counterexample to it. **At task R1 the
 axiom, and everything resting on it, were DELETED**; this theorem is half of the
 retraction certificate, and `WSC/Model/GlobalModelRefuted.lean` completes it by
 running the real bytecode on the same context. The shaped results here are

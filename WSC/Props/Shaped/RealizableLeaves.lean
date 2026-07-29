@@ -1,7 +1,7 @@
--- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
 /-
 WSC/Props/Shaped/RealizableLeaves.lean — **a `LeafSet` over a shape class that is
-NOT empty** (audit finding **F1**).
+NOT empty** (task C4, audit finding **F1**).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS, AND WHAT CHANGED TO MAKE IT POSSIBLE
@@ -16,7 +16,7 @@ worth:
   defining property is that nothing leaves the mini-ledger by construction. Real,
   but it uses **no UPLC result** and its acceptance hypotheses are provably unused.
 
-The global validator's shapes were re-cut to be node-realizable, so a third
+Task C1 re-cut the global validator's shapes to be node-realizable, so a third
 option exists for the first time: a `Shape` class that is (a) inhabited by a
 transaction a node would accept, and (b) one over which a **bytecode** theorem
 about the production validator discharges a leaf. That is this module.
@@ -34,7 +34,7 @@ deployment's credentials" — the `LeafSet` fields stand as follows:
 
 So **N = 1**: `containment_on_realizable_class_of_p2` (§7) is the top claim over
 this class carrying `p2` — the seize-validator leaf — as its single remaining
-hypothesis. That is the smallest honest gap this library can currently state, and
+hypothesis. That is the smallest honest gap this campaign can currently state, and
 §7.3 says precisely why `p2` cannot be closed here: P2 is proved at SHAPE **S1R**,
 a seize-transaction shape, and a T1R transaction is not an S1R transaction. Closing
 it needs a `Shape` that is the UNION of the twelve re-cut shapes and a P2 discharge
@@ -506,7 +506,7 @@ shape, and it is what makes §7 worth stating at all.
 
 `witnessParams` is a coherent honest deployment read off the witness's own leaves:
 base credential `PROGLOGIC`, global logic `GLOBAL`, seize logic `SEIZE`, directory
-policy `DIRCS`. `WSC.t1R_realizable` independently certifies that the same
+policy `DIRCS`. `WSC.t1R_realizable` (task C1) independently certifies that the same
 context satisfies `validRewardingContext`, satisfies **both** halves of Conway's
 `hasExactSetOfRedeemers` (`redeemersExactAllPlutus`), is redeemer-covered, and is ACCEPTED by
 the real compiled bytecode. -/
@@ -543,7 +543,7 @@ theorem realizable_inhabitant :
         WSC.P1RShapedWitness.ctxOk.scriptContextTxInfo = true :=
   ⟨t1RShape_witness, WSC.t1R_realizable.1, WSC.t1R_realizable.2.1⟩
 
-/-! ## §10 CLOSING `p2` — and WHY IT NEEDS A REFINEMENT OF THE CLASS
+/-! ## §10 CLOSING `p2` (task E1) — and WHY IT NEEDS A REFINEMENT OF THE CLASS
 
 **THE QUESTION E1 ASKS, AND THE ANSWER THIS MODULE MEASURED.** Is `p2`
 dischargeable VACUOUSLY-BUT-HONESTLY over `T1RShape`, because a SHAPE-T1R
@@ -617,7 +617,7 @@ transcribing Conway's rewarding `scriptsNeeded`
 runs **only** for a credential the transaction actually withdraws at. So for a
 transaction with no seize withdrawal, `WSC.LR_CTX` at the re-purposed context
 `ctx'` is already a contradiction — the node cannot have run the seize validator
-on it. NOTE that this consumes `WSC.OnChain ctx'`, the hypothesis added to
+on it. NOTE that this consumes `WSC.OnChain ctx'`, the hypothesis task A2 added to
 the field precisely so a shaped discharge could pin `ctx'`; without it the leaf
 would still be open. -/
 

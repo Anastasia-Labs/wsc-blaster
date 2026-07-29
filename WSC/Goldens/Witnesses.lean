@@ -1,6 +1,6 @@
 /-
-WSC/Goldens/Witnesses.lean — REAL-SUITE positive witnesses
-(ADDENDUM E9 "boundary witnesses", upgrade of P3's bootstrap witness).
+WSC/Goldens/Witnesses.lean — REAL-SUITE positive witnesses (task Y4 RESULT B;
+ADDENDUM E9 "boundary witnesses", upgrade of P3's bootstrap witness).
 
 `WSC/Props/P3_Base.lean` proves its non-vacuity with a HAND-CONSTRUCTED
 accepting context (`P3Witness`, now relabelled BOOTSTRAP there).  This module
@@ -19,11 +19,11 @@ one that can carry a real-suite witness today.  (The other three validators'
 cheapest accepting goldens need more than 600 steps against preps of 600;
 see the follow-up note at the bottom.)
 
-**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112).**  The golden was
-regenerated against the post-#112 bytecode and this module builds
+**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112) BY TASK N3.**  The golden was
+regenerated against the post-#112 bytecode by task N2 and this module builds
 against it unchanged except for the docstrings below: the base redeemer is no
 longer PlutusTx `()`, K fell 208 → 194, and the module's own theorems are all
-still ✅.  An earlier pass left this module UNRESOLVED ("still building after ~25 min,
+still ✅.  Task N2 left this module UNRESOLVED ("still building after ~25 min,
 killed") — the cause was `WSC/Props/P3_Base.lean`, which it imports and whose
 UNSHAPED `blaster` goals no longer terminate against the new bytecode
 (`P3_Base.lean` §MEASUREMENT).  With those goals removed from `P3_Base.lean`
@@ -51,7 +51,7 @@ open CardanoLedgerApi.V3 (Credential ScriptContext validSpendingContext
 open PlutusCore.ByteString (ByteString)
 open PlutusCore.UPLC.Utils (isSuccessful)
 
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
+-- Blaster closes Valid goals via `admit` (WSC/SPIKE-FINDINGS.md): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 
@@ -164,9 +164,9 @@ theorem exec_accepts : isSuccessful (appliedBase.exec globalCred seizeCred ctx) 
 def run (K : Nat) := PlutusCore.UPLC.CekMachine.cekExecuteProgram
   programmableLogicBase.script (baseInputs globalCred seizeCred ctx) K
 
-/-- **K = 194 FOR THE REGENERATED GOLDEN, PINNED TWO-SIDED**: the run
+/-- **K = 194 FOR THE REGENERATED GOLDEN, PINNED TWO-SIDED** (task N3): the run
 HALTS at 194 CEK steps, budget-errors at 193, and is stable at 10x (1940).
-This is the same 194 measured independently in PlutusCoreBlaster
+This is the same 194 that task N2 measured independently in PlutusCoreBlaster
 against the *applied* flat (`WSC/goldens/K-MEASUREMENTS.md` Section 3), and the
 same 194 as the two hand-built bootstrap contexts of `WSC/Props/P3_Base.lean`.
 Pre-#112 it was 208. -/
@@ -212,7 +212,7 @@ theorem ctx_satisfies_validSpendingContext :
     0 < ctx.scriptContextTxInfo.txInfoFee := by
   native_decide
 
-/-! ## FOLLOW-UP
+/-! ## FOLLOW-UP (parallel agents Y1/Y2)
 
 This module deliberately depends on `WSC/Prep/Base.lean` (budget 600) ONLY.
 Y1/Y2 are adding `WSC/Prep/Minting900` and `WSC/Prep/Global1600`; this copy of
@@ -226,6 +226,6 @@ When those preps land, the same six-theorem pattern applies verbatim to
 using `byteStringOfHex` (`WSC/Goldens/Decode.lean`) for their `CurrencySymbol` /
 `ScriptHash` parameters instead of `credentialOfHex`.  `programmableSeize`'s
 cheapest accepting golden needs 2,570 steps and has no affordable prep
-(`K-MEASUREMENTS.md` §9). -/
+(`K-MEASUREMENTS.md` §5.2). -/
 
 end WSC.Goldens.Witness

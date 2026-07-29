@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/MintingShapedRIdx.lean — **SHAPE M2R = SHAPE M1R with the `BurnOnly`
-redeemer's withdrawal index LOOSENED to a symbolic integer** (the
+redeemer's withdrawal index LOOSENED to a symbolic integer** (task C2, the
 re-cut of SHAPE M2).
 
 SHAPE M2 (`WSC/Shaped/MintingShapedIdx.lean`) exists to MEASURE whether pinning

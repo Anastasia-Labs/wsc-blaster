@@ -1,7 +1,7 @@
--- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
 /-
 WSC/Props/Shaped/ShapeRealizability.lean — **why audit finding F1 cannot be closed
-with the shapes this library has**.
+with the shapes this library has** (task A2).
 
 ════════════════════════════════════════════════════════════════════════════
 THE FINDING, IN ONE PARAGRAPH
@@ -31,7 +31,7 @@ NOT an axiom — and proves the emptiness conditionally on it, shape by shape.
 ════════════════════════════════════════════════════════════════════════════
 PROVENANCE — THE OBSERVATION IS NOT NEW, THE PROOF AND ITS CONSEQUENCE ARE
 ════════════════════════════════════════════════════════════════════════════
-`docs/METHOD.md` §2 already recorded, as honest limit 3, that *"SHAPE M1/M2
+`WSC/SHAPING-RESULTS.md` §7 already recorded, as honest limit 3, that *"SHAPE M1/M2
 have a ONE-entry redeemer map … but that is precisely the mixed spending+minting map
 that every real programmable-token mint carries"*, and its "what to do next" item 5
 asked for CLAB to be fixed so shaped theorems could use realistic multi-entry maps.
@@ -39,7 +39,7 @@ Both were right. What was NOT said, and is what this module establishes, is the
 consequence: a one-entry map does not merely make a shape unrepresentative — with the
 axioms of `WSC/Honest.lean` it makes the shape class **empty**, so a composition
 result quantified over a shaped class is VACUOUS rather than narrow. (CLAB's ordering
-defects D1/D2 were fixed, so a multi-entry shaped map is now sortable; the
+defects D1/D2 were fixed by task Z1, so a multi-entry shaped map is now sortable; the
 blocker is prep-and-reprove work, not the substrate.)
 
 ════════════════════════════════════════════════════════════════════════════
@@ -79,7 +79,7 @@ row is exactly `RedeemerCoverageAllPlutus` below.
 WHAT WOULD FIX IT, sized: re-shape with a ledger-realistic redeemer map. Adding the
 missing entries changes the `Data` skeleton, so each affected shape needs a new
 `#prep_uplc` (measured cost of a shaped prep: ≈1 s, and budget-independent —
-`docs/METHOD.md` §2) and each theorem over it must be re-verified by
+`WSC/SHAPING-RESULTS.md` §2.5) and each theorem over it must be re-verified by
 `blaster` (the risk: the extra map entries enlarge the residual). The cheapest
 variant is a shape whose withdrawal entries are PUBKEY credentials wherever the
 validator does not need a script there — SHAPE T1 needs `w0` to be the global
@@ -545,7 +545,7 @@ theorem ds1_uncovered_wdrl_exists (ownCS sCred w0 w1 : ByteString) (r0 r1 : Data
 
 /-! ### §2.3 THE F18 AUDIT — every NEGATIVE use of the coverage rule, one by one
 
-`redeemerCoverageAllPlutus` / `RedeemerCoverageAllPlutus` /
+Task G2. `redeemerCoverageAllPlutus` / `RedeemerCoverageAllPlutus` /
 `WSC.LR_REDEEMER_COVERAGE` are the ALL-PLUTUS reading of Conway's
 `MissingRedeemers`, which is STRICTLY STRONGER than the rule
 (`CardanoLedgerApi.V3.Contexts.coveredByNonNative_strictly_weaker`). POSITIVE
@@ -567,7 +567,7 @@ library, and what it really establishes:
 | `t1_class_is_empty_under_coverage` | WITHDRAWAL, entry 1 | `w1` of `p1ShapedCtx`, free | **NO for this route — but the RESULT survives** | T1's emptiness is independently proved unconditionally by `t1_class_is_empty` (§1). This theorem was only the second, redundant route |
 | §2.1 DS1 (`ds1_uncovered_wdrl_exists`) | WITHDRAWAL, whichever of `w0`/`w1` is not `sCred` | BOTH `w0` and `w1`, free | **NO — downgraded, and on both credentials** | the lemma itself is a pure `findRedeemer` computation and stays true; the EMPTINESS reading of it needs `¬ isNative w0 ∧ ¬ isNative w1` |
 | `WSC.g6_class_is_empty` (`GlobalRealizability.lean` §4) | WITHDRAWAL, entry 1, via the AXIOM `LR_REDEEMER_COVERAGE` | `w1` of `memberShapedCtx`, free | **NO — downgraded**, and it is the worst case because the statement is UNCONDITIONAL | `g6_class_is_empty_nonNative` there is the true-rule form, with `¬ isNative w1` explicit |
-| `RealizableShapes.all_old_witnesses_fail_c3_coverage` | MEASUREMENT: five pre-re-cut witnesses have `redeemerCoverageAllPlutus … = false` | the uncovered purposes of those five concrete contexts | **statement YES, interpretation NO** | it is a closed `native_decide` on `Bool`s and stays true verbatim. What it does NOT establish under the true rule is "these witnesses are unrealizable": a witness whose only uncovered purpose is native passes the ledger. See `RealizableShapes.lean` §4 |
+| `RealizableShapes.all_old_witnesses_fail_c3_coverage` | MEASUREMENT: five pre-C2 witnesses have `redeemerCoverageAllPlutus … = false` | the uncovered purposes of those five concrete contexts | **statement YES, interpretation NO** | it is a closed `native_decide` on `Bool`s and stays true verbatim. What it does NOT establish under the true rule is "these witnesses are unrealizable": a witness whose only uncovered purpose is native passes the ledger. See `RealizableShapes.lean` §4 |
 
 SUMMARY: **6 of 13 negative uses survive untouched** (all the SPENDING-route
 ones, which never consult `scriptsNeeded`), **6 are downgraded to an explicit
@@ -576,14 +576,14 @@ measurement whose statement survives but whose interpretation is downgraded**.
 No POSITIVE result, no realizability inhabitant, and neither composed
 containment theorem depends on any of these — nothing in `WSC/Composition.lean`
 consumes a `*_under_coverage` theorem or `g6_class_is_empty`. What the downgrade
-costs is the strength of the JUSTIFICATION for retiring the pre-re-cut shapes: it is
+costs is the strength of the JUSTIFICATION for retiring the pre-C2 shapes: it is
 now "empty unless witnessed by a native timelock" rather than "empty". The
-re-cut shapes' realizability, which is what this library's results actually rest
+re-cut shapes' realizability, which is what the campaign's results actually rest
 on, is a positive claim and is unaffected. -/
 
 /-! # §3 THE VACUOUS `LeafSet` AT SHAPE T1 — built, and labelled
 
-Here is the `LeafSet` term the shaped route yields, so that
+Task A2 asked for a `LeafSet` term. Here is the one the shaped route yields, so that
 nobody has to take §1 on trust: all four fields hold, by `absurd` on §1's emptiness
 proof, and `WSC/Composition.lean`'s `top_claim` instantiates at it. **It is worth
 NOTHING**, and `t1_no_honest_step` is the proof of that: no `Reachable.step` can
@@ -641,7 +641,7 @@ theorem t1_no_honest_step (hp : WSC.HonestParams) (hdep : WSC.Deployed hp)
 
 /-- SHAPE T1's withdrawal map is `WSC.p1ShapedWdrl`, which is `WSC.bwWdrl`, so
 the class satisfies the side condition wsc-poc PR #112 forced into
-`Composition.top_claim`.  `rfl` on the two leaves. -/
+`Composition.top_claim` (task N6).  `rfl` on the two leaves. -/
 theorem t1Shape_wdrlPair (hp : WSC.HonestParams) :
     Composition.WdrlPairShaped (t1Shape hp) := by
   rintro ctx ⟨plc, _, cs, tn, owner, inAda, qIn, ext, in2Ada, qIn2, outAda, qOut, dest,
@@ -658,7 +658,7 @@ theorem t1_top_claim_is_vacuous (hp : WSC.HonestParams) (hdep : WSC.Deployed hp)
 
 /-! # §5 THE CLAB-FIDELITY COROLLARY — why every witness looked ledger-legal
 
-`WSC.P1ShapedWitness.ctxOk` is the accepting SHAPE-T1 witness the P1 proofs is
+`WSC.P1ShapedWitness.ctxOk` is the accepting SHAPE-T1 witness the P1 campaign is
 calibrated on: `validRewardingContext ctxOk = true` (`native_decide`, zero failing
 conjuncts) and the real CEK machine halts on it in 2,603 steps. It is also, by §1,
 NOT the context of any on-chain transaction of a deployment whose base credential is
@@ -674,7 +674,7 @@ transaction needs — and `WSC/Honest.lean`'s LR-CTX audit table has no row for 
 
 This is not a criticism of the witnesses: they were built to satisfy the strongest
 ledger predicate the substrate offers, and they do. It is the reason a whole layer of
-this library could be built on unrealizable contexts without any check firing. -/
+the campaign could be built on unrealizable contexts without any check firing. -/
 
 /-- **CLAB's ledger predicate cannot see the defect.** The library's own accepting
 SHAPE-T1 witness passes `validRewardingContext` and is nevertheless unrealizable. -/

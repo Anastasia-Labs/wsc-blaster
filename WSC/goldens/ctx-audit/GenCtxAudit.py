@@ -10,15 +10,14 @@
 #   python3 WSC/goldens/ctx-audit/GenCtxAudit.py > /dev/null      # writes ./CtxAudit.lean
 #   lake env lean CtxAudit.lean
 #
-# MEASURED RESULT (2026-07-25, all 13 goldens, recorded in `docs/RESULTS.md` D3
+# MEASURED RESULT (2026-07-25, all 13 goldens, recorded in WSC/STATUS.md §3 D3
 # and in WSC/Honest.lean's LR_CTX audit table):
 #   * validXContext = FALSE for all 13 -- every golden has txInfoFee = 0
 #     (CLAB Contexts.lean:1201). Builder artifact: the goldens are produced by
 #     the wsc-poc ScriptContext.Builder, not captured from a chain.
 #   * validRedeemerMap = FALSE for the 2 accepting minting goldens (purposes
 #     [Spending, Minting, Rewarding x3]) -- the CLAB-vs-ledger ScriptPurpose
-#     ordering defect: CLAB ordered script purposes in Plutus
-#     constructor order while cardano-ledger emits AsIx order (docs/METHOD.md §7).
+#     ordering defect (STATUS.md D1).
 #   * validWithdrawals = FALSE for the 3 seize goldens (two script credentials
 #     emitted descending) and validOutputs = FALSE for the 2 accepting seize
 #     goldens (residual output has no ada entry) -- builder artifacts.

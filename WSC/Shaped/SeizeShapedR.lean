@@ -1,7 +1,7 @@
--- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). See `docs/RESULTS.md` §7
+-- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See WSC/IMPACT-PR112.md §N5.
 /-
 WSC/Shaped/SeizeShapedR.lean — **SHAPE S1R: the NODE-REALIZABLE re-cut of
-SHAPE S1**, the production clawback validator `programmableSeize`.
+SHAPE S1**, the production clawback validator `programmableSeize` (task C2).
 
 ════════════════════════════════════════════════════════════════════════════
 THE RE-CUT
@@ -54,7 +54,7 @@ THE FOUR ENTRIES, AND WHY EACH IS FORCED
    the node datum's `ilsH`. A script withdrawal the validator itself demands, so
    its redeemer entry is not optional.
 
-Both `Rewarding` credentials must therefore stay SCRIPT credentials: the rule
+Both `Rewarding` credentials must therefore stay SCRIPT credentials: the task's
 "pubkey wherever the validator does not dereference a script" has no room here.
 
 `spRed`, `mtRed` and `ilRed` — the base validator's, the mint policy's and the

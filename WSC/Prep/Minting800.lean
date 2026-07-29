@@ -19,7 +19,7 @@ validator's measured non-vacuity floor: the cheapest accepting golden,
 
 Measured prep cost: 3.1 s under `lake build` (see WSC/Prep/Minting1300.lean for
 the full native-vs-interpreted table and the correction it implies for
-K-MEASUREMENTS §9). Prep-only module; parameter evidence is identical to
+K-MEASUREMENTS §5.1). Prep-only module; parameter evidence is identical to
 WSC/Prep/Minting900.lean's `mintingPolicyInputs900` — see that module for the
 `Issuance.hs:132-133` signature, the offchain application order
 (`Scripts.hs:135-140`) and the `PMintingScript` purpose (`Issuance.hs:139`).

@@ -1,7 +1,7 @@
 /-
 WSC/Props/Shaped/P4DelegateShaped.lean — **P4's two DELEGATING custody arms,
 PROVED at UPLC level against the real compiled issuance bytecode, over SHAPE DT1
-and SHAPE DS1** (rungs 2 and 3).
+and SHAPE DS1** (task V3 rungs 2 and 3).
 
 With WSC/Props/Shaped/P4Shaped.lean (`BurnOnly`, SHAPE M1/M2) and
 WSC/Props/Shaped/P4LocalShaped.lean (`Local`, SHAPE L1), this module completes the
@@ -20,7 +20,7 @@ PROVED": the disjunction is proved SHAPE BY SHAPE because a shape fixes the
 redeemer's constructor tag and the tag selects the arm. Four shaped theorems whose
 shapes differ only in the redeemer are strictly weaker than one theorem over a
 symbolic redeemer, and no shape-coverage argument exists
-(`docs/METHOD.md` §2).
+(WSC/SHAPING-RESULTS.md §7).
 
 ════════════════════════════════════════════════════════════════════════════
 PLAIN ENGLISH
@@ -53,7 +53,7 @@ quantities). Neither P1 nor P2 is proved at UPLC — see the OBLIGATION STATUS
 blocks in WSC/Props/P1_Transfer.lean and WSC/Props/P2_Seize.lean, which record
 what is proved on the SOURCE MODELS and what is missing.
 
-Consequence for this library: **`Local` (P4LocalShaped.lean) is the only arm whose
+Consequence for the campaign: **`Local` (P4LocalShaped.lean) is the only arm whose
 no-escape guarantee is presently a theorem about bytecode rather than a forward
 reference.** That asymmetry is the single most important thing to carry out of
 this module.
@@ -115,7 +115,7 @@ NOT TRUE BY CONSTRUCTION
   (ProgrammableLogicBase.hs:832) has to be cleared by the accept path — the
   params record the postconditions name is the one the validator actually read at
   `mrParamsRefIdx = 0` (the lesson of the SHAPE G2 falsification,
-  `docs/METHOD.md` §2).
+  WSC/SHAPING-RESULTS.md §6.1).
 
 ════════════════════════════════════════════════════════════════════════════
 SOURCE FIDELITY (Issuance.hs, wsc-poc worktree `new-session-3c417d`, read
@@ -238,7 +238,7 @@ arm. All four arms are now covered — L1, DT1, DS1, M1/M2 — but by four separ
 theorems over four separate (and pairwise disjoint) shape classes, NOT by one
 theorem over a symbolic redeemer. Making the tag symbolic is what re-introduces
 the branch structure that shaping removes; that is the shape-coverage gap of
-`docs/METHOD.md` §2 and it is NOT closed here.
+WSC/SHAPING-RESULTS.md §7 and it is NOT closed here.
 
 MEASURED: `✅ Valid`. -/
 theorem P4_disjunction_at_DT1 :

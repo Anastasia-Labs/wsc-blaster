@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P6Vocab.lean — P6's GROUND-TRUTH vocabulary, split out of
-`WSC/Props/Shaped/P6Shaped.lean` when SHAPE G6 was re-cut for PR #112.
+`WSC/Props/Shaped/P6Shaped.lean` (task N4, PR #112).
 
 WHY THE SPLIT. `P6Shaped` states P6 over SHAPE G6, the pre-re-cut shape whose
 class is EMPTY (two script withdrawals, one redeemer entry). `P6ShapedR` states
@@ -11,7 +11,7 @@ and therefore inheriting its solver results.
 Against the PR #112 bytecode that stopped being harmless: four of `P6Shaped`'s
 stanzas now die with `Unexpected smt error: (error "… Overflow encountered when
 expanding vector")` from the SMT backend (defect **D9**, recorded in
-`docs/RESULTS.md` §7). Those are failures of the INVALIDATED shape, and there is
+WSC/IMPACT-PR112.md). Those are failures of the INVALIDATED shape, and there is
 no reason for the realizable result to be held hostage to them.
 
 Keeping the definitions here rather than duplicating them in `P6ShapedR` matters
@@ -61,7 +61,7 @@ def inAtBaseQty (base : Credential) (cs : CurrencySymbol) (tn : TokenName) : Lis
 
 /-! ## Witness helpers, shared by SHAPE G6 and SHAPE G6R
 
-Also split out of `P6Shaped`: `P6ShapedR`'s §5 witness section uses
+Also split out of `P6Shaped` (task N4): `P6ShapedR`'s §5 witness section uses
 these, and they are pure definitions with no solver content, so there is no
 reason for them to travel with the invalidated shape's theorems. Kept in the
 `P6ShapedWitness` namespace so every existing reference resolves unchanged. -/

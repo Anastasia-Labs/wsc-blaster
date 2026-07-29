@@ -1,9 +1,9 @@
--- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
 /-
 WSC/Shaped/GlobalShaped.lean — SHAPED prep of the production transfer validator
-`programmableLogicGlobal` at CEK step budget **1600** (rung 4).
+`programmableLogicGlobal` at CEK step budget **1600** (task Z2 rung 4).
 
-⚠ NODE-REALIZABILITY: SHAPE G1 below is EMPTY as a class of ledger
+⚠ NODE-REALIZABILITY (task C1): SHAPE G1 below is EMPTY as a class of ledger
 transactions (two script withdrawals, one redeemer entry). The re-cut,
 redeemer-covered version is SHAPE G1R in WSC/Shaped/GlobalShapedR.lean; this
 shape is kept because the emptiness proof and the historical P5 theorems are
@@ -19,8 +19,8 @@ SHAPE G1 — "a mint-side NonMember claim with a params node and one candidate
 directory node".
 ════════════════════════════════════════════════════════════════════════════
 This is the shape P5 (ADDENDUM E3) is actually about, and it is NOT the shape of
-the `transfer-nonmember-covering-node` golden. FINDING (recorded in
-`docs/METHOD.md` §2): that golden's redeemer is
+the `transfer-nonmember-covering-node` golden. FINDING (task Z2, recorded in
+WSC/SHAPING-RESULTS.md): that golden's redeemer is
 `d8799f9f01ff9f01ff808000ff` = `TransferAct [1] [1] [] [] 0` (the hex is the
 POST-#112 regenerated golden; it was `d8799f9f01ff9f01ff8000ff` before), i.e. **`mintProofs = []`**
 — its covering-node check happens in the INPUT-side transfer walk
@@ -54,8 +54,8 @@ prep):
   `ownerWdrlIdxs` third and empty) — the two list-index fields of
   the redeemer are CONCRETE (`paramsRefIdx = 0`, the `NonMember` node index
   `= 1`): these are self-validating hints, re-checked by `pcheckedDrop`/`phead`
-  plus the branch conditions, and they are exactly the fields the shaping
-  discipline of `docs/METHOD.md` permits to fix;
+  plus the branch conditions, and they are exactly the fields the task's shaping
+  doctrine permits to fix;
 * the three `TxOutRef`s are `⟨"",0⟩` (input), `⟨"",1⟩` and `⟨"",2⟩` (reference
   inputs, in that order), the transaction id is `""`, and the validity interval
   is the finite closed `[0,1]`. None of these is read by this validator.

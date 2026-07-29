@@ -1,6 +1,6 @@
 /-
 WSC/Props/P3_Base.lean — P3, the KEYSTONE property (arch §3-P3, unit U1),
-**STATED AGAINST wsc-poc `main` @ 2306678 (PR #112)**.
+**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112) BY TASK N3**.
 
 Plain English, unchanged in meaning: you cannot spend a mini-ledger UTxO unless
 the global (transfer) or seize validator runs in the same transaction — which
@@ -26,7 +26,7 @@ forces the containment checks (P1 or P2) on every exit from the mini-ledger.
 PRE-#112 the base validator ignored its redeemer and SCANNED `txInfoWdrl` with
 a `pfix` loop (`ProgrammableLogicBase.hs:722-730` at `f918ec6`). `blaster`
 closed the unshaped P3 goal — over a FULLY SYMBOLIC `ScriptContext` — in
-seconds. That made P3 the ONE property in this library needing no coverage
+seconds. That made P3 the ONE property in this campaign needing no coverage
 argument at all (`WSC/Coverage.lean` §7).
 
 POST-#112 the validator reads a constructor tag and an `Integer` INDEX out of
@@ -120,7 +120,7 @@ open PlutusCore.Data (Data)
 open PlutusCore.ByteString (ByteString)
 open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 
--- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
+-- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 
@@ -145,7 +145,7 @@ literal in this library had to be re-checked for that, and the two here were
 re-cut to `Data.Constr 0 [Data.I 0]` / `Data.Constr 1 [Data.I 1]`.
 
 The seize arm (`ctxS`) is new. It exists because **no golden vector exercises
-`SpendViaSeize`** — the golden manifest records that gap explicitly, tag 1 being pinned
+`SpendViaSeize`** — task N2 §5 records that gap explicitly, tag 1 being pinned
 only negatively there — so without `ctxS` the library would have no positive
 evidence at all about that arm. -/
 
@@ -262,7 +262,7 @@ theorem ctxS_post :
 /-- **K = 194, PINNED TWO-SIDED, both arms.** Halts at 194, budget-errors at
 193, stable at 10× (1940). Pre-#112 the same bootstrap cost **208**; the
 regenerated golden `base-spend-transfer-tx` also moved 208 → 194
-(`WSC/goldens/K-MEASUREMENTS.md` §3), so the two agree to the step. -/
+(`WSC/goldens/K-MEASUREMENTS.md` §3, task N2), so the two agree to the step. -/
 theorem K_two_sided :
     isHaltB (runG 194) = true ∧ isHaltB (runG 193) = false ∧ isHaltB (runG 1940) = true
   ∧ isHaltB (runS 194) = true ∧ isHaltB (runS 193) = false ∧ isHaltB (runS 1940) = true := by
@@ -315,6 +315,23 @@ theorem wrong_arm_rejects :
     isHaltB (cekExecuteProgram programmableLogicBase.script
       (baseInputs globalCred seizeCred
         (mkCtx (Data.Constr 1 [Data.I 0]) [(globalCred, 0)])) 6000) = false := by
+  native_decide
+
+/-- **THE THREE ATTACK WITNESSES ARE LEDGER-LEGAL — checked, not assumed**
+(task R3, the counterexample-witness sweep).
+
+A rejection demonstration is only evidence about an ATTACK if the context it
+rejects is one a node would actually build; a rejection of a transaction the
+ledger would refuse anyway shows nothing about the validator.  The three
+theorems above vary `ctx` in its REDEEMER only, and no `[LEDGER-RULE]` predicate
+constrains a redeemer's payload, so all three inherit `ctx_valid`'s legality —
+but "so it should" is exactly the reasoning that produced the P2b canonicity
+error (`WSC/Props/P2_Seize.lean` §4b, `WSC/AUDIT.md` §5.2, §5.6), so it is
+computed here instead. -/
+theorem attack_witnesses_are_ledger_legal :
+    validSpendingContext (mkCtx (Data.I 0) [(globalCred, 0)]) = true
+  ∧ validSpendingContext (mkCtx (Data.Constr 0 [Data.I 1]) [(globalCred, 0)]) = true
+  ∧ validSpendingContext (mkCtx (Data.Constr 1 [Data.I 0]) [(globalCred, 0)]) = true := by
   native_decide
 
 end P3Witness

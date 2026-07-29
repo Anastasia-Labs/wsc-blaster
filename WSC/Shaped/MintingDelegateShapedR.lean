@@ -1,16 +1,16 @@
 /-
 WSC/Shaped/MintingDelegateShapedR.lean — **SHAPES DT1R and DS1R: the
 NODE-REALIZABLE re-cuts of SHAPE DT1 and SHAPE DS1**, the issuance policy's two
-DELEGATING custody arms.
+DELEGATING custody arms (task C2).
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THESE TWO CANNOT SHRINK TO ONE WITHDRAWAL — the validator says so
 ════════════════════════════════════════════════════════════════════════════
 SHAPE M1R and SHAPE L1R shrink to a SINGLE script withdrawal because the
 `BurnOnly` and `Local` arms read the withdrawal map exactly once (C1). The two
-delegating arms are different, and this is where the rule "make withdrawal
-entries PUBKEY wherever the validator does not dereference a script" gets its
-answer from the source rather than from taste:
+delegating arms are different, and this is where the task's instruction "make
+withdrawal entries PUBKEY wherever the validator does not dereference a script"
+gets its answer from the source rather than from taste:
 
 * **`DelegateTransfer`** (Issuance.hs:200-219) has TWO withdrawal reads —
   `mintingLogicInvokedAt # wdrlIdx` (:216, defined :150-151 against
