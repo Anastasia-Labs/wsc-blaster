@@ -149,7 +149,7 @@ recorded in the build log". This is a defensible engineering trade — it is wha
 analysing real compiled bytecode affordable — but it is not the same guarantee as a kernel
 proof.
 
-**The 20 `declaration uses 'sorry'` warnings are NOT the census.** 38 modules
+**The 20 `declaration uses 'sorry'` warnings are NOT the census.** 43 modules
 `set_option warn.sorry false`, so the great majority of admit-closed theorems emit no
 warning at all. Of the 20 that do, 19 are in `WSC/ShapeBridge.lean` and 1 is a pre-existing
 warning in PlutusCoreBlaster's `CekMachine.lean`. Zero are defects.

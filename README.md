@@ -153,7 +153,7 @@ UTxO set are unmodelled.
    adds no assumption, and that is machine-verified in CI.)
 4. **"`sorry`-free" is false.** Every `by blaster` theorem is closed by `admit`, so every
    top-level theorem inherits `sorryAx`. The build log's `sorry` warning count is **not** a
-   census — 38 modules suppress the warning.
+   census — 43 modules suppress the warning.
 5. **No unbounded statement about the seize path survives.** Both source-model faithfulness
    axioms were machine-checked FALSE and deleted; P2 against production is bounded by
    budget 3800 and SHAPE S1R. This is reported as a loss.

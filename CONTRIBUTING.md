@@ -102,10 +102,11 @@ table could tell*. Only the probe caught it. It is preserved in the tree as
 rather than deleted, because a repository that hides its near-misses is teaching
 the wrong lesson.
 
-Since then the invariant is: **20 prep/run terms carry accept-hypothesis theorems
-and all 20 have a probe**, and that is checked by mechanical extraction of the
-term identifiers, not by reading docstrings. If you add a prep or run term with
-an accept hypothesis, you add the 21st probe in the same commit.
+Since then the invariant is: **every prep/run term carrying an accept-hypothesis
+theorem also carries a probe at that same term**, and that is checked by
+mechanical extraction of the term identifiers, not by reading docstrings. If you
+add a prep or run term with an accept hypothesis, you add its probe in the same
+commit.
 
 The probe must be at the theorem's **own term** and **own shape**. Two probes
 have failed review here for being at a *laxer* shape than the theorem — which
@@ -162,7 +163,7 @@ reason. Do not add a seventh without the side condition.
   (see `L2RProbe.lean`) and **do not assert it**.
 * **`declaration uses 'sorry'` is expected.** `blaster` closes a `Valid` goal by
   `admit`. Twenty such warnings are the baseline. **Never add a `sorry` of your
-  own**, and never treat the warning count as a census — 38 modules suppress it.
+  own**, and never treat the warning count as a census — 43 modules suppress it.
   `#print axioms` is the census, and it must be parsed across newlines and in
   **both** output forms, including the unbracketed "does not depend on any
   axioms".

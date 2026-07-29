@@ -78,7 +78,7 @@ grep -c "declaration uses 'sorry'" build.log          # 20
 grep -rnE '^axiom [A-Za-z_][A-Za-z_0-9]* *[:({]' --include='*.lean' WSC/ | wc -l   # 45
 grep -rn  '^axiom ' --include='*.lean' WSC/ | wc -l                               # 45
 grep -rn  '^axiom ' --include='*.lean' WSC/Prep WSC/Shaped WSC/Props/Shaped | wc -l  # 0
-grep -rl 'set_option warn.sorry false' --include='*.lean' WSC/ | wc -l            # 38
+grep -rl 'set_option warn.sorry false' --include='*.lean' WSC/ | wc -l            # 43
 ```
 
 `make census` and `make axioms` wrap those. `.github/workflows/ci.yml` runs the same checks
@@ -167,7 +167,7 @@ hashes the JSON field and the file and compares them.
 
 ## 4. Things that will mislead you if you skip them
 
-1. **The `sorry` warning count is not a census.** 38 modules `set_option warn.sorry false`,
+1. **The `sorry` warning count is not a census.** 43 modules `set_option warn.sorry false`,
    so most `admit`-closed theorems emit no warning at all. The authoritative instrument is
    `#print axioms` → `sorryAx`, parsed as in §2. **Every top-level theorem carries
    `sorryAx`.**
