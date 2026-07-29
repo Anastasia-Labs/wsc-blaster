@@ -2,7 +2,7 @@
 WSC/Shaped/GlobalShapedP1BCPrep.lean — the SHAPED `#prep_uplc` of the production
 transfer validator over the NODE-REALIZABLE re-cuts **SHAPE T3R** (containment
 dispatch PATHS B/C) and **SHAPE T4R** (input-side builtin accumulation), at CEK
-step budget **4400** (task H2).
+step budget **4400**.
 
 The shapes and the reason they exist: `WSC/Shaped/GlobalShapedP1BC.lean`'s
 header. The budget is SHAPE T1R's, so the before/after comparison is at equal

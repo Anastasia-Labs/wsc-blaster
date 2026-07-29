@@ -1,7 +1,7 @@
 /-
 WSC/Props/Shaped/P4ShapedIdx.lean — **P4a and the BurnOnly scan over SHAPE M2**:
 the SAME two theorems as WSC/Props/Shaped/P4Shaped.lean, but with the redeemer's
-withdrawal-index field SYMBOLIC (task Z2, loosening rung).
+withdrawal-index field SYMBOLIC (loosening rung).
 
 WHY THIS FILE EXISTS. The task's shaping doctrine allows fixing the redeemer's
 index fields, on the grounds that they are self-validating hints. This module

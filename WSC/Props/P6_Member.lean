@@ -1,7 +1,7 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/P6_Member.lean — P6 (Member self-penalization) on the source model of
-the global transfer validator (task Z4 step 3).
+the global transfer validator.
 
 P6 in plain English: *if a policy is classified `Member` during a transfer, its
 newly minted amount is ADDED to the amount that must remain inside the

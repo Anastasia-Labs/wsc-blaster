@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/BaseShapedR.lean — **SHAPES B1RG / B1RS**, the post-#112, REALIZABLE
-cut of the base spending validator's shape (task N3).
+cut of the base spending validator's shape.
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS AT ALL — and it is a REGRESSION, stated as one

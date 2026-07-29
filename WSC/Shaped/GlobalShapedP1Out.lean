@@ -1,8 +1,8 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1Out.lean — **SHAPE T6 / T7**: SHAPE T1 / T2 grown along
 the OUTPUT-side aggregation dimension — TWO mini-ledger outputs, so containment
-must AGGREGATE across them (task V1 step 4).
+must AGGREGATE across them.
 
 WHY THIS DIMENSION, AND NOT THE INPUT SIDE. The task's preferred growth step was
 two mini-ledger INPUTS. That is UNREACHABLE with the current substrate: two

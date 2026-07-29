@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/MintingShaped.lean — SHAPED prep of the production issuance policy
-`programmableTokenMinting` at CEK step budget **900** (task Z2 rung 2).
+`programmableTokenMinting` at CEK step budget **900** (rung 2).
 
 Mechanism (i) (see WSC/Shaped/Shape.lean): the shape is baked into the
 `#prep_uplc` inputs function, so the term the SOLVER sees has a closed `Data`

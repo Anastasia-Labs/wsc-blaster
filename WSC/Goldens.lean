@@ -1,6 +1,6 @@
 /-
 WSC/Goldens.lean — aggregator for the golden→Lean bridge and the three fidelity
-results built on it (task Y4).
+results built on it.
 
 * `WSC/Goldens/Vectors.lean`    — GENERATED: the 13 goldens' `serialiseData` hexes.
 * `WSC/Goldens/Terms.lean`      — GENERATED: the same payloads as `Data` literals

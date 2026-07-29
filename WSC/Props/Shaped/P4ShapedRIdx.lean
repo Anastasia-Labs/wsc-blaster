@@ -1,6 +1,5 @@
 /-
-WSC/Props/Shaped/P4ShapedRIdx.lean — **P4a and the `BurnOnly` scan over SHAPE M2R**
-(task C2): the re-cut of `WSC/Props/Shaped/P4ShapedIdx.lean`, i.e. the LOOSENING
+WSC/Props/Shaped/P4ShapedRIdx.lean — **P4a and the `BurnOnly` scan over SHAPE M2R**: the re-cut of `WSC/Props/Shaped/P4ShapedIdx.lean`, i.e. the LOOSENING
 rung with the redeemer's withdrawal index symbolic, over a REALIZABLE class.
 
 SHAPE M2R is SHAPE M1R with `pboMintingLogicWdrlIdx` a free `Integer`

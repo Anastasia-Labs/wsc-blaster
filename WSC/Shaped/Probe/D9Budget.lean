@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/Probe/D9Budget.lean — **SHAPE G6R IS ACCEPT-CAPABLE AT BUDGET 2400**,
-and a historical bisection (task N4).
+and a historical bisection.
 
 ⚠ NAME. Written to bisect a supposed defect "D9". **THERE IS NO D9** — it was an
 artifact of a bad workspace patch to Blaster, retracted in

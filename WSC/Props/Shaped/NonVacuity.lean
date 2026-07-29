@@ -1,7 +1,7 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
+-- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
 WSC/Props/Shaped/NonVacuity.lean — **EVERY OPEN NON-VACUITY OBLIGATION,
-DISCHARGED** (task A1; audit finding **F7** and the `SeizeNonVacuous` /
+DISCHARGED** (audit finding **F7** and the `SeizeNonVacuous` /
 `MintingNonVacuous`-at-2500 gaps).
 
 WHAT THIS MODULE IS FOR.  `WSC/Honest.lean`'s four `LR_BUDGET_*` axioms are each
@@ -192,7 +192,7 @@ pair keeps all 10 seized tokens and the second output sits OUTSIDE the
 mini-ledger holding an unrelated policy.  It satisfies `validRewardingContext` IN
 FULL including `isBalanced` (`WSC.P2RWitness.all_four_valid`, first conjunct).
 
-**RE-POINTED FROM SHAPE S1 TO SHAPE S1R BY TASK N6.**  It used to name
+**RE-POINTED FROM SHAPE S1 TO SHAPE S1R.**  It used to name
 `WSC.P2ShapedWitness.ctxAccept` and `…exec_accepts_at_3800` from
 `WSC/Props/Shaped/P2Shaped.lean`, which task N6 DELETED: that module is refuted at
 wsc-poc `main` @ 2306678 (PR #112) — `P2a_shaped_structure` `❌ Falsified` on the
@@ -209,7 +209,7 @@ instance costs **2412** (was 3328), both inside the bound and both pinned
 two-sided by `WSC.P2RWitness.K_is_2301_and_2412`.
 
 LIMIT, stated: the 2-input accepting seize golden costs **2,905** steps
-(`WSC/goldens/K-MEASUREMENTS.md` §3, re-measured by task N5; it was 5,079) and is
+(`WSC/goldens/K-MEASUREMENTS.md` §3, re-measured; it was 5,079) and is
 still OUTSIDE 3800 only if the older figure is quoted — at 2,905 it is now INSIDE.
 This theorem certifies the bound is non-empty, not that it covers the golden
 suite. -/

@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Model/GlobalModel.lean — SOURCE MODEL of the `TransferAct` path of
 `mkProgrammableLogicGlobal` (task Z4, `docs/METHOD.md` §2 route B3).
@@ -10,7 +10,7 @@ never completes and Z3 is Undetermined already at the affordable budget 1,600
 (`docs/RESULTS.md`, `WSC/Props/P5_NonMember.lean`).  So P1/P6 are proved here
 against a HAND-TRANSCRIBED model of the validator, bridged to the bytecode by
 ONE explicit axiom (`WSC/Props/P1_Transfer.lean`, `globalModel_faithful`) —
-**which is FALSE and was RETRACTED at task R1**.  There is no longer any bridge
+**which is FALSE and was RETRACTED**.  There is no longer any bridge
 from this model to the bytecode; `WSC/Model/GlobalModelRefuted.lean` carries the
 two machine-checked refutations, one of them at the `gateInput` scan below.
 

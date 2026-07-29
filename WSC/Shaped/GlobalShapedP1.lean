@@ -1,9 +1,9 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1.lean — the SHAPES for **P1 (containment)** against the
-production transfer validator `programmableLogicGlobal` (task V1).
+production transfer validator `programmableLogicGlobal`.
 
-⚠ NODE-REALIZABILITY (task C1): SHAPES T1/T2 below are EMPTY as classes of
+⚠ NODE-REALIZABILITY: SHAPES T1/T2 below are EMPTY as classes of
 ledger transactions (one-entry redeemer map vs a script-credential input and two
 script withdrawals). The re-cut, redeemer-covered versions are SHAPES T1R/T2R in
 WSC/Shaped/GlobalShapedR.lean; the shapes here are kept because the emptiness

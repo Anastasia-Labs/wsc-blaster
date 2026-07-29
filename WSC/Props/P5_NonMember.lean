@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/P5_NonMember.lean — P5, the ESCAPE-CRITICAL property
 (arch §3-P5, ADDENDUM E3, unit U6).
@@ -19,7 +19,7 @@ covering-node witness, NOT `¬ IsRegistered`):
 ══════════════════════════════════════════════════════════════════════════════
 OBLIGATION STATUS (READ FIRST) — **P5 IS NOT PROVED IN THIS MODULE.**
 ══════════════════════════════════════════════════════════════════════════════
-Measured on 2026-07-25 (task Y1), 32-core box, `lake build`, `maxHeartbeats 0`,
+Measured on 2026-07-25, 32-core box, `lake build`, `maxHeartbeats 0`,
 against the real bytecode prepped at budget 1600 (WSC/Prep/Global1600.lean):
 
 | obligation | invocation | outcome |

@@ -19,8 +19,8 @@ one that can carry a real-suite witness today.  (The other three validators'
 cheapest accepting goldens need more than 600 steps against preps of 600;
 see the follow-up note at the bottom.)
 
-**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112) BY TASK N3.**  The golden was
-regenerated against the post-#112 bytecode by task N2 and this module builds
+**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112).**  The golden was
+regenerated against the post-#112 bytecode and this module builds
 against it unchanged except for the docstrings below: the base redeemer is no
 longer PlutusTx `()`, K fell 208 → 194, and the module's own theorems are all
 still ✅.  Task N2 left this module UNRESOLVED ("still building after ~25 min,
@@ -164,7 +164,7 @@ theorem exec_accepts : isSuccessful (appliedBase.exec globalCred seizeCred ctx) 
 def run (K : Nat) := PlutusCore.UPLC.CekMachine.cekExecuteProgram
   programmableLogicBase.script (baseInputs globalCred seizeCred ctx) K
 
-/-- **K = 194 FOR THE REGENERATED GOLDEN, PINNED TWO-SIDED** (task N3): the run
+/-- **K = 194 FOR THE REGENERATED GOLDEN, PINNED TWO-SIDED**: the run
 HALTS at 194 CEK steps, budget-errors at 193, and is stable at 10x (1940).
 This is the same 194 that task N2 measured independently in PlutusCoreBlaster
 against the *applied* flat (`WSC/goldens/K-MEASUREMENTS.md` Section 3), and the

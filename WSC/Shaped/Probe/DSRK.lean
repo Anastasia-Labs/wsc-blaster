@@ -1,4 +1,4 @@
-/- Scratch K-measurement for SHAPE DS1R (task C2). Not imported by WSC.lean. -/
+/- Scratch K-measurement for SHAPE DS1R. Not imported by WSC.lean. -/
 import WSC.Props.Shaped.P4DelegateShapedR
 
 set_option maxRecDepth 1000000

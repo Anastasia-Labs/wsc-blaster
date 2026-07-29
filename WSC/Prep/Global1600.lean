@@ -1,9 +1,9 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Prep/Global1600.lean — SECOND prep of the SAME imported
 `programmableLogicGlobal` (transfer) validator, at CEK step budget **1600**.
 
-WHY A SECOND MODULE (task Y1). `WSC/Prep/Global.lean` preps the same flat at
+WHY A SECOND MODULE. `WSC/Prep/Global.lean` preps the same flat at
 budget 600, which its own committed probe CHARACTERIZES AS VACUOUS (no
 accepting context exists within 600 CEK steps). Budget 600 is therefore
 unusable for any `accept → POST` theorem. This module exists so that P5 (the

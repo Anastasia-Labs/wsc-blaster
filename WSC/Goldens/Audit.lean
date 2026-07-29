@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
+-- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
 WSC/Goldens/Audit.lean — machine-checked backing for `docs/METHOD.md` §7
 (task Y4 RESULT A; ADDENDUM E5 axiom LR-CTX).
@@ -15,7 +15,7 @@ HEADLINE (stated loudly, per the task's instruction not to paper over a FALSE):
 localised to a named conjunct below.  They fall into FIVE classes, and — this is
 the part that matters — they do not all point the same way.
 
-UPDATE (task Z1): class **D1 below is now FIXED IN CLAB** and no longer appears in
+UPDATE: class **D1 below is now FIXED IN CLAB** and no longer appears in
 any golden's failing-conjunct list.  `ltScriptPurpose` was corrected to the
 ledger's `ConwayPlutusPurpose` order (`CardanoLedgerApi/V3/Contexts.lean`, see its
 docstring for the citations), and `ltCredential` to the ledger's
@@ -49,8 +49,8 @@ predicted.
   programmable-token mint — is not CLAB-sorted.  `validMintingContext` is
   therefore was unsatisfiable on P4's target class, making every
   `validMintingContext`-hypothesised theorem vacuous there.  This was found
-  independently by task Y3 against the `cardano-ledger` sources, recorded as
-  defect D1 in `docs/RESULTS.md` REPAIRED by task Z1.
+  independently against the `cardano-ledger` sources, recorded as
+  defect D1 in `docs/RESULTS.md` REPAIRED.
   The goldens were ledger-CORRECT here; CLAB was what needed fixing.
 * **T1/T2 tamper-intrinsic** — `isBalanced` on the two rejecting goldens that
   tamper by DELETING an output; `validScriptInfo` on the rejecting golden that
@@ -104,7 +104,7 @@ theorem bridge_is_faithful :
 `validXContext` HOLDS.  `failingConjuncts v` names exactly which clauses of
 `validScriptContext` fail, in source order (`some []` = none of them).
 
-**UPDATED (task Z5): the three HARNESS artifacts are fixed too.**  Z1 fixed
+**UPDATED: the three HARNESS artifacts are fixed too.**  Z1 fixed
 CLAB's side (D1/D2, see the UPDATE in the module header); the wsc-poc side has now
 been fixed as well, in
 `ProgrammableTokens.Test.ScriptContext.Builder.buildLedgerShapedScriptContext`:
@@ -386,7 +386,7 @@ goldens still fail — correctly: two delete an output (breaking `isBalanced`) a
 one grafts a spending purpose onto a minting `TxInfo`.  The fourth
 (`mint-local-empty-withdrawals-REJECT`) passes.
 
-**CORRECTED (task C3).**  Earlier revisions of this docstring concluded from that
+**CORRECTED.**  Earlier revisions of this docstring concluded from that
 pass that the golden "IS a well-formed ledger context that the bytecode rejects —
 making it the suite's only clean negative control".  That conclusion is **FALSE**,
 and it was false only because `validScriptContext` did not check the rule that
@@ -401,7 +401,7 @@ theorem relaxed_verdicts :
       = true := by
   native_decide
 
-/-! ## Step 4 — the `MissingRedeemers` / `ExtraRedeemers` rule (task C3)
+/-! ## Step 4 — the `MissingRedeemers` / `ExtraRedeemers` rule
 
 `validScriptContext` does **not** contain the Conway UTXOW rule
 `hasExactSetOfRedeemers` (`Alonzo/Rules/Utxow.hs:239-262`, reached from Conway at
@@ -452,7 +452,7 @@ theorem every_accepting_golden_has_exact_redeemers :
       = true := by
   native_decide
 
-/-- **NEW FINDING (task C3).** `mint-local-empty-withdrawals-REJECT` violates
+/-- **NEW FINDING.** `mint-local-empty-withdrawals-REJECT` violates
 `ExtraRedeemers`: its tamper empties `txInfoWdrl` (`wdrl = 0`) but leaves the
 `Rewarding` redeemer entry in place, so it needs exactly one purpose (`Minting`)
 and carries two.  It is therefore **not** a context any node would build, and the

@@ -1,7 +1,7 @@
 /-
 WSC/Shaped/MintingDelegateShapedR.lean — **SHAPES DT1R and DS1R: the
 NODE-REALIZABLE re-cuts of SHAPE DT1 and SHAPE DS1**, the issuance policy's two
-DELEGATING custody arms (task C2).
+DELEGATING custody arms.
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THESE TWO CANNOT SHRINK TO ONE WITHDRAWAL — the validator says so

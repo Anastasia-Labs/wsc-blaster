@@ -1,7 +1,7 @@
 /-
 WSC/Shaped/MintingLocalShaped.lean — SHAPED prep of the production issuance
 policy `programmableTokenMinting` on its **`Local` custody arm**, at CEK step
-budget **2500** (task V3 rung 1).
+budget **2500** (rung 1).
 
 Mechanism (i) (WSC/Shaped/Shape.lean): the shape is baked into the `#prep_uplc`
 inputs function. Same flat and same imported program object as

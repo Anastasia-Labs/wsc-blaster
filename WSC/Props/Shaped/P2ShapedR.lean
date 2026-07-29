@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P2ShapedR.lean — **P2, BOTH conjuncts, re-proved over the
-NODE-REALIZABLE SHAPE S1R** (task C2).
+NODE-REALIZABLE SHAPE S1R**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED FROM `WSC/Props/Shaped/P2Shaped.lean`
@@ -162,7 +162,7 @@ Postcondition is `WSC.seizeStructurePreservedAdaTopUp` verbatim (WSC/Spec.lean).
 ⚠️ **CHANGED BY PR #112 — the postcondition is WEAKER than it was, because the
 bytecode is.** Until #112 this theorem carried `WSC.seizeStructurePreserved`,
 whose per-pair rule demands every non-seized policy equal **ada included**. That
-statement is now ❌ FALSIFIED against production (task N5, measured): the
+statement is now ❌ FALSIFIED against production (measured): the
 counterexample's sole defect is `i0Ada = 23101` against `o0Ada = 36307`, an ada
 top-up. #112 legalised it on purpose — see the `adaToppedUp` rationale quoted in
 `WSC/Spec.lean`. The clause that replaces equality is an INEQUALITY IN ONE
@@ -690,7 +690,7 @@ theorem exec_rejects_escape_and_theft :
               (WSC.seizeInputs ppCS ctxStolen) 20000) = false := by native_decide
 
 /-- **EXACT WITNESS Ks — `2301` (accepting) and `2412` (residual)**, re-measured
-against the PR #112 bytecode (task N5). Both pinned TWO-SIDED: the machine halts
+against the PR #112 bytecode. Both pinned TWO-SIDED: the machine halts
 at K and budget-errors at K−1.
 
 PRE-#112 these were `3004` and `3328`, so the optimisation is worth **−23.4 %**
@@ -714,10 +714,10 @@ end P2RWitness
 
 end WSC
 
-/-! ## §Axiom census (task N5)
+/-! ## §Axiom census
 
 `WSC.SeizeModel.seizeModel_faithful` was REFUTED at wsc-poc `2306678`
-(`WSC/Model/SeizeModelRefuted.lean`) and **DELETED at task R1**, together with
+(`WSC/Model/SeizeModelRefuted.lean`) and **DELETED**, together with
 `WSC.P2.P2a_bytecode` / `P2b_bytecode` / `P2b_model_implies_bytecode`. This
 module imports `WSC/Props/P2_Seize.lean`, which USED that axiom, so the census
 below was written to demonstrate rather than assert that none of the results

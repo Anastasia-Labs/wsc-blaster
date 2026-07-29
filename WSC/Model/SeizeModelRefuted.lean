@@ -1,6 +1,6 @@
 /-
 WSC/Model/SeizeModelRefuted.lean — **`WSC.SeizeModel.seizeModel_faithful` IS NOW
-FALSE, machine-checked** (task N5, wsc-poc main `2306678`, PR #112).
+FALSE, machine-checked** (wsc-poc main `2306678`, PR #112).
 
 WHY THIS MODULE EXISTS.  `WSC/Model/SeizeModel.lean` is a clause-by-clause hand
 transcription of the PRE-#112 `mkProgrammableSeize`, and `P2a_bytecode` /
@@ -119,9 +119,9 @@ theorem seize_model_and_bytecode_DISAGREE :
     bytecodeAccepts ctxAdaToppedUp = true
     ∧ SeizeModel.seizeModel ppCS ctxAdaToppedUp = false := by native_decide
 
-/-! ## The retraction certificate (task R1)
+/-! ## The retraction certificate
 
-`seizeModel_faithful` was DELETED at task R1, so the two theorems above no
+`seizeModel_faithful` was DELETED, so the two theorems above no
 longer contradict anything that is in the environment.  The theorem below is what
 replaces the axiom: the axiom's STATEMENT, refuted as an ordinary Lean fact, so
 that the deletion stays justified even after the axiom's text is gone and cannot

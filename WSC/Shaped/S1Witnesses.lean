@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/S1Witnesses.lean — the FOUR SHAPE-S1 witness contexts, kept alive
-after `WSC/Props/Shaped/P2Shaped.lean` was DELETED (task N6).
+after `WSC/Props/Shaped/P2Shaped.lean` was DELETED.
 
 WHY THIS FILE EXISTS.  `WSC/Props/Shaped/P2Shaped.lean` — P2 over the PRE-re-cut
 SHAPE S1 — is REFUTED at wsc-poc `main` @ 2306678 (PR #112).  Measured, three

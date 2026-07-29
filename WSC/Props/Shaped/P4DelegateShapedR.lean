@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P4DelegateShapedR.lean — **P4's two DELEGATING custody arms,
-re-proved over the NODE-REALIZABLE SHAPES DT1R and DS1R** (task C2).
+re-proved over the NODE-REALIZABLE SHAPES DT1R and DS1R**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED FROM `WSC/Props/Shaped/P4DelegateShaped.lean`

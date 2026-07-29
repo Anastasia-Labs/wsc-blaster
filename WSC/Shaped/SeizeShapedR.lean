@@ -1,6 +1,7 @@
--- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See `docs/RESULTS.md` §7
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). See `docs/RESULTS.md` §7
+/-
 WSC/Shaped/SeizeShapedR.lean — **SHAPE S1R: the NODE-REALIZABLE re-cut of
-SHAPE S1**, the production clawback validator `programmableSeize` (task C2).
+SHAPE S1**, the production clawback validator `programmableSeize`.
 
 ════════════════════════════════════════════════════════════════════════════
 THE RE-CUT

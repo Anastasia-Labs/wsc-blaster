@@ -1,4 +1,5 @@
--- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See `docs/RESULTS.md` §7
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). See `docs/RESULTS.md` §7
+/-
 WSC/Prep/Seize.lean — import + prep of the programmableSeize validator.
 Split into its own module so the `#prep_uplc` elaboration is cached
 per-validator. Provenance: WSC/flats/PROVENANCE.md.

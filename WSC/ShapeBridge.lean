@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
+-- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
-WSC/ShapeBridge.lean — **THE SHAPE BRIDGE** (task U1).
+WSC/ShapeBridge.lean — **THE SHAPE BRIDGE**.
 
 WHAT THIS MODULE IS FOR.  Every shaped theorem in `WSC/Props/Shaped/*` is a
 statement about `appliedXShaped.prop <leaves>`.  The composition
@@ -101,7 +101,7 @@ Two different residuals, and they must not be confused:
    previously unnamed dependency of the whole campaign (every P-theorem is about
    `.prop`; every executable witness runs `.exec`), not something U1 introduced.
 
-**UPDATE (task A1) — the Tier A / Tier B split no longer matters for the LEDGER
+**UPDATE — the Tier A / Tier B split no longer matters for the LEDGER
 bridge, only for the OPTIMIZER-commutation content.**  `WSC/Honest.lean`'s four
 `LR_BUDGET_*` axioms are now stated against `Runs.XRun K` for every budget, so
 Tier B's right-hand side is exactly what the ledger side names and the two tiers
@@ -170,7 +170,7 @@ and nothing else: the imported production bytecode, the audited parameter-eviden
 inputs function of `WSC/Prep/*`, and `cekExecuteProgram`.  They are the
 right-hand side of the bridge for every shape.
 
-**MOVED OUT OF THIS MODULE BY TASK A1** into the leaf module `WSC/Runs.lean`, so
+**MOVED OUT OF THIS MODULE** into the leaf module `WSC/Runs.lean`, so
 that `WSC/Honest.lean` can name them without an import cycle.  That was audit
 finding **F3**'s repair: the four `LR_BUDGET_*` axioms are now stated against
 these very constants, so the sixteen kernel-checked `exec_*` `rfl`s below are the
@@ -1223,7 +1223,7 @@ correctly so, because both are universally quantified and the base validator's
 membership test is symmetric in them.  That is not a false positive; it is a
 badly-chosen control.  The controls below perturb asymmetrically. -/
 
-/-! ### SHAPE B1'S CONTROLS — **RETIRED, AND WHY** (task N6)
+/-! ### SHAPE B1'S CONTROLS — **RETIRED, AND WHY**
 
 The three `control_B1_*` stanzas that stood here are gone, and this is a finding
 rather than a tidy-up.
@@ -1232,7 +1232,7 @@ At wsc-poc `main` @ 2306678 (PR #112) the base validator READS ITS REDEEMER.
 SHAPE B1's redeemer is a bare `Data.I red`; `pasConstr` on a `Data.I` ERRORS, so
 **SHAPE B1's accept class is EMPTY** — machine-checked, not argued:
 `WSC.Z2Calib.B1_accept_class_is_empty` is `✅ Valid`
-(`WSC/Shaped/Calib/P3Shaped.lean`, task N3).
+(`WSC/Shaped/Calib/P3Shaped.lean`).
 
 Two of the three controls therefore came back **`❌ Unexpected Valid`** when this
 tree was first rebuilt against the new flat: an `iff` between two propositions
@@ -1401,7 +1401,7 @@ theorem b1_rejects_when_neither_cred_present :
         (ByteString.mk "AAA") (ByteString.mk "ZZZ") 0 0 40 0 0 1 (ByteString.mk "")))
       = false := by native_decide
 
-/-! **`b1_accepts_when_global_present` DELETED (task N6).**  It asserted that the
+/-! **`b1_accepts_when_global_present` DELETED.**  It asserted that the
 same SHAPE-B1 context with `w0 = "GLOBAL"` is ACCEPTED, and at 2306678 that is
 `native_decide`-FALSE: the post-#112 validator errors on the shape's `Data.I`
 redeemer before it ever looks at the map.  The rejecting witness above survives

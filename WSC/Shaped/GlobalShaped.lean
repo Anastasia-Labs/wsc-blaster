@@ -1,9 +1,9 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShaped.lean — SHAPED prep of the production transfer validator
-`programmableLogicGlobal` at CEK step budget **1600** (task Z2 rung 4).
+`programmableLogicGlobal` at CEK step budget **1600** (rung 4).
 
-⚠ NODE-REALIZABILITY (task C1): SHAPE G1 below is EMPTY as a class of ledger
+⚠ NODE-REALIZABILITY: SHAPE G1 below is EMPTY as a class of ledger
 transactions (two script withdrawals, one redeemer entry). The re-cut,
 redeemer-covered version is SHAPE G1R in WSC/Shaped/GlobalShapedR.lean; this
 shape is kept because the emptiness proof and the historical P5 theorems are
@@ -19,7 +19,7 @@ SHAPE G1 — "a mint-side NonMember claim with a params node and one candidate
 directory node".
 ════════════════════════════════════════════════════════════════════════════
 This is the shape P5 (ADDENDUM E3) is actually about, and it is NOT the shape of
-the `transfer-nonmember-covering-node` golden. FINDING (task Z2, recorded in
+the `transfer-nonmember-covering-node` golden. FINDING (recorded in
 `docs/METHOD.md` §2): that golden's redeemer is
 `d8799f9f01ff9f01ff808000ff` = `TransferAct [1] [1] [] [] 0` (the hex is the
 POST-#112 regenerated golden; it was `d8799f9f01ff9f01ff8000ff` before), i.e. **`mintProofs = []`**

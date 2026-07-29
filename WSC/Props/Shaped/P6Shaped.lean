@@ -1,11 +1,11 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P6Shaped.lean — **P6 (the `Member` claim is self-penalizing),
 PROVED at UPLC level against the real compiled transfer bytecode, over SHAPE G6**
-(task V3 rung 4).
+(rung 4).
 
 ════════════════════════════════════════════════════════════════════════════
-⚠ SHAPE-CLASS STATUS (task C1) — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
+⚠ SHAPE-CLASS STATUS — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
 ════════════════════════════════════════════════════════════════════════════
 Every theorem below is TRUE and unchanged. But SHAPE G6's class is **EMPTY as a
 class of ledger transactions** under Conway UTXOW's `MissingRedeemers` rule —
@@ -368,7 +368,7 @@ namespace P6ShapedWitness
 set_option maxRecDepth 4000000
 
 -- `ppCS` / `base` / `cs` / `tn` / `isHaltB` / `isHaltB_sound` moved to
--- WSC/Props/Shaped/P6Vocab.lean (task N4) and are in scope from there.
+-- WSC/Props/Shaped/P6Vocab.lean and are in scope from there.
 
 def ctx : ScriptContext :=
   memberShapedCtx (ByteString.mk "MMM") (ByteString.mk "TOK") 7
@@ -418,7 +418,7 @@ the expected value is empty and the dispatch at ProgrammableLogicBase.hs:678-701
 short-circuits. P6's self-penalization is therefore visible even in the step count,
 before any theorem is proved.
 
-RE-MEASURED against the PR #112 bytecode (task N4), two-sided. It is IDENTICAL
+RE-MEASURED against the PR #112 bytecode, two-sided. It is IDENTICAL
 to the re-cut sibling's value in `WSC/Props/Shaped/P6ShapedR.lean` on the same witness leaves — redeemer
 coverage costs zero CEK steps, as before. -/
 theorem K_is_2196 :

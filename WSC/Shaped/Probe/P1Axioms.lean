@@ -1,6 +1,6 @@
 -- ⚠️ PRE-#112 SHAPES (T1/T2/T6/T7): superseded as RESULTS by the re-cut T1R/T2R/T6R/T7R. The censuses below are still the record that the shaped route never carried `globalModel_faithful` — which task R1 later deleted as FALSE. See `docs/RESULTS.md` §7 and WSC/Model/GlobalModelRefuted.lean.
 /-
-WSC/Shaped/Probe/P1Axioms.lean — AXIOM AUDIT of every shaped P1 theorem (task V1).
+WSC/Shaped/Probe/P1Axioms.lean — AXIOM AUDIT of every shaped P1 theorem.
 
 The point of the audit: `WSC/Props/P1_Transfer.lean` proved P1 only on a
 hand-transcribed SOURCE MODEL and bridged it to the bytecode with the
@@ -9,7 +9,7 @@ docstring called that "the ONLY unverified step" and flagged the risk. The shape
 theorems are stated against the REAL prepped bytecode, so that axiom must NOT
 appear below — and neither may any `WSC/Honest.lean` axiom.
 
-**POSTSCRIPT (task R1).** The risk this audit was hedging against was real — the
+**POSTSCRIPT.** The risk this audit was hedging against was real — the
 bridge is FALSE (`WSC/Model/GlobalModelRefuted.lean`) and was DELETED. Because
 this census had already measured it absent, the deletion cost the shaped route
 nothing — which is exactly what an audit like this is for.

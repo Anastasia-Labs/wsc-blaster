@@ -1,6 +1,7 @@
--- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See `docs/RESULTS.md` §7
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). See `docs/RESULTS.md` §7
+/-
 WSC/Shaped/SeizeShaped.lean — SHAPED prep of the production clawback validator
-`programmableSeize` (task Z6).
+`programmableSeize`.
 
 Mechanism (i) (WSC/Shaped/Shape.lean): the shape is baked into the `#prep_uplc`
 inputs function. Same flat and same application order as WSC/Prep/Seize.lean

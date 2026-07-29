@@ -1,7 +1,7 @@
 /-
 WSC/Shaped/MintingLocalShapedIdx.lean — **SHAPE L2**: SHAPE L1 with the
 registration witness's REFERENCE-INPUT INDEX left SYMBOLIC, at CEK budget 2500
-(task V3 loosening rung).
+(loosening rung).
 
 WHY. `docs/METHOD.md` §2 and §6.2 record that the two validators behave
 DIFFERENTLY under index loosening: for the ISSUANCE policy the concrete redeemer

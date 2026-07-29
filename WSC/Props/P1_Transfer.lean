@@ -1,8 +1,8 @@
--- ⚠️ PRE-#112 SOURCE-MODEL ARTEFACT, WITH NO BRIDGE TO THE BYTECODE. The faithfulness axiom this module used to declare (`globalModel_faithful`) is FALSE and was RETRACTED at task R1 — machine-checked refutations in WSC/Model/GlobalModelRefuted.lean. NOTHING here is a statement about production. P1/P5/P6 against production live in WSC/Props/Shaped/.
+-- ⚠️ PRE-#112 SOURCE-MODEL ARTEFACT, WITH NO BRIDGE TO THE BYTECODE. The faithfulness axiom this module used to declare (`globalModel_faithful`) is FALSE and was RETRACTED — machine-checked refutations in WSC/Model/GlobalModelRefuted.lean. NOTHING here is a statement about production. P1/P5/P6 against production live in WSC/Props/Shaped/.
 /-
 WSC/Props/P1_Transfer.lean — P1 (containment) on the source model of the global
-transfer validator (task Z4 step 3).  **The faithfulness axiom that used to
-connect the model to the production bytecode (step 4) was RETRACTED at task R1
+transfer validator.  **The faithfulness axiom that used to
+connect the model to the production bytecode (step 4) was RETRACTED
 because it is FALSE** — see the retraction block below, and
 `WSC/Model/GlobalModelRefuted.lean` for the two machine-checked refutations.
 What remains is a pre-#112 transcription plus the specification vocabulary the
@@ -385,7 +385,7 @@ def P6_model (ppCS : CurrencySymbol) (ctx : ScriptContext) (base : Credential)
   outSum base cs tn ctx.scriptContextTxInfo.txInfoOutputs
     ≥ mintPosOf cs tn ctx.scriptContextTxInfo.txInfoMint
 
-/-! ## THE FAITHFULNESS AXIOM — **RETRACTED at task R1** (2026-07-28)
+/-! ## THE FAITHFULNESS AXIOM — **RETRACTED** (2026-07-28)
 
 An axiom stood here:
 
@@ -508,7 +508,7 @@ shape); L1.3 is the three-phase hybrid and is the largest single item; L1.4/L1.5
 are lockstep-walk inductions of the shape the E2 spike closed in 2.9 s (row A3).
 
 **ASSUMED (§B).**  **NOTHING.  This module declares NO axiom.**  It used to
-declare `globalModel_faithful`; that axiom is FALSE and was RETRACTED at task R1
+declare `globalModel_faithful`; that axiom is FALSE and was RETRACTED
 together with `P1_bytecode`, `P1_bytecode_of_P1_model`, `P6_bytecode` and
 `P6_bytecode_of_P6_model`.  See the retraction block above and
 `WSC/Model/GlobalModelRefuted.lean`.  Consequence for this table: the file no

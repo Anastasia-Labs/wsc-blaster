@@ -1,5 +1,5 @@
 /-
-WSC/Goldens/Decode.lean — the golden→Lean bridge (task Y4 step 1).
+WSC/Goldens/Decode.lean — the golden→Lean bridge.
 
 Turns a golden's `serialiseData` hex (see `WSC/Goldens/Vectors.lean`, generated
 from `WSC/goldens/*.json`) into

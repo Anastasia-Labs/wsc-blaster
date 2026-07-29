@@ -1,8 +1,8 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1Prep.lean — the SHAPED `#prep_uplc` of the production
 transfer validator over **SHAPE T1** (pure transfer, one registered policy, one
-token name, PATH A) at CEK step budget **4400** (task V1).
+token name, PATH A) at CEK step budget **4400**.
 
 Same flat and same validator as WSC/Prep/Global1600.lean; the only differences
 are the context argument (a shape instead of a universally quantified

@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P3ShapedR.lean — **P3, THE KEYSTONE, RE-PROVED AGAINST THE
-POST-#112 BASE VALIDATOR** over SHAPES B1RG / B1RS (task N3).
+POST-#112 BASE VALIDATOR** over SHAPES B1RG / B1RS.
 
 P3 in plain English, unchanged in meaning by PR #112: *you cannot spend a
 mini-ledger UTxO unless the global (transfer) or seize validator runs in the

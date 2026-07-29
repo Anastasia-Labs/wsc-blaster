@@ -7,7 +7,7 @@ path; renaming it would churn modules owned by other units for no proof value.
 Read the name as "the module that used to fail".
 
 ════════════════════════════════════════════════════════════════════════════
-WHAT IT USED TO DO, AND WHAT CHANGED (task N6, 2026-07-28)
+WHAT IT USED TO DO, AND WHAT CHANGED (2026-07-28)
 ════════════════════════════════════════════════════════════════════════════
 SHAPE T3 (`WSC/Shaped/GlobalShapedP1.lean:476`) is SHAPE T1 with TWO token names
 per policy, so `poutputsContainExpectedValueAtCred`'s dispatch
@@ -28,7 +28,7 @@ i.e. the optimizer rewrote the ELSE branch's binder TYPE (`¬(true = b)` ⇝
 `false = b`) without updating the `Blaster.dite'` motive — defect **D6**.
 
 **D6 IS FIXED** in Blaster `wsc-d6-dite-branch-retype` @ `4d320dd`
-(`Blaster/Optimize/Rewriting/OptimizeITE.lean`, task N5): `optimizeDITE` now
+(`Blaster/Optimize/Rewriting/OptimizeITE.lean`): `optimizeDITE` now
 rebuilds BOTH branch binder types from the final condition. MEASURED at that
 commit, warm:
 
@@ -70,7 +70,7 @@ campaign exists to avoid.
 
 **THE HONEST STATUS OF PATHS B/C** was therefore: *no longer blocked by the
 substrate; blocked only by the absence of a re-cut.* — **AND THAT RE-CUT NOW
-EXISTS (task H2, 2026-07-28).** SHAPE **T3R** is SHAPE T3 with two further
+EXISTS (2026-07-28).** SHAPE **T3R** is SHAPE T3 with two further
 redeemer entries so the map is exact (`WSC/Shaped/GlobalShapedP1BC.lean` §1); its
 prep is `appliedGlobalShapedT3R` at the same budget 4400
 (`WSC/Shaped/GlobalShapedP1BCPrep.lean`), and P1 is proved over it for BOTH token
@@ -100,7 +100,7 @@ open PlutusCore.UPLC.Utils (isSuccessful)
 
 #prep_uplc appliedGlobalShapedT3 programmableLogicGlobal1600 p1ShapedTwoInputs 4400
 
-/-! ## The evidence that Paths B/C are genuinely reachable (task N6)
+/-! ## The evidence that Paths B/C are genuinely reachable
 
 A prep that merely COMPLETES proves only that the optimizer stopped crashing. It
 does not prove the residual is satisfiable, and a residual nobody can satisfy is

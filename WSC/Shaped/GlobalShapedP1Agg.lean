@@ -1,8 +1,8 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1Agg.lean — **SHAPE T4 / T5**: SHAPE T1 grown along the
 dimension that matters most for P1's MEANING — TWO mini-ledger inputs, so
-containment must AGGREGATE (task V1 step 4).
+containment must AGGREGATE.
 
 WHY THIS SHAPE IS THE INTERESTING GROWTH STEP. With one contributing input,
 `pvalueFromCred` (ProgrammableLogicBase.hs:392-484) finishes in its PHASE 2

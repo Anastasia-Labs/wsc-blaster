@@ -1,6 +1,6 @@
 /-
 WSC/Props/P3_BaseRun.lean — **P3, THE KEYSTONE, ON THE LEDGER-SIDE RUN TERM**
-(task A1; RE-BASED on wsc-poc `main` @ 2306678, PR #112, by task N3).
+(RE-BASED on wsc-poc `main` @ 2306678, PR #112,).
 
 WHY THIS MODULE EXISTS.  Task A1 restated `WSC.LR_BUDGET_base` against
 `Runs.baseRun K` (`WSC/Runs.lean`), so what that axiom delivers to a caller is

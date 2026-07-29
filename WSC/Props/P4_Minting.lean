@@ -190,7 +190,7 @@ K_novac = 784, so still non-vacuous — `P4Witness.exec_accepts_at_800`) does no
 help at all. Nor does giving Z3 11× more time: 296 s, 1,748 s and 3,208 s all end
 in the same place.
 
-**AND NEITHER DOES FIXING THE PRECONDITION (task Z1, the last two rows).** CLAB
+**AND NEITHER DOES FIXING THE PRECONDITION (the last two rows).** CLAB
 defect D1 made `validMintingContext` UNSATISFIABLE for any transaction that both
 spends and mints, so before the fix these obligations were vacuous on their target
 class *as statements* even though the solver never got far enough to exploit it.
@@ -609,10 +609,10 @@ History, because the two-step repair is the finding.  This list was originally
   `ConwayPlutusPurpose AsIx` tags (`Spending < Minting`), so NO transaction that
   both spends and mints could satisfy `validRedeemerMap`, and every
   `validMintingContext`-hypothesised theorem was VACUOUS on its own target class.
-  Fixed by task Z1 in `CardanoLedgerApi/V3/Contexts.lean` (ledger citations in its
+  Fixed in `CardanoLedgerApi/V3/Contexts.lean` (ledger citations in its
   docstring).
 * `txInfoFee > 0` was a wsc-poc HARNESS artifact — the benchmark
-  `ScriptContext` builder charged no fee.  Fixed by task Z5 in
+  `ScriptContext` builder charged no fee.  Fixed in
   `ProgrammableTokens.Test.ScriptContext.Builder.buildLedgerShapedScriptContext`,
   which charges `defaultBalancedTxFee` and balances against it; these goldens were
   re-dumped from the fixed builder and re-verified at PV11.

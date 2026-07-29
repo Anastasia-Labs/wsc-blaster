@@ -1,4 +1,4 @@
--- ✅ POST-#112: REWRITTEN by task N2 against wsc-poc main @ 2306678 (PR #112).
+-- ✅ CURRENT: written against wsc-poc main @ 2306678 (PR #112).
 -- This module is CURRENT. It carries the post-#112 mirrors (BaseSpendRedeemer,
 -- 5-field TransferAct) and, in §2, machine-checked proofs that the PRE-#112
 -- mirrors in WSC/Redeemer.lean are refuted by these goldens. See
@@ -6,7 +6,7 @@
 -- discharged.
 /-
 WSC/Goldens/RedeemerGate.lean — the ADDENDUM E8 golden-CBOR gate on the redeemer
-and datum mirrors (task Y4 RESULT C; REWRITTEN by task N2 for wsc-poc main
+and datum mirrors (task Y4 RESULT C; REWRITTEN for wsc-poc main
 @ 2306678, i.e. after PR #112 "Seize path: per-pair value delta via CIP-153
 builtins, witnessed base delegation").
 
@@ -104,7 +104,7 @@ distinction is the whole value of this module: a gate that defined its own
 `IsData` instances would prove those instances correct and say nothing about the
 ones every redeemer-conditioned theorem in the library actually reads.
 
-An earlier revision of this file (task N2, before merging task N1's re-base) DID
+An earlier revision of this file (before merging task N1's re-base) DID
 define local post-#112 mirrors, because `WSC/Redeemer.lean` still carried the
 pre-#112 shapes and widening it would have broken ~20 modules under `WSC/Shaped`
 and `WSC/Props` at once.  Task N1 has since re-cut `WSC/Redeemer.lean` against

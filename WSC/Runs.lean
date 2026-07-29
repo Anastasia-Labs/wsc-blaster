@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
+-- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
-WSC/Runs.lean — **THE LEDGER SIDE, OPTIMIZER-FREE** (task A1).
+WSC/Runs.lean — **THE LEDGER SIDE, OPTIMIZER-FREE**.
 
 WHAT THIS MODULE IS.  Four definitions, and nothing else.  Each is *the imported
 production validator running on a `ScriptContext` under a `K`-step CEK meter*:
@@ -11,8 +11,8 @@ production validator running on a `ScriptContext` under a `K`-step CEK meter*:
 No `#prep_uplc`, no `Blaster.Optimize`, no solver, no elaboration cost, no
 `Classical` embedding.  Plain, computable Lean functions.
 
-WHY IT IS A SEPARATE LEAF MODULE (this is the whole point of task A1).  These
-four definitions were introduced by task U1 inside `WSC/ShapeBridge.lean`, which
+WHY IT IS A SEPARATE LEAF MODULE (this is the whole point).  These
+four definitions were introduced inside `WSC/ShapeBridge.lean`, which
 imports the shaped preps — so `WSC/Honest.lean` could not name them without an
 import cycle (`ShapeBridge` → `Shaped/*` → `Honest`).  U1's own recommendation
 (`docs/METHOD.md` §4 finding **F3 HIGH**) was to restate the four
@@ -63,8 +63,7 @@ Restating the shaped P-theorems the same way would delete `PropExecFaithful` fro
 the campaign entirely.  That is real proving work (14 theorem groups + 14 vacuity
 probes, each needing re-measurement), and it is NOT claimed here.
 
-PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`
-(task U1); `prog.script` is the same projection `#prep_uplc` uses
+PROVENANCE: definitions moved verbatim from `WSC/ShapeBridge.lean:141-169`; `prog.script` is the same projection `#prep_uplc` uses
 (`mkProj PlutusScript 1`, `PlutusCore/UPLC/PreProcess.lean:148`), which is why the
 `exec_*` theorems are `rfl`.
 -/
@@ -79,7 +78,7 @@ namespace Runs
 open CardanoLedgerApi.V3 (Credential CurrencySymbol ScriptContext ScriptHash)
 open PlutusCore.UPLC.CekMachine (cekExecuteProgram)
 
--- `Runs.baseRun` MOVED (task N3) to its own leaf module `WSC/Runs/Base.lean`,
+-- `Runs.baseRun` MOVED to its own leaf module `WSC/Runs/Base.lean`,
 -- which this module imports, so `WSC.Runs.baseRun` is unchanged for every
 -- consumer. The move exists because after PR #112 two of the four preps this
 -- module imports are substrate-broken (`docs/RESULTS.md` §7), which would

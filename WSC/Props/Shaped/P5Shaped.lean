@@ -1,11 +1,11 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P5Shaped.lean — **P5, the ESCAPE-CRITICAL property, PROVED at
 UPLC level against the real compiled transfer bytecode, over SHAPE G1**
-(task Z2 rung 4).
+(rung 4).
 
 ════════════════════════════════════════════════════════════════════════════
-⚠ SHAPE-CLASS STATUS (task C1) — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
+⚠ SHAPE-CLASS STATUS — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
 ════════════════════════════════════════════════════════════════════════════
 Every theorem below is TRUE and unchanged. But SHAPE G1's class is **EMPTY as a
 class of ledger transactions** under Conway UTXOW's `MissingRedeemers` rule —
@@ -509,7 +509,7 @@ cheapest accepting golden of this validator is K = 1554
 regime as the real off-chain transaction while being a genuine mint-side
 `NonMember`.
 
-RE-MEASURED against the PR #112 bytecode (task N4), two-sided. It is IDENTICAL
+RE-MEASURED against the PR #112 bytecode, two-sided. It is IDENTICAL
 to the re-cut sibling's value in `WSC/Props/Shaped/P5ShapedR.lean` on the same witness leaves — redeemer
 coverage costs zero CEK steps, as before. -/
 theorem K_is_1402 :

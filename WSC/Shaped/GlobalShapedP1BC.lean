@@ -1,7 +1,7 @@
 /-
 WSC/Shaped/GlobalShapedP1BC.lean — **the NODE-REALIZABLE re-cut of SHAPES T3 and
 T4: SHAPE T3R (containment dispatch PATHS B/C) and SHAPE T4R (input-side builtin
-accumulation)** (task H2).
+accumulation)**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS

@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
-PROBE (task U1) — **THIS FILE IS EXPECTED TO FAIL TO BUILD**, in the style of
+PROBE — **THIS FILE IS EXPECTED TO FAIL TO BUILD**, in the style of
 `T3PrepFAILS.lean` / `T4PrepFAILS.lean`: the failure IS the recorded measurement.
 
 It asks whether `#prep_uplc`'s two outputs are definitionally equal, i.e. whether

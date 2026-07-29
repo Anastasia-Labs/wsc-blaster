@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
+-- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
 WSC/Props/Shaped/RealizableShapes.lean — **the task-C2 acceptance ledger: every
 re-cut minting/seize shape's realizability theorem in one place, next to the
@@ -8,7 +8,7 @@ machine-checked failure of the shape it replaces.**
 WHAT C2 WAS FOR
 ════════════════════════════════════════════════════════════════════════════
 Audit finding F2 (`WSC/Props/Shaped/ShapeRealizability.lean`): every shape in the
-pre-C2 library bakes a redeemer map too small to witness the script witnesses the
+pre-re-cut library bakes a redeemer map too small to witness the script witnesses the
 same shape bakes, so — by Conway UTXOW's `MissingRedeemers` — each shape class is
 EMPTY as a class of ledger transactions. The P-theorems over them are TRUE and
 UNCOMPOSABLE.
@@ -21,7 +21,7 @@ them. C1 owns the global shapes; C3 owns CLAB and the docs.
 ════════════════════════════════════════════════════════════════════════════
 THE BEFORE / AFTER, MACHINE-CHECKED
 ════════════════════════════════════════════════════════════════════════════
-§1 below is the point of this module: for each pre-C2 shape's own accepting witness
+§1 below is the point of this module: for each pre-re-cut shape's own accepting witness
 the library already had, `Realizability.redeemerCovered` is **`false`**; for each
 re-cut shape's witness it is **`true`**, and the withdrawal/spending/mint coverage
 holds at EVERY member of the re-cut class — twice over: §2 in this task's own
@@ -217,7 +217,7 @@ predicates. The six below say the same thing with task C3's
 transcription of `scriptsNeeded` over ALL SIX sources — so the certificate, vote
 and proposal arms are discharged too (empty in every shape here), and the
 statement is the class-level one: it holds for EVERY leaf assignment, not only at
-the witnesses of §4. Same shape of proof as `WSC.g1R_class_coverage` (task C1). -/
+the witnesses of §4. Same shape of proof as `WSC.g1R_class_coverage`. -/
 
 theorem m1r_class_coverage
     (ownCS tn : ByteString) (q : Integer) (owner : ByteString) (inAda qIn : Integer)
@@ -472,7 +472,7 @@ which the `#red = #scriptIn + #mintPol + #scriptWdrl` count they were cut to hit
 is exactly the statement of. -/
 
 /-- **EVERY RE-CUT WITNESS SATISFIES CONWAY'S EXACT-SET RULE, both halves**, as
-transcribed independently by task C3 in CLAB. -/
+transcribed independently in CLAB. -/
 theorem all_recut_witnesses_redeemersExact :
     CardanoLedgerApi.V3.Contexts.redeemersExactAllPlutus WSC.M1RWitness.ctx.scriptContextTxInfo = true ∧
     CardanoLedgerApi.V3.Contexts.redeemersExactAllPlutus WSC.M2RWitness.ctx.scriptContextTxInfo = true ∧
@@ -488,7 +488,7 @@ theorem all_recut_witnesses_redeemersExact :
 /-- **AND EVERY PRE-C2 WITNESS FAILS C3's COVERAGE HALF** — the same verdict §1
 reaches through this task's own predicate, now confirmed against CLAB's.
 
-**F18: STATEMENT SURVIVES, INTERPRETATION IS DOWNGRADED (task G2).** This is a
+**F18: STATEMENT SURVIVES, INTERPRETATION IS DOWNGRADED.** This is a
 closed `native_decide` about `Bool`s and it stays true verbatim. What it no
 longer licenses is the reading "therefore these five witnesses are
 unrealizable": `redeemerCoverageAllPlutus` is the ALL-PLUTUS reading of

@@ -1,13 +1,13 @@
 /-
 WSC/Coverage.lean — **THE SHAPE-COVERAGE QUESTION, STATED IN LEAN, AND ANSWERED
-IN THE NEGATIVE FOR THIS LIBRARY'S SIXTEEN SHAPES** (task E4, audit finding
+IN THE NEGATIVE FOR THIS LIBRARY'S SIXTEEN SHAPES** (audit finding
 **F2** second half; extended from twelve to thirteen at the G stage, 2026-07-25,
 when SHAPE L2R closed audit **F19**; to fourteen at the N6 stage, 2026-07-28,
-when SHAPE T8R joined; to SIXTEEN at task H2 the same day, when the re-cut
+when SHAPE T8R joined; to SIXTEEN the same day, when the re-cut
 SHAPES T3R and T4R joined).
 
 **RE-ESTABLISHED AGAINST wsc-poc `main` @ 2306678 (PR #112) — task N6.** This
-module briefly carried a `⚠️ PRE-#112` banner (task N1) because §5's refutation
+module briefly carried a `⚠️ PRE-#112` banner because §5's refutation
 rests on witnesses ACCEPTED BY THE REAL BYTECODE, and #112 replaced that
 bytecode. The banner is removed because the refutation was RE-MEASURED, not
 re-assumed: all three missed transactions are still `validRewardingContext ∧
@@ -42,7 +42,7 @@ transactions". Until now the gap was an UNKNOWN: nobody had written down what
 coverage would even mean, so nobody could say whether it was within reach.
 
 This module writes the statement down (§1), and then decides it — negatively —
-for the sixteen re-cut shapes of tasks C1/C2, the G stage, the N6 stage and
+for the sixteen re-cut shapes, the G stage, the N6 stage and
 task H2 (§6). **The result is a theorem, not
 an absence of one**: the family does not cover, at a size bound that admits
 nothing bigger than the shapes themselves already contain, and the three
@@ -134,13 +134,13 @@ MintingDelegateShapedR, SeizeShapedR}.lean`); the free-leaf count in each docstr
 arity, and the totals are reported in `docs/LIMITATIONS.md` §1
 
 **CORRECTED AT THE G STAGE (2026-07-25).** This paragraph used to end *"SHAPE L2
-and the ten pre-C2 shapes are deliberately not in the family: L2's class is proved
+and the ten pre-re-cut shapes are deliberately not in the family: L2's class is proved
 empty (audit F19)"*. That misread F19: what is proved empty is SHAPE **L2**
 (`WSC/Shaped/MintingLocalShapedIdx.lean`), and F19 is the finding that it had no
 re-cut. F19 is now CLOSED — SHAPE **L2R**
 (`WSC/Shaped/MintingLocalShapedRIdx.lean`) is the re-cut, it is node-realizable,
 and `rangeL2R` is in the family as of this revision. The correct statement is:
-SHAPE L2 and the ten pre-C2 shapes are deliberately **not** in the family because
+SHAPE L2 and the ten pre-re-cut shapes are deliberately **not** in the family because
 their classes are proved empty by `ShapeRealizability`, and adding an EMPTY class
 to a family can only make a coverage claim weaker, never stronger. Adding a
 NON-empty one — which is what L2R is — makes it stronger, which is why L2R is in.
@@ -150,7 +150,7 @@ import WSC.Props.Shaped.RealizableShapes
 import WSC.Props.P3_Base
 import WSC.Runs
 import WSC.Realizability
--- task H2: SHAPES T3R / T4R, the two re-cuts that reach the containment
+-- SHAPES T3R / T4R, the two re-cuts that reach the containment
 -- dispatch's PATH B/C arm and `pvalueFromCred`'s PHASE 3.
 import WSC.Shaped.GlobalShapedP1BC
 
@@ -349,8 +349,7 @@ def rangeT8R : ShapeClass := fun ctx =>
       key next tlsH ilsH gsCS w0 w1 w2 a0 a1 a2 rBase rTls rOwn fee
       = ctx
 
-/-- The range of shape builder `p1BCShapedCtx` — **SHAPE T3R**, 44 free leaves
-(task H2). The one shape in the family whose expected value carries TWO token
+/-- The range of shape builder `p1BCShapedCtx` — **SHAPE T3R**, 44 free leaves. The one shape in the family whose expected value carries TWO token
 names, so it is the one whose containment runs `checkWholesaleThenBuiltin`
 (PATHS B/C) rather than the single-asset scan. Certified inhabitant:
 `P1BCShapedWitness.ctxB`, via `WSC.t3R_realizable`. -/
@@ -368,8 +367,7 @@ def rangeT3R : ShapeClass := fun ctx =>
       w0 w1 a0 a1 rBase rTls fee
       = ctx
 
-/-- The range of shape builder `p1AggRCtx` — **SHAPE T4R**, 42 free leaves
-(task H2). Two mini-ledger inputs, so `pvalueFromCred` enters its PHASE 3
+/-- The range of shape builder `p1AggRCtx` — **SHAPE T4R**, 42 free leaves. Two mini-ledger inputs, so `pvalueFromCred` enters its PHASE 3
 builtin accumulation. Certified inhabitant: `P1BCShapedWitness.ctxAgg`, via
 `WSC.t4R_realizable`. Note this is the only shape in the family with THREE
 inputs, so it is also the one that makes the `SizeBound` `mIn` dimension bite. -/
@@ -590,17 +588,17 @@ theorem inv_S1R : ∀ ctx, rangeS1R ctx → ShapeInvariants ctx := by
 
 end Invariants
 
-/-- **The family**: the sixteen re-cut shapes of tasks C1/C2, the G stage, the
+/-- **The family**: the sixteen re-cut shapes, the G stage, the
 N6 stage and task H2 — every shape in this library whose class is not proved empty.
 
 **TWELVE → THIRTEEN at the G stage (2026-07-25).** `rangeL2R` joined when SHAPE
 L2R landed (audit **F19**).
 
 **THIRTEEN → FOURTEEN at the N6 stage (2026-07-28).** `rangeT8R` joined when
-SHAPE T8R landed (task N4) — the shape that exercises PR #112's new
+SHAPE T8R landed — the shape that exercises PR #112's new
 `ownerWdrlIdxs` script-owner arm.
 
-**FOURTEEN → SIXTEEN at task H2 (2026-07-28).** `rangeT3R` and `rangeT4R` joined
+**FOURTEEN → SIXTEEN (2026-07-28).** `rangeT3R` and `rangeT4R` joined
 when the re-cuts of SHAPES T3/T4 landed — the first shapes in the library whose
 containment leaves dispatch PATH A (T3R) and whose input total is computed by
 CIP-153 builtin accumulation (T4R). Both carry a CERTIFIED inhabitant
@@ -901,7 +899,7 @@ theorem unshaped_covers (Valid Bound : ScriptContext → Prop) :
 
 /-- **P3 NO LONGER LIVES OVER THE COVERING CLASS — and what it lives over
 instead is the ONE class in the campaign with a complete ledger-vocabulary
-characterisation.** (Task N6, after wsc-poc PR #112.)
+characterisation.** (after wsc-poc PR #112.)
 
 WHAT THIS THEOREM USED TO SAY.  `p3_lives_over_a_covering_class` was
 `WSC.P3_base_requires_global_or_seize` with a vacuous class hypothesis inserted:

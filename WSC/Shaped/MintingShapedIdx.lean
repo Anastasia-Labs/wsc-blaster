@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/MintingShapedIdx.lean — SHAPE M2 = SHAPE M1 with the redeemer's index
-field LOOSENED to a symbolic integer (task Z2, loosening rung).
+field LOOSENED to a symbolic integer (loosening rung).
 
 SHAPE M1 fixes `pboMintingLogicWdrlIdx = 0`. The task's shaping doctrine permits
 that (the index is a self-validating hint: `pcheckedDrop` rejects a negative

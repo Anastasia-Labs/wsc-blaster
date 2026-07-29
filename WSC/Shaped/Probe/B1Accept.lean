@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
-PROBE (task U1) — `#eval` search for an accepting SHAPE B1 leaf assignment, used by
+PROBE — `#eval` search for an accepting SHAPE B1 leaf assignment, used by
 `WSC/ShapeBridge.lean` §CONCRETE.  MEASURED: accepts with `w0 = "GLOBAL"` and with
 `w0 = "SEIZE"`, rejects with `w0 = "AAA"`; `validSpendingContext` is FALSE on it
 (the B1 instance is a bridge witness, not a ledger-normalized context — SHAPE M1's

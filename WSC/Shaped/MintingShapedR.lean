@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/MintingShapedR.lean — **SHAPE M1R: the NODE-REALIZABLE re-cut of
-SHAPE M1** (task C2, the `BurnOnly` arm of the issuance policy).
+SHAPE M1** (the `BurnOnly` arm of the issuance policy).
 
 ════════════════════════════════════════════════════════════════════════════
 WHY A RE-CUT AT ALL — audit F2

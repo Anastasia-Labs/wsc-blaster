@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P4LocalShapedR.lean — **P4's `Local` custody arm, re-proved over
-the NODE-REALIZABLE SHAPE L1R** (task C2).
+the NODE-REALIZABLE SHAPE L1R**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED FROM `WSC/Props/Shaped/P4LocalShaped.lean`

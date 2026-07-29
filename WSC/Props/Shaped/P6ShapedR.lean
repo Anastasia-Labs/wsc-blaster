@@ -1,7 +1,7 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P6ShapedR.lean — **P6 (the `Member` claim is self-penalizing)
-re-proved over the NODE-REALIZABLE re-cut SHAPE G6R** (task C1).
+re-proved over the NODE-REALIZABLE re-cut SHAPE G6R**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS
@@ -247,7 +247,7 @@ theorem exec_accepts_at_3300 :
 /-- **EXACT STEP COUNT — `K = 2196`** against the PR #112 bytecode, pinned
 TWO-SIDED. Budget 3300, headroom 1104.
 
-RE-MEASURED at wsc-poc main @ `2306678` (task N4): it was **2837**, so this
+RE-MEASURED at wsc-poc main @ `2306678`: it was **2837**, so this
 witness got **22.6 % cheaper** — the largest drop of any global shape in the
 library, and the same direction as unit N2's golden measurements. -/
 theorem K_is_2196 :

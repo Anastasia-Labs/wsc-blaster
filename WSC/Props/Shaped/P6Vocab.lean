@@ -61,7 +61,7 @@ def inAtBaseQty (base : Credential) (cs : CurrencySymbol) (tn : TokenName) : Lis
 
 /-! ## Witness helpers, shared by SHAPE G6 and SHAPE G6R
 
-Also split out of `P6Shaped` (task N4): `P6ShapedR`'s §5 witness section uses
+Also split out of `P6Shaped`: `P6ShapedR`'s §5 witness section uses
 these, and they are pure definitions with no solver content, so there is no
 reason for them to travel with the invalidated shape's theorems. Kept in the
 `P6ShapedWitness` namespace so every existing reference resolves unchanged. -/

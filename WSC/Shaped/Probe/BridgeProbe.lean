@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
-PROBE (task U1): is the SHAPE BRIDGE definitional at the `exec` level, and is
+PROBE: is the SHAPE BRIDGE definitional at the `exec` level, and is
 `prop = exec` provable at all?  Cheapest validator (base, budget 600).
 -/
 import WSC.Shaped.BaseShaped

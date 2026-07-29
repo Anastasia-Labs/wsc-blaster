@@ -1,7 +1,7 @@
 /-
 WSC/Props/Shaped/P4DelegateShaped.lean — **P4's two DELEGATING custody arms,
 PROVED at UPLC level against the real compiled issuance bytecode, over SHAPE DT1
-and SHAPE DS1** (task V3 rungs 2 and 3).
+and SHAPE DS1** (rungs 2 and 3).
 
 With WSC/Props/Shaped/P4Shaped.lean (`BurnOnly`, SHAPE M1/M2) and
 WSC/Props/Shaped/P4LocalShaped.lean (`Local`, SHAPE L1), this module completes the

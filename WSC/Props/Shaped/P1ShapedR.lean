@@ -1,7 +1,7 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P1ShapedR.lean — **P1 (containment) re-proved over the
-NODE-REALIZABLE re-cut SHAPES T1R / T2R / T6R / T7R** (task C1).
+NODE-REALIZABLE re-cut SHAPES T1R / T2R / T6R / T7R**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS
@@ -59,7 +59,7 @@ MEASURED (this task): all four `✅ Valid`; witness K unchanged at 2603 (T1R),
 ⚠ THE K VALUES IN THE PARAGRAPH ABOVE ARE PRE-#112 and were superseded when task
 N4 re-cut the shapes against wsc-poc `main` @ 2306678. The K's this module
 actually pins are `K_T1R_is_2343`, `K_T2R_is_2567`, `K_T6R_is_2777`,
-`K_T7R_is_2567` and — new at task H1 — `K_T8R_is_2288`.
+`K_T7R_is_2567` and — new — `K_T8R_is_2288`.
 
 ADDENDUM H1 (2026-07-28) — **audit finding F23 closed**. §6 of the witness
 namespace adds SHAPE T8R's missing point (c): a concrete accepting CEK run
@@ -843,7 +843,7 @@ theorem model_agrees_on_witnesses :
     ∧ Model.globalModel ppCS ctxOut = true
     ∧ Model.globalModel ppCS ctxOutBurn = true := by native_decide
 
-/-! ### §6 — SHAPE T8R's CONCRETE WITNESSES (audit finding **F23**, task H1)
+/-! ### §6 — SHAPE T8R's CONCRETE WITNESSES (audit finding **F23**)
 
 Until this stanza landed, SHAPE T8R was the ONE shape in the library below the
 four-point bar: it had its theorem (`P1R_T8`, :507) and its vacuity probe at its

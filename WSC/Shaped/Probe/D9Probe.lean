@@ -1,6 +1,6 @@
 /-
 WSC/Shaped/Probe/D9Probe.lean — **the MANDATORY VACUITY PROBES for SHAPES T1R
-and T8R**, plus a historical bisection (task N4, 2026-07-28).
+and T8R**, plus a historical bisection (2026-07-28).
 
 ⚠ NAME. This module was written to bisect a supposed defect "D9". **THERE IS NO
 D9** — it was an artifact of a bad workspace patch to Blaster, retracted in

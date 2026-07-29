@@ -1,4 +1,4 @@
--- ⛔ AXIOM RETRACTED (task R1). `seizeModel_faithful` is FALSE at main 2306678 and has been DELETED, together with `P2a_bytecode`, `P2b_bytecode` and `P2b_model_implies_bytecode` — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. What survives here is TRUE OF THE MODEL and is NOT a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
+-- ⛔ AXIOM RETRACTED. `seizeModel_faithful` is FALSE at main 2306678 and has been DELETED, together with `P2a_bytecode`, `P2b_bytecode` and `P2b_model_implies_bytecode` — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. What survives here is TRUE OF THE MODEL and is NOT a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
 /-
 WSC/Props/P2_Seize.lean — **P2 (seize)** via the SOURCE-MODEL route (B3).
 
@@ -25,7 +25,7 @@ HOW TO READ THIS FILE (the honest summary, first, before any theorem):
 * **There is NO bytecode-level result in this file any more.**  §7 used to
   compose conjunct 1 with the fidelity axiom
   `WSC.SeizeModel.seizeModel_faithful`; that axiom is FALSE of the post-#112
-  bytecode and both it and everything it carried were DELETED at task R1
+  bytecode and both it and everything it carried were DELETED
   (`WSC/Model/SeizeModelRefuted.lean` refutes it by computation).  **Everything
   below is a statement about `WSC.SeizeModel.seizeModel`, not about
   production.**  P2 against production is
@@ -247,7 +247,7 @@ points at; the paired-output cursor = `txInfoOutputs` from the redeemer's
 protocol-params datum).
 
 SCOPE: this is a theorem about `WSC.SeizeModel.seizeModel` **and about nothing
-else**.  The §7 transport to the bytecode was RETRACTED at task R1 (its axiom is
+else**.  The §7 transport to the bytecode was RETRACTED (its axiom is
 false), so this statement no longer implies anything about production; the
 production statement is `WSC.P2a_R_structure`
 (`WSC/Props/Shaped/P2ShapedR.lean`). -/
@@ -521,7 +521,7 @@ theorem projections_are_satisfiable :
      | none => true) = false := by
   native_decide
 
-/-! ## 7. Composition to the deployed bytecode — **RETRACTED at task R1**
+/-! ## 7. Composition to the deployed bytecode — **RETRACTED**
 
 Three declarations stood here and are DELETED:
 
@@ -531,7 +531,7 @@ Three declarations stood here and are DELETED:
 
 All three were `P2a_seizeModel_preserves_structure` / `P2b_seized_delta_contained`
 transported across `WSC.SeizeModel.seizeModel_faithful`.  **That axiom is FALSE
-of the post-#112 bytecode** and was deleted at task R1;
+of the post-#112 bytecode** and was deleted;
 `WSC/Model/SeizeModelRefuted.lean` settles it by computation on two contexts
 differing in ONE lovelace leaf (`seize_model_and_bytecode_DISAGREE`), and
 `no_faithful_bridge` there refutes the axiom's proposition outright, so no axiom
@@ -574,7 +574,7 @@ log and cannot drift silently.  Expected:
 * `P2a_seizeModel_preserves_structure` — the standard Lean axioms only
   (`propext`, `Classical.choice`, `Quot.sound`).  **No** `sorry`, no
   `seizeModel_faithful`, no `WSC/Honest.lean` axiom.
-* `P2a_bytecode` — **gone** (task R1).  It was the same plus
+* `P2a_bytecode` — **gone**.  It was the same plus
   `WSC.SeizeModel.seizeModel_faithful`, and that axiom is false; with it deleted
   no result in this file reaches any project axiom at all.
 * the golden theorems — additionally `Lean.ofReduceBool` (the `native_decide`

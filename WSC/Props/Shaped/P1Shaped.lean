@@ -1,11 +1,11 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: proved against wsc-poc main @ 2306678 (PR #112). Shapes carry the 5-field `TransferAct` of that revision, and every K is re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P1Shaped.lean — **P1, the CENTRAL CONTAINMENT property, stated
 and proved at UPLC level against the real compiled transfer bytecode, over
-SHAPES T1 and T2** (task V1).
+SHAPES T1 and T2**.
 
 ════════════════════════════════════════════════════════════════════════════
-⚠ SHAPE-CLASS STATUS (task C1) — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
+⚠ SHAPE-CLASS STATUS — READ BEFORE COMPOSING ANYTHING FROM THIS FILE
 ════════════════════════════════════════════════════════════════════════════
 Every theorem below is TRUE and unchanged. But SHAPES T1/T2/T6/T7 are **EMPTY as
 classes of ledger transactions**: they spend an input at `ScriptCredential plc`
@@ -50,7 +50,7 @@ WHAT CHANGED
 (`WSC/goldens/K-MEASUREMENTS.md` §5.2). P1 was therefore proved only on a
 hand-transcribed SOURCE MODEL, bridged by the whole-validator faithfulness axiom
 `WSC.Model.globalModel_faithful` — **an axiom that was later shown FALSE and
-RETRACTED at task R1** (`WSC/Model/GlobalModelRefuted.lean`). The theorems below
+RETRACTED** (`WSC/Model/GlobalModelRefuted.lean`). The theorems below
 are the reason nothing was lost when it went.
 
 Shaped prep is budget-independent (`docs/METHOD.md` §2). Measured in this

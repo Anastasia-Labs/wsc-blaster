@@ -1,8 +1,8 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1ROutPrep.lean — the SHAPED `#prep_uplc` of the production
 transfer validator over the NODE-REALIZABLE re-cut **SHAPE T6R (P1 output aggregation)**
-at CEK step budget **4400** (task C1).
+at CEK step budget **4400**.
 
 The shape and the reason it exists: WSC/Shaped/GlobalShapedR.lean's header.
 The budget is the one the pre-re-cut shape was stated at, so the before/after

@@ -1,7 +1,7 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
+-- ✅ CURRENT: prepped from wsc-poc main @ 2306678 (PR #112), which widened the transfer redeemer to five fields. Re-run green against that bytecode. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedIdx.lean — SHAPE G2 = SHAPE G1 with BOTH redeemer index
-fields loosened to symbolic integers (task Z2, loosening rung).
+fields loosened to symbolic integers (loosening rung).
 
 SHAPE G1 fixes `paramsRefIdx = 0` and the `NonMember` node index `= 1`. SHAPE G2
 frees both, so neither `pdropList` in `pparamsAtRefIdx`
@@ -145,7 +145,7 @@ def globalShapedInputsIdx
 /-- **SHAPE G3** — SHAPE G1 with the `NonMember` node index SYMBOLIC but
 `paramsRefIdx` still pinned to 0.
 
-WHY G3 EXISTS AND G2 DOES NOT CLOSE (task Z2, measured): over SHAPE G2 the
+WHY G3 EXISTS AND G2 DOES NOT CLOSE (measured): over SHAPE G2 the
 index-free obligation `accept ⟹ hasCoveringNode dirCS cs refInputs` is
 **FALSIFIED**, with the counterexample `pIdx = 1, nIdx = 1` (full assignment in
 `docs/METHOD.md` §2). It is not a validator defect: with a free

@@ -1,5 +1,5 @@
 /-
-PROBE (task U1) — SHAPE M1 (issuance policy, budget 900 = `K_mint`): LEVEL 1,
+PROBE — SHAPE M1 (issuance policy, budget 900 = `K_mint`): LEVEL 1,
 LEVEL 2 by `rfl`, LEVEL 3 by `blaster` (`Valid`), two asymmetric controls
 (`Falsified`).
 -/

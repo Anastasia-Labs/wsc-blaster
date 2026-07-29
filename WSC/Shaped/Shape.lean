@@ -1,5 +1,5 @@
 /-
-WSC/Shaped/Shape.lean — the SHAPING vocabulary (task Z2).
+WSC/Shaped/Shape.lean — the SHAPING vocabulary.
 
 WHAT SHAPING IS, PRECISELY. A *shape* is a Lean function
 `σ : leaves → ScriptContext` that builds a `ScriptContext` whose entire `Data`

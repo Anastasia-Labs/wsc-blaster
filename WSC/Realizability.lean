@@ -2,7 +2,7 @@
 WSC/Realizability.lean — the **Conway `MissingRedeemers` rule as a decidable
 predicate on a `ScriptContext`**, i.e. the LR-CTX row that
 `WSC/Props/Shaped/ShapeRealizability.lean` §2 identified as missing from
-`WSC/Honest.lean` and from CLAB's `validScriptContext` (task C2).
+`WSC/Honest.lean` and from CLAB's `validScriptContext`.
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS
@@ -13,7 +13,7 @@ that is CURRENTLY RUNNING only
 script this transaction needs has a redeemer-map entry". A context can therefore
 satisfy `validMintingContext` / `validRewardingContext` and still be the context
 of NO transaction a node would accept — which is exactly audit finding F2, and
-exactly why every shape in the pre-C2 library is an empty class of ledger
+exactly why every shape in the pre-re-cut library is an empty class of ledger
 transactions.
 
 `redeemerCovered` below is that missing clause, spelled out as a `Bool` so a
@@ -121,7 +121,7 @@ and the decoded purpose kinds match the predicted multiset in every case (e.g.
 predicate below is not a guess at the rule: it reproduces the real node's output
 on every vector this campaign measured. It also shows the goldens carry NO extra
 redeemer, which is the other half of the Conway rule (`ExtraRedeemers`) — the
-re-cut shapes of task C2 are built to hit the count EXACTLY, so they satisfy both
+re-cut shapes are built to hit the count EXACTLY, so they satisfy both
 directions.
 -/
 import CardanoLedgerApi.V3

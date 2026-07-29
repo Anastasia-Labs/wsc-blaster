@@ -1,7 +1,7 @@
 /-
 WSC/Props/Shaped/P1ShapedBC.lean — **P1 (containment) over the NODE-REALIZABLE
 re-cuts SHAPE T3R (dispatch PATHS B/C) and SHAPE T4R (input-side builtin
-accumulation)** (task H2).
+accumulation)**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE ADDS, AND WHAT IT DOES NOT

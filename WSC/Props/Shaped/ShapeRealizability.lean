@@ -1,7 +1,7 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
+-- ⚠️ PARTIALLY SUPERSEDED. Some results below target a wsc-poc revision PREDATING main @ 2306678 (PR #112). Read `docs/RESULTS.md` §7 for the split before quoting anything here as a statement about production.
 /-
 WSC/Props/Shaped/ShapeRealizability.lean — **why audit finding F1 cannot be closed
-with the shapes this library has** (task A2).
+with the shapes this library has**.
 
 ════════════════════════════════════════════════════════════════════════════
 THE FINDING, IN ONE PARAGRAPH
@@ -39,7 +39,7 @@ Both were right. What was NOT said, and is what this module establishes, is the
 consequence: a one-entry map does not merely make a shape unrepresentative — with the
 axioms of `WSC/Honest.lean` it makes the shape class **empty**, so a composition
 result quantified over a shaped class is VACUOUS rather than narrow. (CLAB's ordering
-defects D1/D2 were fixed by task Z1, so a multi-entry shaped map is now sortable; the
+defects D1/D2 were fixed, so a multi-entry shaped map is now sortable; the
 blocker is prep-and-reprove work, not the substrate.)
 
 ════════════════════════════════════════════════════════════════════════════
@@ -545,7 +545,7 @@ theorem ds1_uncovered_wdrl_exists (ownCS sCred w0 w1 : ByteString) (r0 r1 : Data
 
 /-! ### §2.3 THE F18 AUDIT — every NEGATIVE use of the coverage rule, one by one
 
-Task G2. `redeemerCoverageAllPlutus` / `RedeemerCoverageAllPlutus` /
+`redeemerCoverageAllPlutus` / `RedeemerCoverageAllPlutus` /
 `WSC.LR_REDEEMER_COVERAGE` are the ALL-PLUTUS reading of Conway's
 `MissingRedeemers`, which is STRICTLY STRONGER than the rule
 (`CardanoLedgerApi.V3.Contexts.coveredByNonNative_strictly_weaker`). POSITIVE
@@ -567,7 +567,7 @@ library, and what it really establishes:
 | `t1_class_is_empty_under_coverage` | WITHDRAWAL, entry 1 | `w1` of `p1ShapedCtx`, free | **NO for this route — but the RESULT survives** | T1's emptiness is independently proved unconditionally by `t1_class_is_empty` (§1). This theorem was only the second, redundant route |
 | §2.1 DS1 (`ds1_uncovered_wdrl_exists`) | WITHDRAWAL, whichever of `w0`/`w1` is not `sCred` | BOTH `w0` and `w1`, free | **NO — downgraded, and on both credentials** | the lemma itself is a pure `findRedeemer` computation and stays true; the EMPTINESS reading of it needs `¬ isNative w0 ∧ ¬ isNative w1` |
 | `WSC.g6_class_is_empty` (`GlobalRealizability.lean` §4) | WITHDRAWAL, entry 1, via the AXIOM `LR_REDEEMER_COVERAGE` | `w1` of `memberShapedCtx`, free | **NO — downgraded**, and it is the worst case because the statement is UNCONDITIONAL | `g6_class_is_empty_nonNative` there is the true-rule form, with `¬ isNative w1` explicit |
-| `RealizableShapes.all_old_witnesses_fail_c3_coverage` | MEASUREMENT: five pre-C2 witnesses have `redeemerCoverageAllPlutus … = false` | the uncovered purposes of those five concrete contexts | **statement YES, interpretation NO** | it is a closed `native_decide` on `Bool`s and stays true verbatim. What it does NOT establish under the true rule is "these witnesses are unrealizable": a witness whose only uncovered purpose is native passes the ledger. See `RealizableShapes.lean` §4 |
+| `RealizableShapes.all_old_witnesses_fail_c3_coverage` | MEASUREMENT: five pre-re-cut witnesses have `redeemerCoverageAllPlutus … = false` | the uncovered purposes of those five concrete contexts | **statement YES, interpretation NO** | it is a closed `native_decide` on `Bool`s and stays true verbatim. What it does NOT establish under the true rule is "these witnesses are unrealizable": a witness whose only uncovered purpose is native passes the ledger. See `RealizableShapes.lean` §4 |
 
 SUMMARY: **6 of 13 negative uses survive untouched** (all the SPENDING-route
 ones, which never consult `scriptsNeeded`), **6 are downgraded to an explicit
@@ -576,7 +576,7 @@ measurement whose statement survives but whose interpretation is downgraded**.
 No POSITIVE result, no realizability inhabitant, and neither composed
 containment theorem depends on any of these — nothing in `WSC/Composition.lean`
 consumes a `*_under_coverage` theorem or `g6_class_is_empty`. What the downgrade
-costs is the strength of the JUSTIFICATION for retiring the pre-C2 shapes: it is
+costs is the strength of the JUSTIFICATION for retiring the pre-re-cut shapes: it is
 now "empty unless witnessed by a native timelock" rather than "empty". The
 re-cut shapes' realizability, which is what the campaign's results actually rest
 on, is a positive claim and is unaffected. -/
@@ -641,7 +641,7 @@ theorem t1_no_honest_step (hp : WSC.HonestParams) (hdep : WSC.Deployed hp)
 
 /-- SHAPE T1's withdrawal map is `WSC.p1ShapedWdrl`, which is `WSC.bwWdrl`, so
 the class satisfies the side condition wsc-poc PR #112 forced into
-`Composition.top_claim` (task N6).  `rfl` on the two leaves. -/
+`Composition.top_claim`.  `rfl` on the two leaves. -/
 theorem t1Shape_wdrlPair (hp : WSC.HonestParams) :
     Composition.WdrlPairShaped (t1Shape hp) := by
   rintro ctx ⟨plc, _, cs, tn, owner, inAda, qIn, ext, in2Ada, qIn2, outAda, qOut, dest,

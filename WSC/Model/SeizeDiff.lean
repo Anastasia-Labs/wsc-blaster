@@ -1,4 +1,4 @@
--- ⛔ THIS GATE IS GREEN AND THAT MEANS NOTHING. `seizeModel_faithful` was FALSE at main 2306678 and was RETRACTED at task R1. The 13/13 differential test below still passes, because NO GOLDEN EXERCISES THE BEHAVIOUR PR #112 CHANGED (every continuing pair in the suite carries equal lovelace). Read this file as the case study in why a green differential test over an uncovering suite is not evidence of fidelity — see WSC/Model/SeizeModelRefuted.lean.
+-- ⛔ THIS GATE IS GREEN AND THAT MEANS NOTHING. `seizeModel_faithful` was FALSE at main 2306678 and was RETRACTED. The 13/13 differential test below still passes, because NO GOLDEN EXERCISES THE BEHAVIOUR PR #112 CHANGED (every continuing pair in the suite carries equal lovelace). Read this file as the case study in why a green differential test over an uncovering suite is not evidence of fidelity — see WSC/Model/SeizeModelRefuted.lean.
 /-
 WSC/Model/SeizeDiff.lean — **THE FIDELITY GATE** for the source-model route.
 
@@ -292,7 +292,7 @@ theorem off_purpose_goldens_all_rejected :
 
 /-! ## HONEST SCOPE CAVEATS (do not delete)
 
-1. **CAVEAT DISCHARGED (task Z5): the two ACCEPTING seize goldens now satisfy
+1. **CAVEAT DISCHARGED: the two ACCEPTING seize goldens now satisfy
    `validRewardingContext`.**  This caveat used to read "the goldens do not
    satisfy `validRewardingContext`; every golden has `txInfoFee = 0` (a builder
    artefact)".  All three of that artefact's siblings have since been fixed

@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P4ShapedR.lean — **P4a and P4's `BurnOnly` arm, re-proved over
-the NODE-REALIZABLE SHAPE M1R** (task C2).
+the NODE-REALIZABLE SHAPE M1R**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS FOR
@@ -210,7 +210,7 @@ def P4_R_vacuity_probe : Prop :=
 
 /-! ## CONCRETE accepting witness OF EXACTLY SHAPE M1R — and its REALIZABILITY
 
-The acceptance criterion of task C2: a concrete context of the re-cut shape proved
+The acceptance criterion: a concrete context of the re-cut shape proved
 to satisfy `validScriptContext` AND the redeemer-coverage condition, plus the
 executable non-vacuity that the SMT verdicts cannot supply. -/
 
@@ -249,7 +249,7 @@ theorem isHaltB_sound (s : PlutusCore.UPLC.CekMachine.State) :
 theorem ctx_valid : validMintingContext ctx = true := by native_decide
 
 /-- **AND IT SATISFIES THE `MissingRedeemers` ROW CLAB IS MISSING.** This is the
-conjunct no witness in the pre-C2 library can satisfy: it is `false` for
+conjunct no witness in the pre-re-cut library can satisfy: it is `false` for
 `WSC.P4ShapedWitness.ctx` and for every other shaped witness. -/
 theorem ctx_covered : Realizability.redeemerCovered ctx = true := by native_decide
 

@@ -1,7 +1,7 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/RealizableLeaves.lean — **a `LeafSet` over a shape class that is
-NOT empty** (task C4, audit finding **F1**).
+NOT empty** (audit finding **F1**).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT THIS MODULE IS, AND WHAT CHANGED TO MAKE IT POSSIBLE
@@ -506,7 +506,7 @@ shape, and it is what makes §7 worth stating at all.
 
 `witnessParams` is a coherent honest deployment read off the witness's own leaves:
 base credential `PROGLOGIC`, global logic `GLOBAL`, seize logic `SEIZE`, directory
-policy `DIRCS`. `WSC.t1R_realizable` (task C1) independently certifies that the same
+policy `DIRCS`. `WSC.t1R_realizable` independently certifies that the same
 context satisfies `validRewardingContext`, satisfies **both** halves of Conway's
 `hasExactSetOfRedeemers` (`redeemersExactAllPlutus`), is redeemer-covered, and is ACCEPTED by
 the real compiled bytecode. -/
@@ -543,7 +543,7 @@ theorem realizable_inhabitant :
         WSC.P1RShapedWitness.ctxOk.scriptContextTxInfo = true :=
   ⟨t1RShape_witness, WSC.t1R_realizable.1, WSC.t1R_realizable.2.1⟩
 
-/-! ## §10 CLOSING `p2` (task E1) — and WHY IT NEEDS A REFINEMENT OF THE CLASS
+/-! ## §10 CLOSING `p2` — and WHY IT NEEDS A REFINEMENT OF THE CLASS
 
 **THE QUESTION E1 ASKS, AND THE ANSWER THIS MODULE MEASURED.** Is `p2`
 dischargeable VACUOUSLY-BUT-HONESTLY over `T1RShape`, because a SHAPE-T1R

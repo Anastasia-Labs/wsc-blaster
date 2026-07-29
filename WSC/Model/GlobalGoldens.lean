@@ -1,7 +1,7 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
 WSC/Model/GlobalGoldens.lean — DIFFERENTIAL TEST of `WSC/Model/GlobalModel.lean`
-against the real compiled `programmableLogicGlobal` bytecode (task Z4 step 2).
+against the real compiled `programmableLogicGlobal` bytecode.
 
 WHAT THIS ESTABLISHES.  The model of §11 of `WSC/Model/GlobalModel.lean` is a
 hand transcription; the only way to know the transcription is right is to run it
@@ -134,7 +134,7 @@ theorem model_matches_bytecode_containment_violation :
 /-- **AGGREGATE (4/4).**  The model's verdict equals the real bytecode's verdict
 on every global golden — 3 accepting and 1 rejecting.  This is the empirical
 evidence that WAS cited in the docstring of the `globalModel_faithful` axiom —
-and it was not enough.  **That axiom is FALSE and was RETRACTED at task R1**
+and it was not enough.  **That axiom is FALSE and was RETRACTED**
 (`WSC/Model/GlobalModelRefuted.lean`), and one of the two refutations runs
 through THIS suite: the model accepts `transfer-member-single-policy`, whose
 bytecode run costs K = 2,782 CEK steps, against the axiom's own 1,600-step

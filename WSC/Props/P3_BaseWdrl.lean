@@ -1,5 +1,5 @@
 /-
-WSC/Props/P3_BaseWdrl.lean — **P3, THE KEYSTONE, AT SHAPE B1W** (task N6).
+WSC/Props/P3_BaseWdrl.lean — **P3, THE KEYSTONE, AT SHAPE B1W**.
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS MODULE EXISTS — and it REVERSES part of task N3's regression report

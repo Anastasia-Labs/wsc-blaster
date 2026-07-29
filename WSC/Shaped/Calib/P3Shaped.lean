@@ -1,6 +1,6 @@
 /-
-WSC/Shaped/Calib/P3Shaped.lean — CALIBRATION (task Z2, rung 1),
-**RE-CUT BY TASK N3** against wsc-poc `main` @ 2306678 (PR #112).
+WSC/Shaped/Calib/P3Shaped.lean — CALIBRATION (rung 1),
+**RE-CUT** against wsc-poc `main` @ 2306678 (PR #112).
 
 ════════════════════════════════════════════════════════════════════════════
 THE CALIBRATION, RE-RUN — and the answer changed

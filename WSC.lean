@@ -6,14 +6,14 @@ import WSC.Imports
 -- prep only decodes on the CIP-153-capable PlutusCoreBlaster pinned by
 -- lakefile.lean — see `docs/METHOD.md` ADDENDUM E11 "Substrate pins".
 import WSC.Prep.Global
--- Second prep of the SAME global validator at CEK budget 1600 (task Y1): the
+-- Second prep of the SAME global validator at CEK budget 1600: the
 -- 600 prep above is provably VACUOUS (its own probe returns Valid), while 1600
 -- exceeds the cheapest accepting golden's K = 1554, so it is the budget P5 is
 -- stated against.  See WSC/Prep/Global1600.lean's header.
 import WSC.Prep.Global1600
 import WSC.Redeemer
 import WSC.Spec
--- ── task A1: the LEDGER SIDE, optimizer-free ────────────────────────────────
+-- ── the LEDGER SIDE, optimizer-free ─────────────────────────────────────────
 -- Four definitions, `XRun K params ctx = cekExecuteProgram <flat>.script
 -- (<Prep inputs fn> params ctx) K`.  A leaf module (depends only on WSC/Prep/*)
 -- so that BOTH WSC/Honest.lean and WSC/ShapeBridge.lean can name the same four
@@ -30,7 +30,7 @@ import WSC.Props.P3_Base
 -- it.  Also records, with its health warning, the prop↔run equivalence at this
 -- prep.
 import WSC.Props.P3_BaseRun
--- ── task N3: P3 after wsc-poc PR #112 ───────────────────────────────────────
+-- ── P3 after wsc-poc PR #112 ────────────────────────────────────────────────
 -- The post-#112 base validator reads an INDEX out of its redeemer instead of
 -- scanning the withdrawal map, and the UNSHAPED P3 goal no longer closes
 -- (measured `⚠️ Undetermined` at 600 s, 2400 s, at a redeemer-only shape and at
@@ -39,7 +39,7 @@ import WSC.Props.P3_BaseRun
 -- including class- and point-level realizability.  Read the header of
 -- WSC/Shaped/BaseShapedR.lean for the cut and what it costs.
 import WSC.Props.Shaped.P3ShapedR
--- ── task N6: P3 at SHAPE B1W, and the RESTORED composition keystone ─────────
+-- ── P3 at SHAPE B1W, and the RESTORED composition keystone ──────────────────
 -- SHAPES B1RG/B1RS freeze the whole `TxInfo`, so they are disjoint from the
 -- classes the composed results live over and cannot close branch C of
 -- `Composition.nonEscape_of_registered`.  SHAPE B1W freezes ONLY the withdrawal
@@ -77,7 +77,7 @@ import WSC.Props.P5_NonMember
 -- exists: shaped contexts (task V1/Z6, re-cut at N5/H2) put P1, P2, P5 and P6 at
 -- UPLC against the compiled production program.  Each model carried ONE
 -- faithfulness axiom bridging it to the bytecode; **BOTH AXIOMS ARE FALSE AND
--- BOTH WERE RETRACTED AT TASK R1**, together with every declaration that rested
+-- BOTH WERE RETRACTED**, together with every declaration that rested
 -- on them (`P1_bytecode`, `P1_bytecode_of_P1_model`, `P6_bytecode`,
 -- `P6_bytecode_of_P6_model`, `P2a_bytecode`, `P2b_bytecode`,
 -- `P2b_model_implies_bytecode`).  The refutations are machine-checked, in
@@ -107,7 +107,7 @@ import WSC.Props.P6_Member
 import WSC.Model.SeizeModel
 import WSC.Model.SeizeDiff
 import WSC.Props.P2_Seize
--- ── SHAPED-CONTEXT layer (task Z2) ──────────────────────────────────────────
+-- ── SHAPED-CONTEXT layer ────────────────────────────────────────────────────
 -- Read `docs/METHOD.md` §2 first.  These modules prove P4a, P4's BurnOnly arm
 -- and P5 against the SAME bytecode at the SAME budgets as the UPLC modules above,
 -- but over a fixed `Data` SKELETON with symbolic scalar leaves ("shaped
@@ -149,14 +149,14 @@ import WSC.Shaped.GlobalShapedP1Out
 import WSC.Shaped.GlobalShapedP1OutPrep
 import WSC.Props.Shaped.P1Shaped
 
--- COMPOSITION (task V4): the ledger-level objects, the per-transaction
+-- COMPOSITION: the ledger-level objects, the per-transaction
 -- Preservation theorem, and the lift to the top-level claim.  READ the
 -- "§9 DISCHARGE STATUS" block at the bottom of that file before citing it: the
 -- top theorem is a machine-checked REDUCTION of the claim to four named leaf
 -- obligations, none of which is fully discharged today.
 import WSC.Composition
 -- SHAPE S1 — the PRE-re-cut seize shape.  `WSC/Props/Shaped/P2Shaped.lean`, which
--- proved P2 over it at budget 3800 (task Z6), was DELETED by task N6: it is
+-- proved P2 over it at budget 3800, was DELETED: it is
 -- REFUTED at wsc-poc `main` @ 2306678 (PR #112) — `P2a_shaped_structure`
 -- `❌ Falsified` on the ada top-up #112 legalised, and its K measurement
 -- `native_decide`-false because the seize step counts moved.  It is superseded by
@@ -167,7 +167,7 @@ import WSC.Composition
 import WSC.Shaped.SeizeShaped
 import WSC.Shaped.S1Witnesses
 import WSC.Shaped.Probe.S1K
--- ── task V3: the remaining P4 arms, the four-way disjunction, and P6 ─────────
+-- ── the remaining P4 arms, the four-way disjunction, and P6 ─────────────────
 -- SHAPE L1 (Local), DT1 (DelegateTransfer), DS1 (DelegateSeize) complete the
 -- arm-by-arm coverage of P4's four-way custody disjunction at UPLC; SHAPE G6
 -- (Member) adds P6.  The headline is P4-Local: the issuance policy's OWN
@@ -190,7 +190,7 @@ import WSC.Props.Shaped.P6Shaped
 -- tasks defined the same two ground-truth quantities independently; the bridge is
 -- two `rfl`-style inductions and adds no trust).
 import WSC.Props.Shaped.P6Bridge
--- ── task A1: every non-vacuity obligation of WSC/Honest.lean, DISCHARGED ─────
+-- ── every non-vacuity obligation of WSC/Honest.lean, DISCHARGED ─────────────
 -- Five theorems: MintingNonVacuous@2500, GlobalNonVacuous@{1600,3300,4400},
 -- SeizeNonVacuous@3800, each `native_decide` on the real CEK from a named shaped
 -- witness, each with NO `sorryAx` and NO project axiom.  Closes audit F7 (which
@@ -199,7 +199,7 @@ import WSC.Props.Shaped.P6Bridge
 -- cannot import the witnesses (they import it) — the P6Bridge precedent.
 -- With Composition's `baseNonVacuous`/`mintingNonVacuous` the set is complete.
 import WSC.Props.Shaped.NonVacuity
--- ── the SHAPE BRIDGE (task U1), added to the default target by the U3 audit ──
+-- ── the SHAPE BRIDGE, added to the default target by the U3 audit ───────────
 -- `isSuccessful (appliedXShaped.prop args) ↔ isSuccessful (appliedX.prop (shapedCtx
 -- args))` for all 16 shaped preps, plus the kernel-checked `exec`-level form
 -- (`XRun K`, no optimizer, `rfl`).  It was NOT in this root module when U1 landed
@@ -208,12 +208,12 @@ import WSC.Props.Shaped.NonVacuity
 -- here rather than left to a separate invocation.  READ §5 of `docs/METHOD.md` §4
 -- before quoting Tier B rows: they are stated against `Runs.XRun K`, and the
 -- residual `PropExecFaithful` is NOT discharged.
--- TASK A1: the §RUN definitions moved from this module to WSC/Runs.lean and the
+-- The §RUN definitions moved from this module to WSC/Runs.lean and the
 -- `LR_BUDGET_*` axioms now name them, so the 16 kernel-checked `exec_*` `rfl`s are
 -- the connective between a shaped theorem and the ledger side.  The 25 verdicts
 -- here are unchanged in statement and were re-run.
 import WSC.ShapeBridge
--- ── task A2: SHAPE REALIZABILITY — why audit F1 cannot be closed by a shaped
+-- ── SHAPE REALIZABILITY — why audit F1 cannot be closed by a shaped
 -- `Shape` instantiation.  Every shaped context in this library bakes a one-entry
 -- redeemer map (two for DS1) while baking two SCRIPT-credential withdrawals, and
 -- the Conway `MissingRedeemers` rule needs one entry per script witness.  For
@@ -225,7 +225,7 @@ import WSC.ShapeBridge
 -- quoting any composition result over a shape.  The NON-vacuous `LeafSet` is
 -- `WSC/Composition.lean` §11 (`containedLeaves`).
 import WSC.Props.Shaped.ShapeRealizability
--- ── task C1: THE NODE-REALIZABLE RE-CUT OF THE GLOBAL VALIDATOR'S SHAPES, and
+-- ── THE NODE-REALIZABLE RE-CUT OF THE GLOBAL VALIDATOR'S SHAPES, and
 -- P1/P5/P6 re-proved over them.  The A2 finding above says the shaped classes are
 -- EMPTY as classes of ledger transactions; these modules fix that for the global
 -- (transfer) validator by giving each shape a redeemer map that COVERS every
@@ -250,7 +250,7 @@ import WSC.Props.Shaped.P5ShapedR
 import WSC.Props.Shaped.P6ShapedR
 import WSC.Props.Shaped.GlobalRealizability
 import WSC.Props.Shaped.ShapeRealizability
--- ── task H2: the RE-CUTS that reach the OTHER containment dispatch paths ─────
+-- ── the RE-CUTS that reach the OTHER containment dispatch paths ─────────────
 -- SHAPES T1R/T2R/T6R/T7R/T8R above all carry a SINGLE-asset expected value, so
 -- every one takes containment PATH A (the single-asset accumulate-scan).
 -- `docs/METHOD.md` Tier 3.1 asks for all three dispatch paths.  SHAPE T3R (two
@@ -268,8 +268,8 @@ import WSC.Props.Shaped.ShapeRealizability
 import WSC.Shaped.GlobalShapedP1BC
 import WSC.Shaped.GlobalShapedP1BCPrep
 import WSC.Props.Shaped.P1ShapedBC
--- ── task C2: NODE-REALIZABLE RE-CUTS of the MINTING and SEIZE shapes ─────────
--- Audit F2 / WSC/Props/Shaped/ShapeRealizability.lean proved every pre-C2 shape
+-- ── NODE-REALIZABLE RE-CUTS of the MINTING and SEIZE shapes ─────────────────
+-- Audit F2 / WSC/Props/Shaped/ShapeRealizability.lean proved every pre-re-cut shape
 -- EMPTY as a class of ledger transactions: the redeemer map is too small to
 -- witness the script witnesses the same shape bakes (Conway `MissingRedeemers`).
 -- These modules re-cut the ISSUANCE policy's four arm shapes (M1R, M2R, L1R,
@@ -285,7 +285,7 @@ import WSC.Props.Shaped.P1ShapedBC
 -- DEFINITION, not an axiom; C3 owns the CLAB-side row).
 -- READ WSC/Props/Shaped/RealizableShapes.lean FIRST: it holds the before/after
 -- table, the per-shape realizability theorems that are C2's acceptance criterion,
--- the machine-checked `redeemerCovered = false → true` flip for every pre-C2
+-- the machine-checked `redeemerCovered = false → true` flip for every pre-re-cut
 -- witness, the axiom census, and the one shape NOT re-cut (L2).
 --
 -- STAGE 11 / TASK G1 UPDATE: L2 **is** now re-cut. `WSC.Shaped.MintingLocalShapedRIdx`

@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
+-- ⚠️ SUPERSEDED BYTECODE. This module targets a wsc-poc revision PREDATING main @ 2306678 (PR #112). Its measurements are kept as a record; do NOT quote them as statements about the current production validators. See `docs/RESULTS.md` §7.
 /-
-PROBE (task U1) — COST probe, NOT expected to complete: an UNSHAPED `#prep_uplc` of
+PROBE — COST probe, NOT expected to complete: an UNSHAPED `#prep_uplc` of
 `programmableLogicGlobal` at budget 3300 (what a Tier-A bridge for SHAPE G6 would
 need).  MEASURED: no completion in 10 min; a second run still unfinished at >75 min (killed).
 Compare 39 s at budget 1600.  See `docs/METHOD.md` §4

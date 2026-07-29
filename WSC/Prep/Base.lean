@@ -3,7 +3,7 @@ WSC/Prep/Base.lean — import + prep of the programmableLogicBase validator.
 Split into its own module so the (expensive) `#prep_uplc` elaboration is
 cached per-validator. Provenance: WSC/flats/PROVENANCE.md.
 
-RE-BASED ON wsc-poc `main` @ 2306678 (PR #112) by task N3.  The flat is the
+RE-BASED ON wsc-poc `main` @ 2306678 (PR #112).  The flat is the
 POST-#112 one (`sha256 a9e7364b519a…`, 192 hex chars); the pre-#112 flat
 (`1881821b7a2c…`, 260 hex chars) is gone from `main`.  What changed on the
 validator side, and what it means for this prep, is in the parameter-evidence

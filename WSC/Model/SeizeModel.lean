@@ -1,4 +1,4 @@
--- ⛔ AXIOM RETRACTED (task R1). `seizeModel_faithful` was FALSE at main 2306678 and has been DELETED — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. This file is now a PRE-#112 SOURCE-MODEL ARTEFACT with NO bridge to the bytecode: nothing in it is a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
+-- ⛔ AXIOM RETRACTED. `seizeModel_faithful` was FALSE at main 2306678 and has been DELETED — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. This file is now a PRE-#112 SOURCE-MODEL ARTEFACT with NO bridge to the bytecode: nothing in it is a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
 /-
 WSC/Model/SeizeModel.lean — the SOURCE MODEL of `mkProgrammableSeize`
 (`docs/METHOD.md`'s pre-planned **B3** route, §"Justification for hybrid").
@@ -16,7 +16,7 @@ only route to a NON-VACUOUS P2 **at the time this file was written** was to mode
 the validator at SOURCE level and carry ONE explicit compilation-fidelity bridge
 (`seizeModel_faithful`).  **Both halves of that premise have since failed**:
 shaped contexts made P2 reachable at UPLC (`WSC/Props/Shaped/P2ShapedR.lean`),
-and the bridge turned out to be FALSE and was retracted at task R1 — see the
+and the bridge turned out to be FALSE and was retracted — see the
 retraction block at the bottom of this file.
 
 WHAT IS MODELLED.  `mkProgrammableSeize`, transcribed clause-by-clause from
@@ -745,7 +745,7 @@ budget-bounded (contrast ADDENDUM E1 and every other row of `docs/RESULTS.md`). 
 def seizeAcceptsUnbounded (protocolParamsCS : CurrencySymbol) (ctx : ScriptContext) : Prop :=
   ∃ n, isSuccessful (seizeExecAt n protocolParamsCS ctx)
 
-/-! ## THE FIDELITY BRIDGE — **RETRACTED at task R1** (2026-07-28)
+/-! ## THE FIDELITY BRIDGE — **RETRACTED** (2026-07-28)
 
 An axiom stood here:
 

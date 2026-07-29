@@ -1,6 +1,6 @@
 /-
 WSC/Model/GlobalModelRefuted.lean — **THE RETRACTION CERTIFICATE for
-`WSC.Model.globalModel_faithful`** (task R1, wsc-poc main `2306678`, PR #112).
+`WSC.Model.globalModel_faithful`** (wsc-poc main `2306678`, PR #112).
 
 WHAT THIS MODULE IS.  Until task R1 `WSC/Props/P1_Transfer.lean` carried an
 axiom

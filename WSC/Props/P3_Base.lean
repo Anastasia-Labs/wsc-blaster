@@ -1,6 +1,6 @@
 /-
 WSC/Props/P3_Base.lean — P3, the KEYSTONE property (arch §3-P3, unit U1),
-**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112) BY TASK N3**.
+**RE-BASED ON wsc-poc `main` @ 2306678 (PR #112)**.
 
 Plain English, unchanged in meaning: you cannot spend a mini-ledger UTxO unless
 the global (transfer) or seize validator runs in the same transaction — which
@@ -262,7 +262,7 @@ theorem ctxS_post :
 /-- **K = 194, PINNED TWO-SIDED, both arms.** Halts at 194, budget-errors at
 193, stable at 10× (1940). Pre-#112 the same bootstrap cost **208**; the
 regenerated golden `base-spend-transfer-tx` also moved 208 → 194
-(`WSC/goldens/K-MEASUREMENTS.md` §3, task N2), so the two agree to the step. -/
+(`WSC/goldens/K-MEASUREMENTS.md` §3), so the two agree to the step. -/
 theorem K_two_sided :
     isHaltB (runG 194) = true ∧ isHaltB (runG 193) = false ∧ isHaltB (runG 1940) = true
   ∧ isHaltB (runS 194) = true ∧ isHaltB (runS 193) = false ∧ isHaltB (runS 1940) = true := by

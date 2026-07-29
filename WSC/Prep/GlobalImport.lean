@@ -4,7 +4,7 @@ WSC/Prep/GlobalImport.lean — the DECODE-ONLY module for the production
 (PR #112).
 
 ════════════════════════════════════════════════════════════════════════════
-WHY THIS MODULE EXISTS (task N4, 2026-07-28) — it unblocks defect D8
+WHY THIS MODULE EXISTS (2026-07-28) — it unblocks defect D8
 ════════════════════════════════════════════════════════════════════════════
 Before this split, `WSC/Prep/Global1600.lean` did TWO things in one module:
 
@@ -30,7 +30,7 @@ so nothing that previously depended on the unshaped prep now silently depends on
 less. The unshaped prep and the theorems stated against it remain BLOCKED and are
 reported as such.
 
-DECODE GATE (re-run at 2306678, task N4). The `#import_uplc` below reports
+DECODE GATE (re-run at 2306678). The `#import_uplc` below reports
 `Successfully decoded double CBOR hex`. The PR #112 global flat is a DIFFERENT
 program from the one the pre-#112 results were proved against — sha256 of the
 exported cborHex moved `ddd6f7df4278…` → `eed62d595f56…`, 6880 → 5624 bytes
@@ -60,7 +60,7 @@ open PlutusCore.UPLC.Term (Term)
 #import_uplc programmableLogicGlobal1600 PlutusV3 double_cbor_hex "WSC/flats/programmableLogicGlobal.flat"
 
 /-- Parameter evidence for `programmableLogicGlobal` — 1 parameter, then ctx
-**Line citations re-read at wsc-poc main @ 2306678 (task N4)** — they moved with
+**Line citations re-read at wsc-poc main @ 2306678** — they moved with
 PR #112 and the pre-#112 numbers no longer resolve.
 
 1. `protocolParamsCS : PAsData PCurrencySymbol` — protocol-params NFT policy id.

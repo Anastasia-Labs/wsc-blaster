@@ -1,7 +1,7 @@
 /-
 WSC/Props/Shaped/P4Shaped.lean — **P4a AND the BurnOnly arm of P4, PROVED at
 UPLC level against the real compiled issuance bytecode, over SHAPE M1**
-(task Z2 rung 2/3).
+(rung 2/3).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED, AND WHY IT MATTERS

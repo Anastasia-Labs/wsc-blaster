@@ -1,6 +1,6 @@
 /-
 WSC/Props/Shaped/P4LocalShaped.lean — **P4's `Local` custody arm, PROVED at UPLC
-level against the real compiled issuance bytecode, over SHAPE L1** (task V3).
+level against the real compiled issuance bytecode, over SHAPE L1**.
 
 ════════════════════════════════════════════════════════════════════════════
 PLAIN ENGLISH — what is now a theorem about the real bytecode
@@ -409,7 +409,7 @@ index-independent, the registration property is not.
 Read this theorem as a MEASUREMENT, never as a custody guarantee:
 
 * **Its class is empty.** SHAPE L2 (`WSC/Shaped/MintingLocalShapedIdx.lean`) is a
-  pre-C2 shape whose redeemer map does not cover the script witnesses the same
+  pre-re-cut shape whose redeemer map does not cover the script witnesses the same
   shape bakes, so by Conway UTXOW's `MissingRedeemers` no ledger transaction is a
   member — `WSC/Props/Shaped/ShapeRealizability.lean` proves it, and
   `WSC/Props/Shaped/RealizableShapes.lean` §1 records the coverage bit as `false`
