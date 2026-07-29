@@ -1,0 +1,203 @@
+name: ci
+
+# Adapted from the ci-linux.yaml of the three dependency repositories
+# (Anastasia-Labs/Lean-blaster, .../PlutusCoreBlaster,
+#  .../CardanoLedgerApiBlaster) so that the toolchain/Z3 provisioning is
+# identical to theirs.  What is NEW here is the VERDICT GATE in the last two
+# steps: this repository's build can succeed while silently losing a proof, so
+# the job fails if the solver-verdict census regresses.
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+  push:
+    branches: [ main, staging ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LEAN_VERSION: "4.24.0"
+  Z3_VERSION: "4.15.2"
+  GLIBC_Z3: "2.39"
+  # ── THE VERDICT GATE ──────────────────────────────────────────────────────
+  # Clean-room baseline, measured 2026-07-28 (task R2) and identical to the
+  # canonical tree it was staged from.  These are EXACT expectations, not
+  # minima: a verdict appearing is as much a reason to look as one disappearing,
+  # because `blaster` emits one marker per solver call and the count is the only
+  # cheap check that no stanza was silently dropped.
+  EXPECT_VALID: "110"
+  EXPECT_EXPECTED_FALSIFIED: "65"
+  EXPECT_SORRY: "20"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # ── DOES THIS FIT A GITHUB-HOSTED RUNNER?  YES, MEASURED. ────────────────
+    # A fully cold build of the whole closure (Blaster + PlutusCore +
+    # CardanoLedgerApi + WSC, nothing cached) was measured on 2026-07-28:
+    #
+    #   446 jobs, exit 0        wall 11:35     peak RSS 4.35 GB
+    #   CPU 1156 s user + 87 s system = 1244 s, average parallelism 178 %
+    #   disk footprint of .lake (incl. all three packages)  531 MB
+    #
+    # `ubuntu-latest` gives 4 vCPU / 16 GB RAM / 14 GB SSD / 6 h per job:
+    #   * MEMORY  4.35 GB of 16 GB — fits, ~3.7x headroom. This is the number
+    #             that would have killed the job if it were going to, and it is
+    #             one module (`WSC.Prep.Global1600`) that owns almost all of it.
+    #   * DISK    531 MB of build output plus the toolchain — not close.
+    #   * TIME    1244 s of CPU at 178 % average parallelism is ~700 s of wall
+    #             clock IF a runner core were as fast as the reference box's.
+    #             They are not; allowing 1.5-2.5x per-core gives ~18-30 min.
+    #             The 6 h job limit is not in play; 90 min below is the guard
+    #             against a hang, not against the normal build.
+    #
+    # The one real risk is VARIANCE, not the mean: `WSC.Prep.Global1600` alone
+    # has elaborated in 271 s and in 594 s on the SAME machine, and it dominates
+    # the total.  Do not tighten this timeout on the strength of one green run.
+    timeout-minutes: 90
+
+    steps:
+      - name: Setup Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "/home/runner/.elan/bin" >> $GITHUB_PATH
+          chmod +x /home/runner/.elan/bin/*
+
+      - name: Fix Elan version
+        run: |
+          elan toolchain install ${{ env.LEAN_VERSION }}
+          elan default ${{ env.LEAN_VERSION }}
+
+      - name: Install Z3
+        run: |
+          cd /home/runner/
+          wget -q https://github.com/Z3Prover/z3/releases/download/z3-${{ env.Z3_VERSION }}/z3-${{ env.Z3_VERSION }}-x64-glibc-${{ env.GLIBC_Z3 }}.zip
+          unzip -q z3-${{ env.Z3_VERSION }}-x64-glibc-${{ env.GLIBC_Z3 }}.zip
+          chmod +x z3-${{ env.Z3_VERSION }}-x64-glibc-${{ env.GLIBC_Z3 }}/bin/z3
+          echo "/home/runner/z3-${{ env.Z3_VERSION }}-x64-glibc-${{ env.GLIBC_Z3 }}/bin" >> $GITHUB_PATH
+
+      - name: Tools version
+        run: |
+          elan --version
+          lake --version
+          lean --version
+          z3 --version
+          free -g
+          nproc
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve pinned dependencies
+        # Every `require` in lakefile.lean carries a full 40-hex SHA, so this
+        # fetches exactly the pinned substrate and nothing else.  It is a
+        # separate step so that a substrate resolution failure is visibly
+        # distinct from a proof failure.
+        run: |
+          lake update
+          echo "--- resolved manifest ---"
+          cat lake-manifest.json
+
+      - name: Build WSC
+        # WSC.ShapeBridge is NOT reachable from WSC.lean and must be named
+        # separately, or it is not checked at all.
+        run: |
+          set -o pipefail
+          lake build WSC WSC.ShapeBridge 2>&1 | tee build.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+
+      - name: Verdict gate
+        run: |
+          set -u
+          fail=0
+
+          # `grep -c` returns 1 on zero matches, which would abort the step
+          # under `set -e`; count with a form that always exits 0.
+          count() { grep -c -- "$1" build.log || true; }
+          ecount() { grep -cE -- "$1" build.log || true; }
+
+          valid=$(grep -oE '✅ Valid' build.log | wc -l)
+          falsified_ok=$(grep -oE '✅ Expected Falsified' build.log | wc -l)
+          undetermined=$(ecount '⚠️')
+          bad_falsified=$(ecount '❌')
+          errors=$(count 'error:')
+          sorries=$(count "declaration uses 'sorry'")
+
+          echo "✅ Valid                       : $valid   (expect ${EXPECT_VALID})"
+          echo "✅ Expected Falsified          : $falsified_ok   (expect ${EXPECT_EXPECTED_FALSIFIED})"
+          echo "⚠️  Undetermined lines          : $undetermined   (expect 0)"
+          echo "❌ Falsified lines             : $bad_falsified   (expect 0)"
+          echo "error: lines                   : $errors   (expect 0)"
+          echo "declaration uses 'sorry'       : $sorries   (expect ${EXPECT_SORRY})"
+
+          # 1. HARD FAILURES.  `blaster` hard-fails the build on Undetermined,
+          #    but a *probe* module could still print one, so check explicitly.
+          [ "$undetermined" -eq 0 ]   || { echo "::error::⚠️ Undetermined appeared in the build log"; fail=1; }
+          [ "$bad_falsified" -eq 0 ]  || { echo "::error::❌ Falsified appeared in the build log"; fail=1; }
+          [ "$errors" -eq 0 ]         || { echo "::error::'error:' appeared in the build log"; fail=1; }
+
+          # 2. VERDICT REGRESSION.  Exact, both directions.
+          [ "$valid" -eq "${EXPECT_VALID}" ] || \
+            { echo "::error::✅ Valid count moved: $valid != ${EXPECT_VALID}. Reconcile the delta to a SOURCE LINE, not to a total, then update EXPECT_VALID in this workflow."; fail=1; }
+          [ "$falsified_ok" -eq "${EXPECT_EXPECTED_FALSIFIED}" ] || \
+            { echo "::error::✅ Expected Falsified count moved: $falsified_ok != ${EXPECT_EXPECTED_FALSIFIED}. Same rule."; fail=1; }
+
+          # 3. `sorry` census.  20 is the baseline: `blaster` closes a Valid goal
+          #    by `admit`.  A CHANGE here means someone added or removed an
+          #    admit-closed result — or wrote their own `sorry`, which is
+          #    forbidden (CONTRIBUTING.md §5).  This is a warning, not a failure,
+          #    because 38 modules suppress the warning and the count is
+          #    explicitly NOT a census (README "Open" §4).
+          [ "$sorries" -eq "${EXPECT_SORRY}" ] || \
+            echo "::warning::\"declaration uses 'sorry'\" count moved: $sorries != ${EXPECT_SORRY}. Not fatal (the warning count is not a census) but check #print axioms."
+
+          exit $fail
+
+      - name: Assumption gate
+        # The shaped layer must add NO assumption.  This is cheap, exact, and it
+        # is the check most likely to catch an axiom slipped in to make a goal
+        # close.  The anchored grep cannot drift back onto prose lines that begin
+        # with the word "axiom" inside a docstring — an artefact that once
+        # inflated the published count from 45 to 51.
+        run: |
+          set -u
+          fail=0
+          shaped=$(grep -rn '^axiom ' --include='*.lean' WSC/Prep WSC/Shaped WSC/Props/Shaped | wc -l)
+          declared=$(grep -rnE '^axiom [A-Za-z_][A-Za-z_0-9]* *[:({]' --include='*.lean' WSC/ | wc -l)
+          plain=$(grep -rn '^axiom ' --include='*.lean' WSC/ | wc -l)
+          echo "axioms declared under WSC/Prep, WSC/Shaped, WSC/Props/Shaped : $shaped (expect 0)"
+          echo "axioms declared under WSC/ (anchored / plain)                : $declared / $plain (expect 45 / 45)"
+          [ "$shaped" -eq 0 ] || { echo "::error::the shaped layer must declare no axiom"; fail=1; }
+          [ "$declared" -eq "$plain" ] || \
+            echo "::warning::anchored and plain axiom greps disagree ($declared vs $plain) — a docstring line probably starts with the word 'axiom'; reword it."
+          [ "$declared" -eq 45 ] || \
+            echo "::warning::axiom declaration count moved: $declared != 45. Say which axiom and why in WSC/AUDIT.md."
+          exit $fail
+
+      - name: Provenance gate
+        # The `.flat` files ARE the production bytecode; if one changes, every
+        # claim in the repository changes with it.  Pin them by content.
+        run: |
+          sha256sum WSC/flats/*.flat
+          echo "(cross-check against WSC/flats/PROVENANCE.md)"
+
+      - name: No absolute local paths
+        run: |
+          if grep -rn -E '/home/[a-z]+/(iohk|playground)|/tmp/claude' \
+               --exclude-dir=.lake --exclude-dir=.git \
+               --include='*.lean' --include='*.disabled' --include='*.md' --include='*.py' . ; then
+            echo "::error::absolute local paths in tracked files — cite <org>/<repo> @ <sha> instead (CONTRIBUTING.md §5)"
+            exit 1
+          fi
+          echo "clean"

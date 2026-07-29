@@ -1,0 +1,22 @@
+# Mac OS
+**/.DS_Store
+
+# Lake
+.venv/
+.lake/
+
+# Logs
+build.log
+*.build.log
+
+# vscode
+/.vscode/
+*.orig
+
+# Lake writes this on the first `lake build`.  It is deliberately NOT tracked:
+# every `require` in `lakefile.lean` already carries a FULL 40-hex commit SHA, so
+# the dependency closure is pinned by the lakefile itself and a tracked manifest
+# would only add a second place to drift.  If you prefer a checked-in lock file,
+# run `lake update` once, inspect that the three `rev` fields equal the SHAs in
+# `lakefile.lean`, and commit it.
+/lake-manifest.json
