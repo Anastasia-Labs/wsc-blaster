@@ -40,7 +40,7 @@ field of `LeafSet` (§6) with the library theorem, in §9.
    still quotes only `K_base` / `K_mint` / `K_global`**: consuming the new
    constants means widening the transaction class, which strengthens `top_claim`'s
    statement and hardens its open `LeafSet` obligations — a change to the
-   composition's core, not a restatement, and deliberately outside A1's scope.
+   composition's core, not a restatement, and deliberately out of scope here.
    The seize route is still bridged by `LR_SEIZE_HALTS` (§4), not by
    `LR_BUDGET_seize`, for the same reason.
 2. **SHAPE RESTRICTIONS.** Every transaction in the class also carries
@@ -97,7 +97,7 @@ import WSC.Props.P3_Base
 import WSC.Props.P3_BaseRun
 -- The RUN-form keystone AT SHAPE B1W.  After wsc-poc PR #112 the base
 -- validator reads an index out of its redeemer and `pdropList`s into the
--- withdrawal map, so the UNSHAPED P3 no longer closes.  N3's re-proof
+-- withdrawal map, so the UNSHAPED P3 no longer closes.  The post-#112 re-proof
 -- is over SHAPES B1RG/B1RS, which freeze the WHOLE `TxInfo` and are therefore
 -- DISJOINT from the classes this file's leaves are discharged over.  SHAPE B1W
 -- freezes only `txInfoWdrl` (a two-entry script map — exactly what SHAPES T1R
@@ -1258,7 +1258,7 @@ witness that discharges it:
   equality, `PlutusCore/UPLC/PreProcess.lean:43-46`)". That was right while
   `WSC.MintingNonVacuous` named `appliedMinting900.prop`: an `exec` witness would
   then have been about a DIFFERENT term than the statement, which is audit F8's
-  `prop`-vs-`exec` gap. After A1 the predicate names `Runs.mintingRun K`, so the
+  `prop`-vs-`exec` gap. In the run form the predicate names `Runs.mintingRun K`, so the
   `exec` route is not the weaker one — it is the ONLY one that is about the term in
   the statement, and it is `native_decide` rather than `admit`. Net effect on the
   trust base: one `sorryAx` removed, `Lean.ofReduceBool`/`Lean.trustCompiler`
@@ -1271,7 +1271,7 @@ at 600 and ACCEPTS it at 800 and 900 (`P4Witness.exec_rejects_at_600`,
 (`WSC.P4Golden`).
 
 MEASURED COST: the `blaster` call this used to make cost 0.6 s; the
-A1 form costs nothing beyond the `native_decide` that `P4Witness` already ran. -/
+run form costs nothing beyond the `native_decide` that `P4Witness` already ran. -/
 theorem mintingNonVacuous : WSC.MintingNonVacuous WSC.K_mint :=
   ⟨WSC.P4Witness.protocolParamsCS, WSC.P4Witness.mintingLogicHash, WSC.P4Witness.ctx,
    WSC.P4Witness.ctx_valid, WSC.P4Witness.exec_accepts_at_900⟩
@@ -1991,7 +1991,7 @@ instantiation §9.2 asked for, minus the two non-vocabulary obligations that are
 now named as `ShapedGlobalContainment.contain`'s reason for existing.
 
 Note what this theorem does with the exemption premise, which is item 3 of task
-U2: the field's `¬ WSC.coveringIn` premise is converted into the leaves' raw
+The field's `¬ WSC.coveringIn` premise is converted into the leaves' raw
 `coveringRaw … = false` by §7.1's `coveringIn_of_coveringRaw`, i.e. through
 `WSC.TS3` — so no leaf has to carry a raw covering hypothesis into the
 composition, and no new directory assumption enters. -/
@@ -2140,7 +2140,7 @@ deliberately NOT raised (§5); (c) the SHAPE BRIDGE.
 
 **`LeafSet.p2`.** `WSC/Props/Shaped/P2Shaped.lean` proves BOTH conjuncts over
 SHAPE S1 at budget 3800 (witnesses K = 3004 / 3328). Missing: (a) **CHANGED BY TASK
-A1** — the seize budget bridge now EXISTS (`WSC.LR_BUDGET_seize` restated over
+the seize budget bridge now EXISTS** (`WSC.LR_BUDGET_seize` restated over
 `Runs.seizeRun K`, `WSC.K_seize = 3800` published, non-vacuity PROVED by
 `WSC.NonVacuity.seizeNonVacuous_at_3800`), where before it named the budget-600 prep
 and there was deliberately no `K_seize`. It is still not USED: `WithinBudget` has no
@@ -2778,7 +2778,7 @@ Three consequences:
   every budget. What a shaped leaf still owes is the SHAPE BRIDGE of §9.4 —
   `ShapeBridge.bridge_{G1,GIdx,GNIdx,G6,T1,T2,T6,T7}`, `blaster`-verified, Tier B,
   carrying `docs/METHOD.md` §4's health warning — plus shape COVERAGE,
-  which nothing in this library supplies. Neither is closed by A1.
+  which nothing in this library supplies. Neither is closed by the restatement.
 
 **§9.5c `LR_BALANCE_SLOT` — DERIVED, axiom retained pending two residues.**
 `LR_BALANCE_SLOT_of_valueAlgebra` (§4) proves the axiom's exact statement from

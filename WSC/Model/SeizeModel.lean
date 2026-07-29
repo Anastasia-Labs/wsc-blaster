@@ -25,7 +25,7 @@ WHAT IS MODELLED.  `mkProgrammableSeize`, transcribed clause-by-clause from
 (read 2026-07-25; **line numbers below were read off that file**, not copied
 from older docs.  The bytecode this library is verified against is the LATER
 `2306678`, so these pre-#112 line numbers do NOT apply to it — that staleness is
-the subject of the R1 retraction block at the bottom of this file).
+the subject of the retraction block at the bottom of this file).
 The entry point is `:1290-1331`; the mini-ledger walk is
 `processThirdPartyTransfer` `:1492-1545` with its per-pair helper
 `pcheckCorrespondingThirdPartyTransferInputsAndOutputs` `:1429-1475`; the value

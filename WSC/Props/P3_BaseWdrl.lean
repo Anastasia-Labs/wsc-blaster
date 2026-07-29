@@ -20,17 +20,17 @@ at B1R, branch C of `Composition.nonEscape_of_registered` — *exit: a mini-ledg
 UTxO is spent* — cannot be closed for either composed class, and both composed
 results die.
 
-N3 localised the blocker correctly ("it is the symbolic withdrawal LIST under
+That report localised the blocker correctly ("it is the symbolic withdrawal LIST under
 `pdropList <symbolic index>`") but tested only two points: redeemer-only (fails)
 and redeemer + withdrawal map (closes in < 2 s).  **The intermediate point was
 never measured.**  It is measured here, and it closes:
 
 | cut | redeemer | rest of `TxInfo` | params | verdict | wall |
 |---|---|---|---|---|---|
-| unshaped (N3) | symbolic | symbolic | symbolic | `⚠️ Undetermined` | 602 s / 2404 s |
-| redeemer-only (N3) | `Constr 0 [I red]` | symbolic | symbolic | `⚠️ Undetermined` | 903 s |
+| unshaped | symbolic | symbolic | symbolic | `⚠️ Undetermined` | 602 s / 2404 s |
+| redeemer-only | `Constr 0 [I red]` | symbolic | symbolic | `⚠️ Undetermined` | 903 s |
 | **B1W (this module)** | **symbolic `Data`** | **symbolic** | **symbolic `Credential`** | **✅ Valid** | **≈ 4 s** |
-| B1RG/B1RS (N3) | `Constr t [I red]` | frozen | `ScriptCredential` | ✅ Valid | ≈ 2 s |
+| B1RG/B1RS | `Constr t [I red]` | frozen | `ScriptCredential` | ✅ Valid | ≈ 2 s |
 
 SHAPE **B1W** freezes exactly ONE thing: `txInfoWdrl` is a two-entry list at two
 script credentials.  Both script hashes, both amounts, the redeemer (a free

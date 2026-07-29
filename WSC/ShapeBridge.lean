@@ -111,7 +111,7 @@ INDEPENDENT statement about the optimizer: Tier A's right-hand side went through
 Tier B's verdict cannot witness optimizer faithfulness.  The `PropExecFaithful`
 residual is therefore UNCHANGED in substance and UNCHANGED in scope for the
 shaped layer: every shaped P-theorem is still stated on `appliedXShaped.prop`.
-Where A1 does remove it is the base/keystone path — `WSC/Props/P3_BaseRun.lean`
+Where the run form does remove it is the base/keystone path — `WSC/Props/P3_BaseRun.lean`
 proves P3 with its accept hypothesis on `Runs.baseRun K_base`, so
 `Composition.p3_lifted` no longer mentions `.prop` at all.  That module also
 MEASURES that the same restatement is feasible for the P-theorems generally
@@ -1432,7 +1432,7 @@ with zero failing conjuncts — it closes in **< 1 s**.
 
 Trust status: identical to `BaseNonVacuous` / `mintingNonVacuous` (a `blaster`
 verdict on a fully concrete goal, `sorryAx` via `admit`).  Strictly stronger than
-the `exec`-only evidence U2 had, because it is about the `prop` term itself. -/
+the `exec`-only evidence the earlier form had, because it is about the `prop` term itself. -/
 
 namespace G1NonVacuity
 

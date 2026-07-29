@@ -919,7 +919,7 @@ This was audit finding **F3**'s repair
    `rfl`, not a solver verdict.** `WSC/ShapeBridge.lean`'s sixteen `exec_<SHAPE>`
    theorems are `appliedXShaped.exec <leaves> = Runs.XRun K <params> (σ <leaves>)`
    — `rfl`, `[propext, Classical.choice, Quot.sound]`, **no `sorryAx`**, and they
-   hold at EVERY budget. Before A1 the right-hand side of `LR_BUDGET_*` was a term
+   hold at EVERY budget. Before it the right-hand side of `LR_BUDGET_*` was a term
    no `rfl` could reach.
 2. **`GlobalPreppedAt` is DELETED.** It was the meta-level side condition "the
    term you handed me really is the prep of the right flat at budget `K`", and it
@@ -931,7 +931,7 @@ This was audit finding **F3**'s repair
    things at** — 2500 (P4's custody arms), 3300 (P6), 3800 (P2), 4400 (P1) — not
    only at the three where an unshaped `#prep_uplc` is affordable (600 / 900 /
    1600). This is why `K_mint_custody`, `K_global_member` and `K_seize` can be
-   published below at all; before A1 they could not be, for lack of a term to
+   published below at all; before the restatement they could not be, for lack of a term to
    name. Each is `K`-parametric for exactly this reason.
 4. **`PropExecFaithful` is no longer on the base/keystone path.**
    `WSC/Props/P3_BaseRun.lean` proves P3 with its accept hypothesis on
@@ -949,11 +949,11 @@ This was audit finding **F3**'s repair
   non-terminal state, `PlutusCore/UPLC/CekMachine.lean:229-241`) is a meta-theorem
   the substrate cannot state (`docs/METHOD.md` §2).
 * The results are still bounded twice: by `K` **and**, for every P1/P2/P4-arm/P5/P6
-  result, by a SHAPE. A1 does nothing about shape coverage (audit **F2**), and
+  result, by a SHAPE. The restatement does nothing about shape coverage (audit **F2**), and
   restating an axiom cannot.
 * `PropExecFaithful` is **still a dependency of the shaped layer**, because every
   shaped P-theorem is still stated on `appliedXShaped.prop` and reaches the ledger
-  side through `ShapeBridge.bridge_<S>` rather than through `exec_<S>`. A1 removes
+  side through `ShapeBridge.bridge_<S>` rather than through `exec_<S>`. It removes
   it from ONE path (base/P3) and demonstrates by measurement that the same removal
   is feasible for the rest; it does not perform that removal. See
   `WSC/Props/P3_BaseRun.lean` §FOLLOW-ON.
@@ -1078,7 +1078,7 @@ THEOREM.
 * COVERS: the other two arms too — DT1 at K = 1257 (`ctxDT_K_is_1257`) and DS1 at
   K = 1466 (`ctxDS_K_is_1466`) are both < 2500.
 
-NOT YET CONSUMED, and this is a deliberate limit of A1's scope:
+NOT YET CONSUMED, and that is deliberate:
 `WSC/Composition.lean`'s `WithinBudget` still bounds the minting clause by
 `K_mint = 900`. Raising it to `K_mint_custody` would ADMIT more transactions into
 `HonestTx`, which STRENGTHENS `top_claim`'s statement and correspondingly
@@ -1380,14 +1380,14 @@ USABLE AT TWO PUBLISHED BUDGETS, both with a PROVED non-vacuity hypothesis:
 * `K := K_mint_custody = 2500` — the `Local` / `DelegateTransfer` /
   `DelegateSeize` arms (K = 1,681 / 1,257 / 1,466), i.e. SHAPES L1/L2/DT1/DS1.
   Hypothesis: `NonVacuity.mintingNonVacuous_at_2500`. **This is the bridge that
-  did not exist before A1** (`WSC/Composition.lean` §9.5, audit F12's last
+  did not exist before the restatement** (`WSC/Composition.lean` §9.5, audit F12's last
   bullet): the shaped modules prep at 2500 and no unshaped 2500 prep is
   affordable, so there was no term to state it over.
 
 SCOPE, unchanged and still binding: the bound is per-transaction-shape and says
 nothing about arbitrarily large minting transactions. `WithinBudget`'s minting
 clause is still `K_mint = 900` — see `K_mint_custody`'s docstring for why raising
-it is a composition-core change and not part of A1.
+it is a composition-core change and deliberately out of scope here.
 
 AUDIT / DISCHARGE of the axiom itself: identical to `LR_BUDGET_base`. -/
 axiom LR_BUDGET_minting :
@@ -1431,7 +1431,7 @@ every budget. What a shaped leaf still owes is (i) `ShapeBridge.bridge_<S>` to g
 from `appliedXShaped.prop` to `Runs.globalRun K` — `blaster`-verified, Tier B,
 carrying `docs/METHOD.md` §4's health warning and `PropExecFaithful` — and
 (ii) shape COVERAGE, which nothing in this library supplies (audit F2). Neither
-is provided by this axiom and neither is closed by A1.
+is provided by this axiom and neither is closed by the restatement.
 
 AUDIT / DISCHARGE of the axiom itself: identical to `LR_BUDGET_base`. -/
 axiom LR_BUDGET_global :
@@ -1451,7 +1451,7 @@ an arbitrary `K` and gated on a non-vacuity hypothesis that is MEASURED FALSE at
 every affordable prep budget. Read this as 'the seize bridge is UNAVAILABLE'."
 That was accurate for a right-hand side of `appliedSeize.prop` — see
 `SeizeNonVacuous` for the measurements. It listed three routes to availability,
-of which A1 takes the second in a stronger form than anticipated: shaped contexts
+of which the restatement takes the second in a stronger form than anticipated: shaped contexts
 with per-shape measured K, but with the LEDGER side stated on `Runs.seizeRun K`
 so no seize prep is needed at all.
 

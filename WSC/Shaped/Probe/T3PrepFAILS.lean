@@ -55,7 +55,7 @@ and C are reachable at UPLC.
 
 **BUT NO P1 RESULT AT T3 IS CLAIMED, AND ONE SHOULD NOT BE STATED HERE AS THINGS
 STAND.** SHAPE T3 is a PRE-RE-CUT shape and is *provably unbuildable* on a real
-node, exactly like the old SHAPES T1/T2 before the C1/C2 re-cut (audit **F2**).
+node, exactly like the old SHAPES T1/T2 before the node-realizable re-cut (audit **F2**).
 Counted from the builder:
 
   * script inputs  : 1  (input 0 at `.ScriptCredential plc`, :437-439)

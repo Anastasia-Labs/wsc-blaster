@@ -333,7 +333,7 @@ theorem A2_no_withdrawal_order_violations :
   native_decide
 
 /-- **No order violation of any kind remains.** With CLAB's `ltScriptPurpose` /
-`ltCredential` corrected (Z1's D1/D2) and the harness emitting both maps in the
+`ltCredential` corrected (CLAB defects D1/D2) and the harness emitting both maps in the
 ledger's order, `txInfoRedeemers` is sorted in all 13 goldens too. -/
 theorem no_order_violations_remain :
     all.all (fun v =>

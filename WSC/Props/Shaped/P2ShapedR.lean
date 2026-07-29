@@ -721,7 +721,7 @@ end WSC
 `WSC.P2.P2a_bytecode` / `P2b_bytecode` / `P2b_model_implies_bytecode`. This
 module imports `WSC/Props/P2_Seize.lean`, which USED that axiom, so the census
 below was written to demonstrate rather than assert that none of the results
-above travels through it; post-R1 it is also the record that the axiom is gone
+above travels through it; after the retraction it is also the record that the axiom is gone
 from the environment entirely. The shaped route talks to the bytecode directly
 and cites no model.
 

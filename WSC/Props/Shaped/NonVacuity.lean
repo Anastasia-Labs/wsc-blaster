@@ -12,13 +12,13 @@ one, where it was MEASURED FALSE) and one budget had no statement at all (mintin
 at 2500, for P4's three custody arms).  All of them are theorems below.
 
 WHY THEY CAN BE CLOSED NOW, in one sentence: a non-vacuity claim is an `∃`, and
-after A1 the predicates speak about `Runs.XRun K` — the imported production
+after the run-form restatement the predicates speak about `Runs.XRun K` — the imported production
 bytecode under a `K`-step meter — which is a COMPUTABLE Lean function, so a
 concrete accepting `ScriptContext` closes the goal through the real CEK machine by
 `native_decide`.  The obstacle that kept them open was never the mathematics: it
 was that the predicates named `appliedX.prop`, an `Optimize.main` output that
 `native_decide` cannot touch, while every witness in the library runs `.exec`
-(audit **F8**, `prop`-vs-`exec`).  A1's restatement puts the witnesses and the
+(audit **F8**, `prop`-vs-`exec`).  The run-form restatement puts the witnesses and the
 statements on the same term.
 
 **WHY THIS IS A DOWNSTREAM MODULE and not `Honest.lean`.**  `Honest.lean` cannot
@@ -126,7 +126,7 @@ theorem mintingNonVacuous_at_2500 : WSC.MintingNonVacuous WSC.K_mint_custody :=
 /-! ## GLOBAL at all three published budgets
 
 This closes audit **F7**, which recorded `GlobalNonVacuous` as open in
-`WSC/Honest.lean` although a `blaster` discharge existed at 1600.  A1 closes it at
+`WSC/Honest.lean` although a `blaster` discharge existed at 1600.  The run form closes it at
 1600 AND at the two budgets that had no statement at all. -/
 
 /-- **`GlobalNonVacuous K_global_nonmember` (1600) — PROVED.  This is audit F7's
@@ -136,7 +136,7 @@ context, `validRewardingContext`-true with ZERO failing conjuncts
 gets the empty failure list).  Measured K = 1541.
 
 STRICTLY CLEANER THAN THE DISCHARGE F7 POINTED AT, and the difference is the whole
-value of A1's restatement.  F7 pointed at
+value of the run-form restatement.  F7 pointed at
 `ShapeBridge.G1NonVacuity.globalNonVacuous_at_1600`, which is `blaster` on
 `appliedGlobal1600.prop` and therefore carries `sorryAx`, and which could not be
 applied inside `Honest.lean` because of an import cycle.  This proof is
