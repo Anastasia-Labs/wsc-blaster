@@ -169,7 +169,9 @@ subsumed by C, so no theorem can separate it."* Anything stronger is an overclai
 
 Counting convention: the names `#print axioms` prints, **minus** the six that are not
 project axioms (`propext`, `sorryAx`, `Classical.choice`, `Lean.ofReduceBool`,
-`Lean.trustCompiler`, `Quot.sound`).
+`Lean.trustCompiler`, `Quot.sound`). Every row below was re-measured **by name** from a
+clean-room build log with a parser that reads across newlines and handles both output
+forms; the one exception is flagged in the table itself.
 
 | theorem | project axioms | flags |
 |---|---|---|
@@ -188,7 +190,7 @@ project axioms (`propext`, `sorryAx`, `Classical.choice`, `Lean.ofReduceBool`,
 | `Coverage.not_covers_at_T1R_size`, `_size'`, `_with_three_reference_inputs` | **0 — no project axiom, no `sorryAx`** | `native_decide` |
 | `Coverage.family_invariants`, `ctxOk_in_family`, `wdrl_range_char`, `wdrlPair_char` | **0** | no solver |
 | `P1R_T1/T2/T6/T7`, `P5R_shaped_indexed/_exists`, `P6R_*`, `P4*_R*`, `P2a_R_*`, `P2b_R_containment` | **0** | `sorryAx` |
-| `P5R_shaped_groundtruth` | 3 — `Deployed`, `OnChain`, `TS3` | |
+| `P5R_shaped_groundtruth` | 3 — `Deployed`, `OnChain`, `TS3` per its own module docstring. ⚠ **This one is not printed by a `#print axioms` line in the build**, so unlike every other row it is not measured from the log; add the line before quoting it | |
 | `NonVacuity.*`, every concrete CEK witness (`K_T1R_is_2343`, `K_is_784`, …) | **0** | `native_decide` |
 
 **The measured set differences** — the single most informative pair of numbers here:
