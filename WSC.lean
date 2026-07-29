@@ -74,8 +74,8 @@ import WSC.Props.P5_NonMember
 --
 -- These modules hand-transcribe the PRE-#112 `mkProgrammableLogicGlobal` and
 -- `mkProgrammableSeize`.  They were the fallback for a wall that no longer
--- exists: shaped contexts, and their node-realizable re-cuts, put P1, P2, P5 and P6 at
--- UPLC against the compiled production program.  Each model carried ONE
+-- exists: shaped contexts, and their node-realizable re-cuts, put P1, P2, P5
+-- and P6 at UPLC against the compiled production program.  Each model carried ONE
 -- faithfulness axiom bridging it to the bytecode; **BOTH AXIOMS ARE FALSE AND
 -- BOTH WERE RETRACTED**, together with every declaration that rested
 -- on them (`P1_bytecode`, `P1_bytecode_of_P1_model`, `P6_bytecode`,
@@ -187,8 +187,8 @@ import WSC.Props.Shaped.P4LocalShaped
 import WSC.Props.Shaped.P4DelegateShaped
 import WSC.Props.Shaped.P6Shaped
 -- Bridge from the shaped P6 theorem to WSC/Composition.lean's vocabulary (the two
--- layers defined the same two ground-truth quantities independently; the bridge is
--- two `rfl`-style inductions and adds no trust).
+-- layers defined the same two ground-truth quantities independently; the
+-- bridge is two `rfl`-style inductions and adds no trust).
 import WSC.Props.Shaped.P6Bridge
 -- ── every non-vacuity obligation of WSC/Honest.lean, DISCHARGED ─────────────
 -- Five theorems: MintingNonVacuous@2500, GlobalNonVacuous@{1600,3300,4400},
@@ -199,7 +199,7 @@ import WSC.Props.Shaped.P6Bridge
 -- cannot import the witnesses (they import it) — the P6Bridge precedent.
 -- With Composition's `baseNonVacuous`/`mintingNonVacuous` the set is complete.
 import WSC.Props.Shaped.NonVacuity
--- ── the SHAPE BRIDGE, part of the default build target ──────────────────────────────
+-- ── the SHAPE BRIDGE, part of the default build target ───────────────────
 -- `isSuccessful (appliedXShaped.prop args) ↔ isSuccessful (appliedX.prop (shapedCtx
 -- args))` for all 16 shaped preps, plus the kernel-checked `exec`-level form
 -- (`XRun K`, no optimizer, `rfl`).  It was once left out of this root module, so
@@ -226,9 +226,9 @@ import WSC.ShapeBridge
 -- `WSC/Composition.lean` §11 (`containedLeaves`).
 import WSC.Props.Shaped.ShapeRealizability
 -- ── THE NODE-REALIZABLE RE-CUT OF THE GLOBAL VALIDATOR'S SHAPES, and
--- P1/P5/P6 re-proved over them.  The realizability finding above says the shaped classes are
--- EMPTY as classes of ledger transactions; these modules fix that for the global
--- (transfer) validator by giving each shape a redeemer map that COVERS every
+-- P1/P5/P6 re-proved over them.  The realizability finding above says the
+-- shaped classes are EMPTY as classes of ledger transactions; these modules fix
+-- that for the global (transfer) validator by giving each shape a redeemer map that COVERS every
 -- script witness the transaction needs — a `Spending` entry per
 -- script-payment-credential input, a `Rewarding` entry per script withdrawal, a
 -- `Minting` entry per minted policy — at the measured sizes of the real accepting
@@ -310,8 +310,8 @@ import WSC.Props.Shaped.RealizableShapes
 -- ═══════════════════════════════════════════════════════════════════════════
 -- A `LeafSet` OVER A SHAPE CLASS THAT IS NOT EMPTY (audit F1).
 -- ═══════════════════════════════════════════════════════════════════════════
--- The re-cuts above made the shape classes node-realizable; this is what that buys at the
--- composition.  `WSC/Props/Shaped/RealizableLeaves.lean` builds the SHAPE-T1R
+-- The re-cuts above made the shape classes node-realizable; this is what that
+-- buys at the composition.  `WSC/Props/Shaped/RealizableLeaves.lean` builds the SHAPE-T1R
 -- shape bridge (`exec_T1R` by `rfl`, `bridge_T1R` by `blaster`), instantiates
 -- `Shape := T1RShape hp`, and discharges THREE of the four `LeafSet` fields:
 --   * `p1`  from `WSC.P1R_T1` — the PRODUCTION BYTECODE at budget 4400, witness
@@ -332,9 +332,9 @@ import WSC.Props.Shaped.RealizableLeaves
 -- THE LAST LEAF HYPOTHESIS REMOVED, and one composed result PER
 -- PURPOSE FAMILY (audit F1 → N = 0).
 -- ═══════════════════════════════════════════════════════════════════════════
--- §10 of `RealizableLeaves.lean` measures the question §11 above leaves open and answers
--- it the honest way round: `p2` is NOT vacuous over `T1RShape`, because SHAPE
--- T1R's SECOND script withdrawal `w1` is free and `WSC.Deployed` is opaque, so
+-- §10 of `RealizableLeaves.lean` measures the question the previous block
+-- leaves open, and answers it the honest way round: `p2` is NOT vacuous over
+-- `T1RShape`, because SHAPE T1R's SECOND script withdrawal `w1` is free and `WSC.Deployed` is opaque, so
 -- nothing says the deployment's seize credential is not it.  The smallest honest
 -- variant adds ONE decidable conjunct about the transaction —
 -- `NoSeizeWdrl` : the seize credential is not in `txInfoWdrl` — over which `p2`
