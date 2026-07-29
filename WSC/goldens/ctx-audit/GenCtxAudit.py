@@ -17,7 +17,8 @@
 #     the wsc-poc ScriptContext.Builder, not captured from a chain.
 #   * validRedeemerMap = FALSE for the 2 accepting minting goldens (purposes
 #     [Spending, Minting, Rewarding x3]) -- the CLAB-vs-ledger ScriptPurpose
-#     ordering defect (STATUS.md D1).
+#     ordering defect: CLAB ordered script purposes in Plutus
+#     constructor order while cardano-ledger emits AsIx order (docs/METHOD.md §7).
 #   * validWithdrawals = FALSE for the 3 seize goldens (two script credentials
 #     emitted descending) and validOutputs = FALSE for the 2 accepting seize
 #     goldens (residual output has no ada entry) -- builder artifacts.
