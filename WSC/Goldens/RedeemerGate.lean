@@ -2,7 +2,7 @@
 -- This module is CURRENT. It carries the post-#112 mirrors (BaseSpendRedeemer,
 -- 5-field TransferAct) and, in §2, machine-checked proofs that the PRE-#112
 -- mirrors in WSC/Redeemer.lean are refuted by these goldens. See
--- WSC/goldens/MANIFEST.md; WSC/IMPACT-PR112.md § the RedeemerGate row is now
+-- WSC/goldens/MANIFEST.md; `docs/RESULTS.md` §7 RedeemerGate row is now
 -- discharged.
 /-
 WSC/Goldens/RedeemerGate.lean — the ADDENDUM E8 golden-CBOR gate on the redeemer

@@ -1,4 +1,4 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P6Shaped.lean — **P6 (the `Member` claim is self-penalizing),
 PROVED at UPLC level against the real compiled transfer bytecode, over SHAPE G6**
@@ -85,8 +85,8 @@ SCOPE — TWO BOUNDS, BOTH BINDING
 MEASURED FLOOR, and a warning for anyone reusing these shapes: the concrete SHAPE
 G6 witness costs **K = 2837** steps, so the first attempt at budget **2500 was
 provably VACUOUS** — its vacuity probe came back `Valid` (accept-UNSAT) and the
-witness `Error`ed on budget exhaustion. The full ladder is in
-`WSC/status-fragments/V3.md`. The interesting part is WHY 2837 ≫ SHAPE G1's 1541:
+witness `Error`ed on budget exhaustion. The vacuous theorem is preserved as
+`WSC/Shaped/Probe/G6Vacuous2500.lean`. The interesting part is WHY 2837 ≫ SHAPE G1's 1541:
 under a `NonMember` claim the mint entry is DROPPED, so
 `expectedProgrammableOutputValue` is empty and
 `poutputsContainExpectedValueAtCred`'s dispatch (ProgrammableLogicBase.hs:678-701)
@@ -140,7 +140,7 @@ The `PTransferAct` path is :1189-1262. The chain this theorem certifies:
    paramsRefIdx)` (:1201-1203) yields `pprogLogicCred`, the base credential the
    postcondition names. SHAPE G6 pins `paramsRefIdx = 0` and reference input 0 IS
    the params node — the lesson of the SHAPE G2 falsification
-   (WSC/SHAPING-RESULTS.md §6.1) is that this record must be named through the
+   (`docs/METHOD.md` §2) is that this record must be named through the
    redeemer's own index, never through a chosen reference position.
 2. `pvalueFromCred progLogicCred signatories withdrawalEntries inputs`
    (:1206-1212) — contributes nothing at this shape (the sole input is at a pubkey
@@ -174,7 +174,7 @@ import WSC.Props.Shaped.P6Vocab
 import WSC.Spec
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 

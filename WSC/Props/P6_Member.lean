@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/P6_Member.lean — P6 (Member self-penalization) on the source model of
 the global transfer validator (task Z4 step 3).
@@ -128,7 +128,7 @@ theorem mintWalk_member_retains (dirCS : CurrencySymbol) (refs : List TxInInfo)
 `mintWalk_result_sublist` + `mintWalk_member_retains` establish the
 SELF-PENALIZATION content of P6 outright: the Member arm adds the ledger-truth
 mint entry to the programmable mint value and the walk can do nothing else with
-it.  The step from there to the ARCHITECTURE.md §3-P6 inequality
+it.  The step from there to the `docs/METHOD.md` §3-P6 inequality
 `outAtBase base cs tn ≥ mintPos cs tn` needs the two shared links recorded in
 `WSC/Props/P1_Transfer.lean` (`L1_2_union_adds`, `L1_6_filter_preserves_positive`)
 plus L1.1, so P6's inequality form is stated there as `P6_model`. -/

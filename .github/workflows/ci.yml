@@ -182,7 +182,7 @@ jobs:
           [ "$declared" -eq "$plain" ] || \
             echo "::warning::anchored and plain axiom greps disagree ($declared vs $plain) — a docstring line probably starts with the word 'axiom'; reword it."
           [ "$declared" -eq 45 ] || \
-            echo "::warning::axiom declaration count moved: $declared != 45. Say which axiom and why in WSC/AUDIT.md."
+            echo "::warning::axiom declaration count moved: $declared != 45. Say which axiom and why in docs/LIMITATIONS.md."
           exit $fail
 
       - name: Provenance gate

@@ -11,7 +11,7 @@ budget 900 as **Undetermined** — no verdict from Z3 at caps of 300 s, 3,300 s,
 1,748 s uncapped. The same obligation over SHAPE M1 — same flat, same budget 900,
 same postcondition — is **Valid in ≈1 s**, together with its negative control,
 its tightness stanza and its vacuity probe. Measured ladder in
-WSC/SHAPING-RESULTS.md.
+`docs/METHOD.md` §2.
 
 That is the whole point of shaping: it attacks the term the SOLVER sees. It does
 not weaken the bytecode (byte-identical flat), it does not weaken the budget
@@ -53,7 +53,7 @@ disjunct, which is what carries P4 at this budget anyway
 
 **DEFECT D1 STILL APPLIES.** `validMintingContext` includes CLAB's
 `validRedeemerMap`, whose `ScriptPurpose` order disagrees with the ledger's
-(WSC/STATUS.md §3 D1). SHAPE M1 has exactly ONE redeemer entry, so it is sorted
+(`docs/RESULTS.md` D1). SHAPE M1 has exactly ONE redeemer entry, so it is sorted
 under either order and D1 does not bite HERE — but that is because the shape
 avoids the mixed spending+minting redeemer map that every real programmable-token
 mint carries. A shaped theorem over a 2-entry redeemer map would hit D1 head on.
@@ -89,7 +89,7 @@ import WSC.Prep.Minting800
 import WSC.Spec
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry` warnings
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry` warnings
 -- on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 set_option maxHeartbeats 0
@@ -220,7 +220,7 @@ def P4a_shaped_tightness : Prop :=
 
 #blaster (gen-cex: 0) (solve-result: 1) [P4a_shaped_tightness]
 
-/-- **MANDATORY VACUITY PROBE AT THE SHAPE** (SPIKE-FINDINGS / E9, and the one
+/-- **MANDATORY VACUITY PROBE AT THE SHAPE** (`docs/METHOD.md` §2 / E9, and the one
 stanza a shaped theorem cannot skip: a shape class can easily be accept-UNSAT,
 which would make every theorem above vacuous in a way no other control detects).
 "No accepting shape-M1 context exists within 900 CEK steps" must be FALSIFIED.

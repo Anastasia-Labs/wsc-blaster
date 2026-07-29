@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1.lean — the SHAPES for **P1 (containment)** against the
 production transfer validator `programmableLogicGlobal` (task V1).
@@ -130,8 +130,9 @@ currency symbol with two token names, so the dispatch takes
 
 **SHAPE T3 HAS NO WORKING PREP.** `#prep_uplc` over it emits a kernel-ill-typed
 term at the CIP-153 `pvalueContains` residual — an upstream Blaster defect,
-reproduced with the full error text in WSC/Shaped/Probe/T3PrepFAILS.lean and
-recorded in WSC/status-fragments/V1-P1-shaped.md. The shape definitions below are
+reproduced with the full error text in WSC/Shaped/Probe/T3PrepFAILS.lean. (That
+defect was fixed upstream; the probe now builds and is kept as a regression test,
+and the dispatch arm is PROVED over the re-cut SHAPE T3R.) The shape definitions below are
 kept because they document the intended second dispatch arm and because the
 defect must stay reproducible. The shapes that DO prep are T1/T2 (here),
 T6/T7 (WSC/Shaped/GlobalShapedP1Out.lean) and, for K measurement only,

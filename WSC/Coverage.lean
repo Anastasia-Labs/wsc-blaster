@@ -29,14 +29,14 @@ replacement, which is a genuinely different and weaker-but-honest claim.
 WHY THIS MODULE EXISTS
 ════════════════════════════════════════════════════════════════════════════
 Every UPLC result in this campaign is bounded twice: by a CEK step budget `K`
-and by a fixed `Data` skeleton — a SHAPE. `WSC/SHAPE-BRIDGE.md` §10 records the
+and by a fixed `Data` skeleton — a SHAPE. `docs/METHOD.md` §4 records the
 consequence in one line:
 
 > the bridge says "shaped theorem about σ's leaves ⟹ statement about every
 > `ScriptContext` in `range σ`", and says **nothing** about contexts outside
 > `range σ`.
 
-`WSC/AUDIT.md` §8 F2 calls the missing argument the binding constraint, and
+`docs/LIMITATIONS.md` F2 calls the missing argument the binding constraint, and
 audit §9.3 says "do not believe any UPLC result is universally quantified over
 transactions". Until now the gap was an UNKNOWN: nobody had written down what
 coverage would even mean, so nobody could say whether it was within reach.
@@ -80,13 +80,13 @@ WHAT IS PROVED HERE, AND WHAT IS NOT — read this before quoting anything
    (the two-script withdrawal map): a `Withdrawals` list is in the range of
    `p1ShapedWdrl` **iff** it has length 2 and both credentials are script
    credentials. This is the unit of work a coverage programme would have to do,
-   and it is here so that `WSC/COVERAGE.md`'s cost estimate is an extrapolation
+   and it is here so that `docs/LIMITATIONS.md` §1's cost estimate is an extrapolation
    from a measured unit rather than a guess.
 
 **NOT PROVED, and NOT claimed.**
 
 * This is **not** "coverage is impossible". It is "*these sixteen shapes* do not
-  cover *this bound*", plus an arithmetic argument in `WSC/COVERAGE.md` that the
+  cover *this bound*", plus an arithmetic argument in `docs/LIMITATIONS.md` §1 that the
   enumeration route is not affordable. A different, larger family could cover a
   smaller bound; nothing here rules that out.
 * The three counterexample contexts meet the campaign's own realizability bar
@@ -131,7 +131,7 @@ mechanically from the `def` signatures of the sixteen shape builders at this
 revision (`WSC/Shaped/{GlobalShapedR, GlobalShapedP1BC, MintingShapedR,
 MintingShapedRIdx, MintingLocalShapedR, MintingLocalShapedRIdx,
 MintingDelegateShapedR, SeizeShapedR}.lean`); the free-leaf count in each docstring is the builder's own
-arity, and the totals are reported in `WSC/COVERAGE.md` §3.
+arity, and the totals are reported in `docs/LIMITATIONS.md` §1
 
 **CORRECTED AT THE G STAGE (2026-07-25).** This paragraph used to end *"SHAPE L2
 and the ten pre-C2 shapes are deliberately not in the family: L2's class is proved
@@ -620,7 +620,7 @@ known non-empty only through a solver model (`D9_T8R_vacuity`, `✅ Expected
 Falsified`). That distinction costs nothing here, because §6 uses the family only
 to REFUTE coverage and a refutation over a larger family is stronger regardless;
 it would matter if the family were ever used to support a POSITIVE coverage
-claim, and `WSC/COVERAGE.md` §"Shape roster" flags it at the one place that
+claim, and `docs/LIMITATIONS.md` §1 §"Shape roster" flags it at the one place that
 could. -/
 def recutFamily : List ShapeClass :=
   [rangeG1R, rangeG6R, rangeT1R, rangeT2R, rangeT3R, rangeT4R, rangeT6R, rangeT7R,
@@ -883,7 +883,7 @@ one-element family `[unshapedClass]` covers **every** bound trivially.
 
 This is worth stating loudly because it is the only property in the campaign of
 which it is true, and because it is the existence proof for the alternative
-route `WSC/COVERAGE.md` §6 recommends: an unshaped prep needs no coverage
+route `docs/LIMITATIONS.md` §1 recommends: an unshaped prep needs no coverage
 argument *at all*. P3's remaining bound is the CEK budget (600 steps), which is
 orthogonal and is bridged by `WSC.LR_BUDGET_base` — a bound this module does
 not address and does not claim to. -/
@@ -954,7 +954,7 @@ with structured datums, two outputs, a withdrawal map, a redeemer map and a
 `Data`-encoded redeemer; the sixteen shapes together have 586 free leaves (500
 plus SHAPE T3R's 44 and SHAPE T4R's 42). The
 extrapolation, and why the other side of the ledger (the number of skeletons)
-makes the exercise pointless anyway, is `WSC/COVERAGE.md` §4-§5. -/
+makes the exercise pointless anyway, is `docs/LIMITATIONS.md` §1§5. -/
 
 theorem wdrl_range_char (w : Withdrawals) :
     (∃ w0 w1 a0 a1, p1ShapedWdrl w0 w1 a0 a1 = w)
@@ -1016,7 +1016,7 @@ Per resolved UTxO (input, reference input or output) the factors are
   one token name" — i.e. exactly what `Shape.adaOnly` and `Shape.adaPlusOne`
   offer, and nothing else.
 
-`WSC/COVERAGE.md` §4 gives the derivation and the two numbers this section
+`docs/LIMITATIONS.md` §1 gives the derivation and the two numbers this section
 proves. -/
 
 /-- Skeletons per resolved UTxO, at `valueShapes` value profiles. -/
@@ -1057,7 +1057,7 @@ global validator cannot run without its protocol-params reference input and the
 directory node the redeemer points at), 1 output, ≤1 withdrawal, 0–1 signatories:
 **9,269,489,664**. At the measured ~1.3 s prep + ~2 s solve per shape that is
 ≈ 971 single-core CPU-years, for ONE property, at the smallest bound where the
-question is even meaningful. `WSC/COVERAGE.md` §5. -/
+question is even meaningful. `docs/LIMITATIONS.md` §1 -/
 theorem skeletons_at_minimal_transfer_size :
     skeletonLowerBound 1 2 1 1 2 2 9 2 = 9269489664 := by native_decide
 

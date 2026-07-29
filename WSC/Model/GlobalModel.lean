@@ -1,13 +1,13 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
 /-
 WSC/Model/GlobalModel.lean — SOURCE MODEL of the `TransferAct` path of
-`mkProgrammableLogicGlobal` (task Z4, ARCHITECTURE.md §2 route B3).
+`mkProgrammableLogicGlobal` (task Z4, `docs/METHOD.md` §2 route B3).
 
 WHY THIS FILE EXISTS.  P1 (containment) and P6 (Member self-penalization) live
 on the global transfer validator, whose accepting runs cost 3,262 / 3,726 CEK
 steps (`WSC/goldens/K-MEASUREMENTS.md` §3).  Symbolic `#prep_uplc` at 3,300
 never completes and Z3 is Undetermined already at the affordable budget 1,600
-(`WSC/STATUS.md` §1, `WSC/Props/P5_NonMember.lean`).  So P1/P6 are proved here
+(`docs/RESULTS.md`, `WSC/Props/P5_NonMember.lean`).  So P1/P6 are proved here
 against a HAND-TRANSCRIBED model of the validator, bridged to the bytecode by
 ONE explicit axiom (`WSC/Props/P1_Transfer.lean`, `globalModel_faithful`) —
 **which is FALSE and was RETRACTED at task R1**.  There is no longer any bridge
@@ -31,9 +31,9 @@ invented abstraction):
    both mean "the transaction is rejected" (`pvalidateConditions` errors on
    `false`), so the top-level model collapses both to `false` — but the
    intermediate `Option`s are what keep the ERROR-not-SKIP behaviour of
-   `pvalueFromCred` (ARCHITECTURE.md §3-P1 lemma L1.3) faithful.
+   `pvalueFromCred` (`docs/METHOD.md` §3-P1 lemma L1.3) faithful.
 3. Pattern-match recursions only — no `List.all/any/find?/foldl`.  This is the
-   blaster-friendly discipline of `WSC/SPIKE-FINDINGS.md` layer F, and it is
+   blaster-friendly discipline of `docs/METHOD.md` §2 layer F, and it is
    also what makes the `native_decide` differential test cheap.
 4. The five CIP-153 builtin operations the validator calls
    (`punValueData`, `punionValue`, `pvalueContains`, `pvalueData`,
@@ -216,7 +216,7 @@ Raw-field access: the resolved output's fields 0/1 are its address and value
   * anything else (`PStakingPtr`, and `PNothing` because `pjustData` `phead`s the
     `Nothing` constructor's empty field list — :70-72) → `perror` (:441).
 
-This ERROR-not-SKIP behaviour is exactly lemma L1.3 of ARCHITECTURE.md §3-P1:
+This ERROR-not-SKIP behaviour is exactly lemma L1.3 of `docs/METHOD.md` §3-P1:
 every input at the base credential is counted, or the transaction dies. -/
 inductive Gate where
   /-- The input contributes; carries its raw value. -/
@@ -534,7 +534,7 @@ def filterPosCsPairs : CsPairs → Option CsPairs
 
 /-! ## 10. `poutputsContainExpectedValueAtCred` (:563-699) — THREE dispatch paths
 
-ARCHITECTURE.md Tier 3.1 is binding here: each path must INDEPENDENTLY imply the
+`docs/METHOD.md` Tier 3.1 is binding here: each path must INDEPENDENTLY imply the
 aggregate per-asset containment, because the source comment at :560 asserting
 their equivalence is not a theorem.
 
@@ -679,7 +679,7 @@ def globalModelOpt (ppCS : CurrencySymbol) (ctx : ScriptContext) : Option Bool :
   -- ProgrammableLogicBase.hs:386-393. The bound list is deliberately named
   -- `_ownerWdrlIdxsUnmodelled` so that any future attempt to use it is a
   -- visible edit. Do NOT read a green build of this module as fidelity.
-  -- See WSC/IMPACT-PR112.md §3(iv).
+  -- See `docs/RESULTS.md` §7(iv).
   | some (.TransferAct proofs wdrlIdxs _ownerWdrlIdxsUnmodelled mintProofs paramsRefIdx) =>
       -- :1196-1199 — reference inputs + params, resolved by redeemer index.
       match paramsAtRefIdx ppCS ti.txInfoReferenceInputs paramsRefIdx with

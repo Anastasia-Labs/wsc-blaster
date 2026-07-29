@@ -55,7 +55,7 @@ shared is the part P3's conclusion is about. The two changes vs B1 are:
    withdrawal, carrying free symbolic payloads. This is the F2 fix, and it is
    also the measured shape of the real accepting golden
    `programmableLogicBase.base-spend-transfer-tx`: 1 input / 2 withdrawals /
-   **3** redeemers (`WSC/AUDIT.md` §4b, re-verified against the N2-regenerated
+   **3** redeemers (`docs/LIMITATIONS.md` against the N2-regenerated
    vectors).
 
 FIXED (this is the published scope): exactly 1 input, the script's own, at

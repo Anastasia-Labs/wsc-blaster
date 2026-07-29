@@ -36,7 +36,7 @@ balance rule forces that output to carry `ownCS`, the per-output disjunction
 collapses to a credential comparison, and the `¬hasCS` branch is never taken. At
 two, output 1 (ada-only) discharges through the value branch and output 0 through
 the credential branch. A statement for all output counts needs an induction the
-shaped layer cannot express (`WSC/SHAPING-RESULTS.md` §7) and is NOT closed here.
+shaped layer cannot express (`docs/METHOD.md` §2) and is NOT closed here.
 
 **Bound 2c — the index fields stay concrete AT SHAPE L1R.**
 `mrMintingLogicWdrlIdx = 0`, `mrParamsRefIdx = 0`, registration index `= 1`. The
@@ -55,7 +55,7 @@ THE SHAPE L2 RUNG IS NOW RE-CUT TOO (audit finding **F19**)
 SHAPE L2 (`WSC/Shaped/MintingLocalShapedIdx.lean`, the free-registration-index
 rung) carries `P4_local_noEscape_shapedIdx` over a class
 `ShapeRealizability.l1_class_is_empty_under_coverage` proves EMPTY, which is why
-`WSC/README.md` and `WSC/STATUS.md` say it must not be quoted. **SHAPE L2R**
+`README.md` and `docs/RESULTS.md` say it must not be quoted. **SHAPE L2R**
 (`WSC/Shaped/MintingLocalShapedRIdx.lean`) is that rung over the realizable cut,
 and the stanzas at the foot of this module give it the full four-item bar:
 `P4_local_noEscape_RIdx` (the theorem), `P4_local_RIdx_vacuity_probe` (its own

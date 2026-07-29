@@ -9,7 +9,7 @@ WHAT THIS MODULE ADDS, AND WHAT IT DOES NOT
 `WSC/Props/Shaped/P1ShapedR.lean` proves P1 over SHAPES T1R/T2R/T6R/T7R/T8R.
 Every one of them carries a SINGLE-asset expected value, so every one takes
 containment **PATH A** (the single-asset accumulate-scan,
-ProgrammableLogicBase.hs:567-589). ARCHITECTURE.md Tier 3.1 asks for all three
+ProgrammableLogicBase.hs:567-589). `docs/METHOD.md` Tier 3.1 asks for all three
 dispatch paths.
 
 This module states and proves P1 over two shapes that leave PATH A:
@@ -119,13 +119,13 @@ flow. §5 backs it with executable witnesses instead of asserting it. In summary
 ANTI-TAUTOLOGY. Every postcondition below is in `WSC/Model/Ground.lean`'s
 ground-truth vocabulary — `outSum` / `inSum` / `mintSigned`, functions of
 `ScriptContext` fields and CLAB's `valueOf` only. No validator-computed
-accumulator appears in any conclusion (ARCHITECTURE.md Tier 0.1 / D3).
+accumulator appears in any conclusion (`docs/METHOD.md` Tier 0.1 / D3).
 -/
 import WSC.Shaped.GlobalShapedP1BCPrep
 import WSC.Props.Shaped.GlobalRealizability
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 -- the §5 realizability terms unify a witness `def` against its shape application
@@ -330,7 +330,7 @@ def P1BC_T4R_stmt : Prop :=
               rBase0 rBase1 rTls fee).scriptContextTxInfo.txInfoMint
 
 /-- **P1 OVER THE REALIZABLE SHAPE T4R — PROVED AT UPLC.** The input-side half of
-ARCHITECTURE.md §3-P1's lemma L1.3 (`valueFromCred` counts EVERY base input),
+`docs/METHOD.md` §3-P1's lemma L1.3 (`valueFromCred` counts EVERY base input),
 which `WSC/Props/P1_Transfer.lean` records as STATED-NOT-PROVED, discharged by
 the bytecode on this shape over a node-realizable class. -/
 theorem P1BC_T4R : P1BC_T4R_stmt := by blaster (timeout: 1500)

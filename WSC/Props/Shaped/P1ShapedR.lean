@@ -1,4 +1,4 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P1ShapedR.lean — **P1 (containment) re-proved over the
 NODE-REALIZABLE re-cut SHAPES T1R / T2R / T6R / T7R** (task C1).
@@ -77,7 +77,7 @@ import WSC.Shaped.GlobalShapedP1ROutMintPrep
 import WSC.Props.Shaped.P1Shaped
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 
@@ -817,7 +817,7 @@ theorem K_T6R_is_2777 :
       programmableLogicGlobal1600.script (globalInputs1600 ppCS ctxOut) 2776) = false := by
   native_decide
 
-/-- **ARCHITECTURE.md §3-P1's `mintPos` FORM IS REFUTED AT THE REALIZABLE CUT
+/-- **`docs/METHOD.md` §3-P1's `mintPos` FORM IS REFUTED AT THE REALIZABLE CUT
 TOO.** On the burn witness — accepted by the real CEK, ledger-legal,
 redeemer-covered, no covering node — the SIGNED requirement is met (`1 ≥ 5 − 4`)
 and the `mintPos` requirement is not (`1 ≥ 5 + 0` is false). -/

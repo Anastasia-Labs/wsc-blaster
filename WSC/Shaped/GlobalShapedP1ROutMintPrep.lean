@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1ROutMintPrep.lean — the SHAPED `#prep_uplc` of the
 production transfer validator over the NODE-REALIZABLE re-cut **SHAPE T7R (P1

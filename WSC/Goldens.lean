@@ -13,7 +13,7 @@ results built on it (task Y4).
 * `WSC/Goldens/Decode.lean`     — hex → `Data` → CLAB `ScriptContext`, plus the
                                   audit machinery.
 * `WSC/Goldens/Audit.lean`      — RESULT A: the ADDENDUM E5 LR-CTX audit
-                                  (write-up: `WSC/LR-CTX-AUDIT.md`).
+                                  (write-up: `docs/METHOD.md` §7).
 * `WSC/Goldens/Witnesses.lean`  — RESULT B: real-suite positive witness for P3.
 * `WSC/Goldens/RedeemerGate.lean` — RESULT C: ADDENDUM E8 mirror-instance gate.
 -/

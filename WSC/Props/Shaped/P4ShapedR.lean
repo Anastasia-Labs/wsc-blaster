@@ -68,7 +68,7 @@ import WSC.Prep.Minting800
 import WSC.Spec
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry` warnings
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry` warnings
 -- on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 set_option maxHeartbeats 0

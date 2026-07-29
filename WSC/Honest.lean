@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
 WSC/Honest.lean — the honest-deployment vocabulary (arch §4.2) and the FULL
 assumption base of the WSC containment campaign.
@@ -9,7 +9,7 @@ an audit note naming the real-world audit or future proof that discharges it.
 There is no `sorry` anywhere in this library — every stub is either an axiom or
 a complete definition.
 
-## Layout (ARCHITECTURE.md §5.3 grouping)
+## Layout (`docs/METHOD.md` §5.3 grouping)
 
 * `§TS` TRUSTED-SETUP — one-time deployment audit of components OUTSIDE the four
   imported validators.
@@ -21,7 +21,7 @@ a complete definition.
 ## NUMBERING COLLISION (read this before citing an axiom name)
 
 The names `TS1…TS5` and `LR1…LR7` in THIS FILE do **not** mean the same things
-as `TS1…TS5` / `LR1…LR7` in ARCHITECTURE.md §5.3. The collision is historical
+as `TS1…TS5` / `LR1…LR7` in `docs/METHOD.md` §5.3. The collision is historical
 and is recorded rather than silently "fixed", because P3_Base.lean, the goldens
 docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 
@@ -73,7 +73,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 ## CORRECTION LOG (task V4, 2026-07-25)
 
 7. `DirWF` gained its FOURTH conjunct, `(iv) dirNoOverlap … (dirPreState ctx)` —
-   the interval-partition property of ARCHITECTURE.md §5.3's
+   the interval-partition property of `docs/METHOD.md` §5.3's
    `directory_partition` / ADDENDUM E4, whose absence was reported (not patched)
    by `WSC/Props/P1_Transfer.lean`'s `DirWF_partition_conjunct_missing`. With it,
    `covering_node_excludes_registration` (ADDENDUM E3's required bridge) is a
@@ -96,7 +96,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
    prep of that flat at that budget" side condition; a `Runs.XRun K` right-hand
    side makes it vacuous). This file's `axiom` count goes **38 → 37** and the
    library's **51 → 50** (`grep -c '^axiom ' WSC/**/*.lean`).
-   MEASUREMENT NOTE, reported not silently corrected: `WSC/AUDIT.md` §2 publishes
+   MEASUREMENT NOTE, reported not silently corrected: `docs/LIMITATIONS.md` publishes
    "47 `axiom` declarations … `WSC/Honest.lean` (35) … `P1_Transfer.lean` (1)". At
    the audited revision `grep -c '^axiom '` gives 51 / 38 / 2. The audit's split by
    FILE and its conclusion ("no `axiom` hides in any `Prep/*`, `Shaped/*` or
@@ -119,7 +119,7 @@ docs and K-MEASUREMENTS.md already cite the file-local names. Mapping:
 
 RECONSTRUCTION FLAG (retained from the previous revision): the binding
 `arch-final.md` was not available when the axiom STATEMENTS were first drafted.
-`WSC/ARCHITECTURE.md` (base document + ADDENDUM v3, canonical on
+`docs/METHOD.md` (base document + ADDENDUM v3, canonical on
 `wsc-containment-proofs`) is now the reference used by this revision, and the
 E1/E4/E5/E6 allocations below were re-read from it verbatim.
 -/
@@ -240,7 +240,7 @@ not synthesised). All LR-axioms condition on this.
 
 WHY UNAVOIDABLE: it is the bridge between the model and the chain — the
 proposition "this Lean value is what the node actually built". It also carries
-ARCHITECTURE.md §5.3's `lr_scriptcontext_faithful` (LR6 there): the fields of
+`docs/METHOD.md` §5.3's `lr_scriptcontext_faithful` (LR6 there): the fields of
 `ctx` faithfully reflect the transaction's inputs/refs/outputs/mint/wdrl.
 Declared abstract; it is never discharged in Lean. AUDIT: the golden vectors
 (`WSC/goldens/`) are the empirical stand-in — and note they are NOT captured
@@ -501,7 +501,7 @@ axiom LR7 : ∀ (ctx : ScriptContext), OnChain ctx → isBalanced ctx
 /-! ### Ledger triggers (§5.3 LR1/LR2/LR3) — what forces a validator to run
 
 These are the axioms the composition uses to say "and therefore validator X ran
-on the SAME transaction" (ARCHITECTURE.md Tier 5.1: one shared `TxInfo`, never
+on the SAME transaction" (`docs/METHOD.md` Tier 5.1: one shared `TxInfo`, never
 independently quantified contexts). Each is stated as "there is a context with
 the SAME `txInfoTxInfo` and the matching `scriptInfo` which the node accepted". -/
 
@@ -912,7 +912,7 @@ kernel-reducible, reachable only through a `blaster` verdict. They now name
                                (<WSC/Prep inputs fn> params ctx) K
 
 This was audit finding **F3**'s repair and task U1's own top recommendation
-(`WSC/SHAPE-BRIDGE.md` §9). Four consequences, each independently checkable:
+(`docs/METHOD.md` §4). Four consequences, each independently checkable:
 
 1. **The bridge from a shaped theorem to the ledger side is now a kernel-checked
    `rfl`, not a solver verdict.** `WSC/ShapeBridge.lean`'s sixteen `exec_<SHAPE>`
@@ -946,7 +946,7 @@ This was audit finding **F3**'s repair and task U1's own top recommendation
   run returns `Error` on exhaustion, and the needed `runSteps` monotonicity fact
   (terminal states are returned as-is; fuel-0 becomes `Error` only in a
   non-terminal state, `PlutusCore/UPLC/CekMachine.lean:229-241`) is a meta-theorem
-  the substrate cannot state (SPIKE-FINDINGS).
+  the substrate cannot state (`docs/METHOD.md` §2).
 * The results are still bounded twice: by `K` **and**, for every P1/P2/P4-arm/P5/P6
   result, by a SHAPE. A1 does nothing about shape coverage (audit **F2**), and
   restating an axiom cannot.
@@ -1145,7 +1145,7 @@ the only global prep at 4400 is SHAPED". That is no longer the binding
 constraint: `LR_BUDGET_global` at `K = 4400` names `Runs.globalRun 4400`, whose
 non-vacuity is proved and which requires no prep. What a SHAPED leaf still owes
 is the SHAPE BRIDGE (`ShapeBridge.bridge_T1`/`T2`/`T6`/`T7`, `blaster`-verified,
-Tier B — read `WSC/SHAPE-BRIDGE.md` §5.2's health warning) and, above all, shape
+Tier B — read `docs/METHOD.md` §4's health warning) and, above all, shape
 COVERAGE, which nothing in this library supplies (audit F2). -/
 def K_global : Nat := 4400
 
@@ -1357,7 +1357,7 @@ must keep:
   terminal states are returned as-is; fuel-0 becomes `Error` only in a
   non-terminal state (`PlutusCore/UPLC/CekMachine.lean:229-241`). Formalizing
   that inside Lean would discharge this axiom; it is not available today
-  (SPIKE-FINDINGS: "budget monotonicity is a meta-theorem SMT doesn't have").
+  (`docs/METHOD.md` §2: "budget monotonicity is a meta-theorem SMT doesn't have").
   `nodeStepsBase` is the same counter `#prep_uplc` bounds, which is what makes
   the hypothesis the right one. -/
 axiom LR_BUDGET_base :
@@ -1428,7 +1428,7 @@ NOT as strong as that TODO's name suggests.** The TODO said a shaped leaf needed
 this axiom at the shaped prep's budget, which did not exist. It now exists at
 every budget. What a shaped leaf still owes is (i) `ShapeBridge.bridge_<S>` to get
 from `appliedXShaped.prop` to `Runs.globalRun K` — `blaster`-verified, Tier B,
-carrying `WSC/SHAPE-BRIDGE.md` §5.2's health warning and `PropExecFaithful` — and
+carrying `docs/METHOD.md` §4's health warning and `PropExecFaithful` — and
 (ii) shape COVERAGE, which nothing in this library supplies (audit F2). Neither
 is provided by this axiom and neither is closed by A1.
 
@@ -1478,7 +1478,7 @@ The single named top trust assumption, ESCAPE-CRITICAL: P5's strength is exactly
 DirWF's strength. `U10` — formalizing `mkDirectoryNodeMP` at UPLC and proving
 DirWF preservation per insert, then lifting over history — is what converts this
 from ASSUMED to PROVEN, and is the highest-assurance-ROI follow-on in the plan
-(ARCHITECTURE.md §5.4 DEFERRED-2, §7 U10). -/
+(`docs/METHOD.md` §5.4 DEFERRED-2, §7 U10). -/
 
 /-- Key-uniqueness among the authentic directory nodes of one `TxOut` list.
 
@@ -1529,7 +1529,7 @@ This is the exact strength `covering_node_excludes_registration` consumes, and
 nothing more. TWO deliberate scope decisions, both recorded rather than silently
 made:
 
-* **The COVERAGE half is not asserted.** ARCHITECTURE.md §5.3's
+* **The COVERAGE half is not asserted.** `docs/METHOD.md` §5.3's
   `directory_partition` row says the intervals "partition the key space", which
   also asserts that every non-key symbol IS covered by some node. That half is a
   *liveness* fact (it says an honest NonMember proof can always be built); no

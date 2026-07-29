@@ -1,7 +1,7 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
 /-
 PROBE (task U1) — first full prop-level shape bridge, plus the two controls whose
-verdicts produced the methodological finding of WSC/SHAPE-BRIDGE.md §7.1.
+verdicts produced the methodological finding of `docs/METHOD.md` §4
 Superseded as evidence by `WSC/ShapeBridge.lean`; retained for the record.
 -/
 import WSC.Shaped.BaseShaped
@@ -47,7 +47,7 @@ Bridging to a context with the shape's two withdrawal credentials SWAPPED
 (`w1`, `w0` instead of `w0`, `w1`) comes out **`Valid`** — and correctly so: both
 are universally quantified and the base validator's membership test is symmetric
 in them, so `∀ w0 w1, A w0 w1 ↔ A w1 w0` really is a theorem.  This is a SYMMETRY
-of the statement, not a false positive.  The lesson (WSC/SHAPE-BRIDGE.md §7.1):
+of the statement, not a false positive.  The lesson (`docs/METHOD.md` §4):
 bridge controls must perturb ASYMMETRICALLY — see `BridgeProbe5.lean`.
 MEASURED: `Valid`; expectation below set to the measured value so the file
 builds. -/

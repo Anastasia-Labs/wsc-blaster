@@ -1,4 +1,4 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P5Shaped.lean — **P5, the ESCAPE-CRITICAL property, PROVED at
 UPLC level against the real compiled transfer bytecode, over SHAPE G1**
@@ -24,7 +24,7 @@ obligation over a FULLY SYMBOLIC `ScriptContext` at budget 1600 as **killed at
 5,241 s ≈ 87 min with NO verdict**, and its mandatory vacuity probe likewise. The
 same obligation over SHAPE G1 — same flat, same budget 1600, same postcondition —
 is **Valid in ≈2 s**, with its vacuity probe Falsified at the same shape. Full
-ladder in WSC/SHAPING-RESULTS.md.
+ladder in `docs/METHOD.md` §2.
 
 Everything ABOVE the bytecode step was already proved in
 `WSC/Props/P5_NonMember.lean` (`nthFrom_mem`, `coversCS_elim`,
@@ -51,7 +51,7 @@ entry, empty cert/signatory/datum/vote/proposal lists, and the redeemer fixed to
 to 1. Freeing it (SHAPE G3, `WSC/Shaped/GlobalShapedIdx.lean`) with the index-free
 `hasCoveringNode` postcondition returns **`Undetermined` after a 906 s Z3 query**,
 while the vacuity probe at that shape is `Falsified` — so the class is non-empty
-and this is a solver limit, not an empty shape (`WSC/SHAPING-RESULTS.md` §6.2).
+and this is a solver limit, not an empty shape (`docs/METHOD.md` §2).
 The symbolic `dropList` at ProgrammableLogicBase.hs:998 puts the branch structure
 back into the residual. Contrast the issuance policy, where the analogous
 loosening (SHAPE M2) closes in 2.1 s. Enumerating the index range as separate
@@ -75,14 +75,14 @@ Likewise `pCS ≠ ppCS` as variables, so `pparamsAtRefIdx`'s own `phasCSH` gate
 (ProgrammableLogicBase.hs:832) is not pre-satisfied either.
 
 **FINDING — the golden is NOT P5's subject shape** (recorded in
-WSC/SHAPING-RESULTS.md and in WSC/Shaped/GlobalShaped.lean's header). The vector
+`docs/METHOD.md` §2 and in WSC/Shaped/GlobalShaped.lean's header). The vector
 `programmableLogicGlobal.transfer-nonmember-covering-node` has redeemer
 `d8799f9f01ff9f01ff808000ff` = `TransferAct [1] [1] [] [] 0` (the hex is the
 POST-#112 regenerated golden; it was `d8799f9f01ff9f01ff8000ff` before), i.e. an EMPTY mint-proof
 list: its covering-node check happens in the INPUT-side transfer walk
 (ProgrammableLogicBase.hs:889-900), and with an empty mint the validator never
 even calls the mint walk (:1219-1222) that `nonMemberNodeIdxOf` mirrors. So the
-claim in WSC/Prep/Global1600.lean and WSC/STATUS.md that this golden "is exactly
+claim in WSC/Prep/Global1600.lean and `docs/RESULTS.md` that this golden "is exactly
 P5's subject shape" is too strong: it witnesses accept-within-1600, not
 satisfiability of P5's hypotheses. SHAPE G1's concrete instance below is the
 first witness that does both, and it satisfies `validRewardingContext` with ZERO
@@ -115,7 +115,7 @@ import WSC.Prep.Global
 import WSC.Props.P5_NonMember
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 

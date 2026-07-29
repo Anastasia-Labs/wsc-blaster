@@ -1,7 +1,7 @@
 -- ⛔ AXIOM RETRACTED (task R1). `seizeModel_faithful` was FALSE at main 2306678 and has been DELETED — machine-checked refutations in WSC/Model/SeizeModelRefuted.lean. This file is now a PRE-#112 SOURCE-MODEL ARTEFACT with NO bridge to the bytecode: nothing in it is a statement about production. P2 against production: WSC/Props/Shaped/P2ShapedR.lean.
 /-
 WSC/Model/SeizeModel.lean — the SOURCE MODEL of `mkProgrammableSeize`
-(ARCHITECTURE.md's pre-planned **B3** route, §"Justification for hybrid").
+(`docs/METHOD.md`'s pre-planned **B3** route, §"Justification for hybrid").
 
 WHY THIS FILE EXISTS.  P2 (seize) is measured UNREACHABLE at UPLC level:
 the cheapest accepting seize run costs **2,570 CEK steps**
@@ -38,7 +38,7 @@ helpers: `pparamsAtRefIdx` `:824-838`, `phasCSH` `:754-757`,
 `Plutarch/Core/Utils.hs:276-280`), `pdropList` (the PV11 `dropList` builtin —
 **clamps a negative count to 0**, documented at `Issuance.hs:126-130`).
 
-TRANSCRIPTION RULES OBEYED (SPIKE-FINDINGS layer F: blaster cannot digest
+TRANSCRIPTION RULES OBEYED (`docs/METHOD.md` §2 layer F: blaster cannot digest
 stdlib `List.all/any/find?`):
 1. every walk is a pattern-match recursion — no `List.all`, `List.any`,
    `List.find?`, `List.foldr`;
@@ -676,7 +676,7 @@ quantifies over, computed the same way the validator computes them, so that
 outputs" without re-deriving them. -/
 
 /-- The seized policy: the `key` of the directory node at the redeemer's
-`pdirectoryNodeIdx` (:1310-1319).  This is ARCHITECTURE.md §3-P2's
+`pdirectoryNodeIdx` (:1310-1319).  This is `docs/METHOD.md` §3-P2's
 `seizedPolicyOf`.  It reads only ledger fields — a redeemer-supplied index used
 solely to INDEX a reference input, and a `Data` field of that input's datum. -/
 def seizedPolicyOf (ctx : ScriptContext) : Option CurrencySymbol :=
@@ -736,12 +736,12 @@ WHY THIS AND NOT `appliedSeize.prop`.  The obvious phrasing of the faithfulness
 axiom, `seizeModel params ctx = true ↔ isSuccessful (appliedSeize.prop params
 ctx)`, would be **FALSE**, and measurably so: `WSC/Prep/Seize.lean` preps at
 budget 600, and the E2 vacuity probe PROVED that no context is accepted within
-600 steps (`WSC/STATUS.md` P2 row), while `seizeModel` is satisfiable.  Writing
+600 steps (`docs/RESULTS.md` P2 row), while `seizeModel` is satisfiable.  Writing
 that axiom would therefore have imported a contradiction.  Quantifying the step
 count instead states exactly the intended claim — agreement with the script the
 node runs, whose only budget is the transaction's ExUnits — and, as a bonus,
 makes P2-via-the-model the ONLY property in this library that is not
-budget-bounded (contrast ADDENDUM E1 and every other row of `WSC/STATUS.md`). -/
+budget-bounded (contrast ADDENDUM E1 and every other row of `docs/RESULTS.md`). -/
 def seizeAcceptsUnbounded (protocolParamsCS : CurrencySymbol) (ctx : ScriptContext) : Prop :=
   ∃ n, isSuccessful (seizeExecAt n protocolParamsCS ctx)
 

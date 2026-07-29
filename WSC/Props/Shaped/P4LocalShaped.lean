@@ -68,7 +68,7 @@ disjunction collapses to a single credential comparison and the `¬hasCS` branch
 is never taken. At two, output 1 discharges through the value branch and output 0
 through the credential branch. A statement for ALL output counts needs an
 induction the shaped layer cannot express; that is the shape-coverage gap of
-WSC/SHAPING-RESULTS.md §7 and it is not closed here.
+`docs/METHOD.md` §2 and it is not closed here.
 
 **Bound 2c — the index fields are concrete, and the loosening rung was MEASURED.**
 SHAPE L1 pins `mrMintingLogicWdrlIdx = 0`, `mrParamsRefIdx = 0` and the
@@ -87,14 +87,14 @@ So the no-escape guarantee — the thing this module is for — does NOT depend 
 registration index being concrete, and `P4_local_noEscape_shapedIdx` below states
 it at SHAPE L2, SUPERSEDING `P4_local_noEscape_shaped` in strength. The
 REGISTRATION conjunct does depend on it, for the same reason SHAPE G3 does
-(WSC/SHAPING-RESULTS.md §6.2): a symbolic index turns `pcheckedDrop` into a
+(`docs/METHOD.md` §2): a symbolic index turns `pcheckedDrop` into a
 symbolic `dropList`, which puts the branch structure back into the residual. That
 is a solver limit and not an empty class — the SHAPE L2 vacuity probe is
 `Falsified`.
 
 **DEFECT D1 STILL DODGED.** `validMintingContext` includes CLAB's
 `validRedeemerMap`, whose `ScriptPurpose` order disagrees with the ledger's
-(WSC/STATUS.md §3 D1). SHAPE L1 has exactly ONE redeemer entry, so it is sorted
+(`docs/RESULTS.md` D1). SHAPE L1 has exactly ONE redeemer entry, so it is sorted
 under either order. This is a scope statement, not a fix.
 
 ════════════════════════════════════════════════════════════════════════════
@@ -150,7 +150,7 @@ input at the redeemer's own `mrParamsRefIdx`, gated by `phasCSH` (:832) and
 decoded as `PProgrammableLogicGlobalParams` (:833-835). SHAPE L1 pins
 `mrParamsRefIdx = 0` and `localShapedParams_isDatum` audits that reference input
 0's inline datum IS the `GlobalParams` record the postconditions name — the
-lesson of the SHAPE G2 falsification (WSC/SHAPING-RESULTS.md §6.1), where naming
+lesson of the SHAPE G2 falsification (`docs/METHOD.md` §2), where naming
 the params record through a CHOSEN reference position instead of the redeemer's
 own index produced a genuine counterexample.
 
@@ -164,7 +164,7 @@ import WSC.Shaped.MintingLocalShapedIdx
 import WSC.Spec
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry` warnings
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry` warnings
 -- on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 set_option maxHeartbeats 0
@@ -343,7 +343,7 @@ classes, not by one theorem over a symbolic redeemer.
 
 A single theorem quantifying over the redeemer tag as well would need the tag to
 be symbolic in the shape, which is precisely what makes the prep tractable; that
-is the shape-coverage gap of WSC/SHAPING-RESULTS.md §7 and it is NOT closed here.
+is the shape-coverage gap of `docs/METHOD.md` §2 and it is NOT closed here.
 
 MEASURED: `✅ Valid`. -/
 theorem P4_disjunction_at_L1 :
@@ -414,7 +414,7 @@ Read this theorem as a MEASUREMENT, never as a custody guarantee:
   member — `WSC/Props/Shaped/ShapeRealizability.lean` proves it, and
   `WSC/Props/Shaped/RealizableShapes.lean` §1 records the coverage bit as `false`
   at SHAPE L2's own witness. A theorem over an empty class is TRUE and
-  UNCOMPOSABLE (`WSC/AUDIT.md` §4c). Nothing in the composition consumes it.
+  UNCOMPOSABLE (`docs/LIMITATIONS.md`). Nothing in the composition consumes it.
 * **It is superseded by `WSC.P4_local_noEscape_RIdx`**
   (`WSC/Props/Shaped/P4LocalShapedR.lean`) over **SHAPE L2R**
   (`WSC/Shaped/MintingLocalShapedRIdx.lean`) — the re-cut of this rung, whose
@@ -663,7 +663,7 @@ pinned here as a theorem).
 `programmableTokenMinting.mint-local-registered-by-ref`
 (WSC/goldens/K-MEASUREMENTS.md §3), so SHAPE L1 reproduces the real production
 transaction's cost to the step — the same coincidence SHAPE M1 exhibits for the
-burn golden (K = 784, WSC/SHAPING-RESULTS.md §4). That is the strongest available
+burn golden (K = 784, `docs/METHOD.md` §2). That is the strongest available
 evidence that this shape is not a toy: it is the real `Local` transaction's shape,
 generalised only in the directions listed in the "NOT TRUE BY CONSTRUCTION"
 stanza.

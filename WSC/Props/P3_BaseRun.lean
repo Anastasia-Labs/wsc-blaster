@@ -29,7 +29,7 @@ repeated.  So the run-form keystone is stated over SHAPES B1RG / B1RS
 
 **(2) The import is `WSC.Runs.Base`, not `WSC.Runs`.**  `WSC/Runs.lean` imports
 all four preps, two of which are substrate-broken after #112
-(`WSC/IMPACT-PR112.md` §6).  Task N3 split `Runs.baseRun` into its own leaf
+(`docs/RESULTS.md` §7).  Task N3 split `Runs.baseRun` into its own leaf
 (`WSC/Runs/Base.lean`) so the base keystone does not depend on the seize and
 global bytecode's substrate state.  `WSC.Runs.baseRun` is the SAME constant.
 The budget is written as the literal `600`; `WSC.K_base = 600` is a `def` in
@@ -67,7 +67,7 @@ open PlutusCore.ByteString (ByteString)
 open PlutusCore.Integer (Integer)
 open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 set_option maxHeartbeats 0
@@ -190,7 +190,7 @@ dependency the campaign carried SILENTLY until task U1 named it
 (`PropExecFaithful`, audit F8), and because it certifies that §1 and
 `WSC/Props/Shaped/P3ShapedR.lean` §1 are about the same accept class.
 
-**HEALTH WARNING, the same one `WSC/SHAPE-BRIDGE.md` §5.2 attaches to every
+**HEALTH WARNING, the same one `docs/METHOD.md` §4 attaches to every
 Tier-B bridge: this verdict is NOT independent evidence that `Optimize.main` is
 faithful.**  `blaster` begins by running `Optimize.main` on the goal, so
 presented with `run ↔ prop` it normalises the left side into (a term equal to)

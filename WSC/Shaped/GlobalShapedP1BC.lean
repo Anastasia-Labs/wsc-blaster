@@ -24,7 +24,7 @@ wsc-poc main `2306678`) dispatches containment THREE ways:
   expected value. Reached when PATH B's equality fails, or when the output walk
   finds no mini-ledger output at all (the `pelimList` base case, :644).
 
-ARCHITECTURE.md Tier 3.1 requires each of the three to independently imply the
+`docs/METHOD.md` Tier 3.1 requires each of the three to independently imply the
 aggregate bound. Until task H2 only PATH A was reachable at UPLC: SHAPES
 T1R/T2R/T6R/T7R/T8R all carry a single-token expected value.
 

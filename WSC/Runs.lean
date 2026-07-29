@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
 WSC/Runs.lean — **THE LEDGER SIDE, OPTIMIZER-FREE** (task A1).
 
@@ -15,7 +15,7 @@ WHY IT IS A SEPARATE LEAF MODULE (this is the whole point of task A1).  These
 four definitions were introduced by task U1 inside `WSC/ShapeBridge.lean`, which
 imports the shaped preps — so `WSC/Honest.lean` could not name them without an
 import cycle (`ShapeBridge` → `Shaped/*` → `Honest`).  U1's own recommendation
-(`WSC/SHAPE-BRIDGE.md` §9, audit finding **F3 HIGH**) was to restate the four
+(`docs/METHOD.md` §4 finding **F3 HIGH**) was to restate the four
 `LR_BUDGET_*` axioms against these terms; that requires `Honest.lean` to see
 them.  This module depends only on `WSC/Prep/*`, which depend on nothing in
 `WSC/`, so BOTH `Honest.lean` and `ShapeBridge.lean` import it and they name the
@@ -82,7 +82,7 @@ open PlutusCore.UPLC.CekMachine (cekExecuteProgram)
 -- `Runs.baseRun` MOVED (task N3) to its own leaf module `WSC/Runs/Base.lean`,
 -- which this module imports, so `WSC.Runs.baseRun` is unchanged for every
 -- consumer. The move exists because after PR #112 two of the four preps this
--- module imports are substrate-broken (`WSC/IMPACT-PR112.md` §6), which would
+-- module imports are substrate-broken (`docs/RESULTS.md` §7), which would
 -- otherwise have made the BASE keystone unprovable for reasons that have
 -- nothing to do with the base validator. See that file's header.
 

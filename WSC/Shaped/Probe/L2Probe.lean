@@ -5,7 +5,7 @@ outcome.  SHAPE L2 (WSC/Shaped/MintingLocalShapedIdx.lean) is SHAPE L1 with the
 
 Question: does the ISSUANCE policy tolerate a symbolic index here, the way it
 tolerates a symbolic WITHDRAWAL index (SHAPE M2, closes in 2.1 s —
-WSC/SHAPING-RESULTS.md §2.4), or is the index load-bearing the way it is for the
+`docs/METHOD.md` §2), or is the index load-bearing the way it is for the
 GLOBAL validator (SHAPE G3, `Undetermined` after 906 s on a non-empty class —
 ibid. §6.2)?
 

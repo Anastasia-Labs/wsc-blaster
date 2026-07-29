@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 SHAPES (T1/T2/T6/T7): superseded as RESULTS by the re-cut T1R/T2R/T6R/T7R. The censuses below are still the record that the shaped route never carried `globalModel_faithful` — which task R1 later deleted as FALSE. See WSC/IMPACT-PR112.md and WSC/Model/GlobalModelRefuted.lean.
+-- ⚠️ PRE-#112 SHAPES (T1/T2/T6/T7): superseded as RESULTS by the re-cut T1R/T2R/T6R/T7R. The censuses below are still the record that the shaped route never carried `globalModel_faithful` — which task R1 later deleted as FALSE. See `docs/RESULTS.md` §7 and WSC/Model/GlobalModelRefuted.lean.
 /-
 WSC/Shaped/Probe/P1Axioms.lean — AXIOM AUDIT of every shaped P1 theorem (task V1).
 
@@ -17,7 +17,7 @@ nothing — which is exactly what an audit like this is for.
 EXPECTED (and measured) reading:
 * `P1_T1`, `P1_T2`, `P1_T6`, `P1_T7`, `P1_T1_negative_control` →
   `propext, sorryAx, Classical.choice, Quot.sound` only.
-  `sorryAx` is blaster's `admit` (SPIKE-FINDINGS: every blaster-proved theorem
+  `sorryAx` is blaster's `admit` (`docs/METHOD.md` §2: every blaster-proved theorem
   carries it, including the pre-existing reviewed `P3_base_requires_global_or_seize`);
   it is NOT a gap left by this task.
 * every `native_decide` witness → `propext, Classical.choice, Lean.ofReduceBool,

@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
 WSC/Props/Shaped/ShapeRealizability.lean — **why audit finding F1 cannot be closed
 with the shapes this library has** (task A2).
@@ -31,7 +31,7 @@ NOT an axiom — and proves the emptiness conditionally on it, shape by shape.
 ════════════════════════════════════════════════════════════════════════════
 PROVENANCE — THE OBSERVATION IS NOT NEW, THE PROOF AND ITS CONSEQUENCE ARE
 ════════════════════════════════════════════════════════════════════════════
-`WSC/SHAPING-RESULTS.md` §7 already recorded, as honest limit 3, that *"SHAPE M1/M2
+`docs/METHOD.md` §2 already recorded, as honest limit 3, that *"SHAPE M1/M2
 have a ONE-entry redeemer map … but that is precisely the mixed spending+minting map
 that every real programmable-token mint carries"*, and its "what to do next" item 5
 asked for CLAB to be fixed so shaped theorems could use realistic multi-entry maps.
@@ -79,7 +79,7 @@ row is exactly `RedeemerCoverageAllPlutus` below.
 WHAT WOULD FIX IT, sized: re-shape with a ledger-realistic redeemer map. Adding the
 missing entries changes the `Data` skeleton, so each affected shape needs a new
 `#prep_uplc` (measured cost of a shaped prep: ≈1 s, and budget-independent —
-`WSC/SHAPING-RESULTS.md` §2.5) and each theorem over it must be re-verified by
+`docs/METHOD.md` §2) and each theorem over it must be re-verified by
 `blaster` (the risk: the extra map entries enlarge the residual). The cheapest
 variant is a shape whose withdrawal entries are PUBKEY credentials wherever the
 validator does not need a script there — SHAPE T1 needs `w0` to be the global

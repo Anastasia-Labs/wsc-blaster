@@ -336,9 +336,9 @@ Its section numbers are its own and do not continue the numbering above.
 
 # K-MEASUREMENTS — true CEK step counts of the 13 WSC golden runs (task X1)
 
-Answers SPIKE-FINDINGS open issue 2 ("the minimum non-vacuous seize budget is
+Answers `docs/METHOD.md` §2 open issue 2 ("the minimum non-vacuous seize budget is
 unknown — measure actual CEK steps of a concrete accepting run before choosing
-K") and supplies the numbers ARCHITECTURE.md's `LR-BUDGET` axiom quantifies over.
+K") and supplies the numbers `docs/METHOD.md`'s `LR-BUDGET` axiom quantifies over.
 
 **Headline. The four production validators halt in 208 - 5,079 CEK steps on real
 golden transactions — four orders of magnitude below the ceiling we allowed for,
@@ -550,7 +550,7 @@ fewer steps; e.g. base's bootstrap witness in Props/P3_Base.lean accepts inside
 only transactions no bigger than these goldens: seize/global cost scales with
 input/output/policy counts (seize 1→2 inputs: 3,002→5,079; global 1→5 policies:
 3,262→3,726), so a K_cover chosen for a 2-input seize says NOTHING about a
-10-input seize. ARCHITECTURE.md's per-shape/bounded-transaction stance is
+10-input seize. `docs/METHOD.md`'s per-shape/bounded-transaction stance is
 therefore mandatory, and any published K must name the shape it covers.
 
 ---
@@ -617,7 +617,7 @@ published, empirically calibrated with concrete accepting ctxs run through
 
 Symbolic `#prep_uplc` cost is driven by the BUDGET (the symbolic unrolling
 depth), and it grows explosively. Nine fresh measurements were taken for this
-task, on the same box that produced SPIKE-FINDINGS (32 cores, 61 GB, Lean 4.24.0,
+task, on the same box that produced `docs/METHOD.md` §2 (32 cores, 61 GB, Lean 4.24.0,
 Z3 4.15.2, `maxHeartbeats 0`, `lake env lean` on a prep-only file, warm `.lake`;
 in a `cp -a` of this repo at `<SCRATCH>/clab-prep` with the PlutusCore dep
 repointed at `<SCRATCH>/pcb-kmeasure`; probe sources in
@@ -632,11 +632,11 @@ repointed at `<SCRATCH>/pcb-kmeasure`; probe sources in
 | programmableLogicGlobal | 600 | **11.8 s** | this task (CIP-153 builtins) |
 | programmableLogicGlobal | 900 | **24.3 s** | this task |
 | programmableLogicGlobal | 1,600 | **2,143 s = 35.7 min** (completed; max RSS 1.55 GB) | this task |
-| programmableSeize | 600 | **12.7 s** | this task (11.1 s in SPIKE-FINDINGS) |
+| programmableSeize | 600 | **12.7 s** | this task (11.1 s in `docs/METHOD.md` §2) |
 | programmableSeize | 900 | **19.4 s** | this task |
-| programmableSeize | 2,000 | never completed (>29 m, then >77 m) | SPIKE-FINDINGS |
-| programmableSeize | 9,000 | never completed (>62 m) | SPIKE-FINDINGS |
-| governance (repo precedent) | 9,000 | never completed (>29 m) | SPIKE-FINDINGS |
+| programmableSeize | 2,000 | never completed (>29 m, then >77 m) | `docs/METHOD.md` §2 |
+| programmableSeize | 9,000 | never completed (>62 m) | `docs/METHOD.md` §2 |
+| governance (repo precedent) | 9,000 | never completed (>29 m) | `docs/METHOD.md` §2 |
 
 ### 5.1a RE-MEASURED (task A1, 2026-07-25) — **THIS is the authoritative table**
 
@@ -694,7 +694,7 @@ WHAT THE RE-MEASUREMENT DOES **NOT** CHANGE:
   published `K` constants with PROVED non-vacuity theorems. The prep wall still
   binds the SHAPED `#prep_uplc`s the P-theorems are stated over — which is why
   shaping exists (shaped prep is essentially budget-independent, ≈1 s at 4400,
-  SHAPING-RESULTS §2.5).
+  `docs/METHOD.md` §2).
 
 Three facts fall out of the ORIGINAL table (the ratios below are computed from the
 superseded figures; the qualitative claims survive, the absolute costs do not):
@@ -716,7 +716,7 @@ superseded figures; the qualitative claims survive, the absolute costs do not):
   did not finish in **48.6 min**. Seize is the extreme case: its 600→900 slope
   (0.00294) predicts @2,000 ≈ 5 min, but the measured @2,000 never completed in
   77 minutes — ≥ 15× the fit. Somewhere between 900 and 2,000 the symbolic
-  execution crosses into path-explosion on symbolic `Data` (SPIKE-FINDINGS:
+  execution crosses into path-explosion on symbolic `Data` (`docs/METHOD.md` §2:
   fixing list spines does not help, because redeemer/datum/mint fields stay
   symbolic). **Treat every extrapolation below as a LOWER BOUND on cost**, and
   note the practical ceiling observed here: budgets of 1,600–1,700 cost 36–>49
@@ -816,7 +816,7 @@ source-model (B3) route.
    i.e. all of the goldens sit far inside the 10^10 CPU per-tx mainnet limit, so
    the axiom is not a hidden restriction on realistic transactions of that shape.
    A prep-side speedup (memoized/opaque recursive-CEK abstraction in Blaster,
-   SPIKE-FINDINGS verdict (c)) is the only thing that would change the verdict
+   `docs/METHOD.md` §2 verdict (c)) is the only thing that would change the verdict
    for seize/P1; the required improvement is ≈3 orders of magnitude for seize
    non-vacuity (15 days → 40 min) and 6–9 orders for P1's member-transfer accepts.
 

@@ -34,7 +34,7 @@ open CardanoLedgerApi.IsData.Class (toTerm)
 open CardanoLedgerApi.V3 (ScriptContext CurrencySymbol ScriptHash mintingInputs)
 open PlutusCore.UPLC.Term (Term)
 
--- Symbolic prep at 900 exceeds the default 200k-heartbeat cap (SPIKE-FINDINGS:
+-- Symbolic prep at 900 exceeds the default 200k-heartbeat cap (`docs/METHOD.md` §2:
 -- `#prep_uplc` is Lean-side work and is NOT covered by `(timeout: n)`, which
 -- caps Z3 only).
 set_option maxHeartbeats 0

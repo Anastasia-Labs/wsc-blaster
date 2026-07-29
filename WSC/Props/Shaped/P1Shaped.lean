@@ -1,4 +1,4 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P1Shaped.lean — **P1, the CENTRAL CONTAINMENT property, stated
 and proved at UPLC level against the real compiled transfer bytecode, over
@@ -37,13 +37,13 @@ Formally, and this is the form proved below (see the FINDING on `mintPos`):
 
 with all three quantities read off `ScriptContext` fields only — `Model.outSum`,
 `Model.inSum`, `Model.mintSigned` of WSC/Model/Ground.lean and
-WSC/Props/P1_Transfer.lean — never off a validator accumulator (ARCHITECTURE.md
+WSC/Props/P1_Transfer.lean — never off a validator accumulator (`docs/METHOD.md`
 Tier 0.1 anti-tautology gate).
 
 ════════════════════════════════════════════════════════════════════════════
 WHAT CHANGED
 ════════════════════════════════════════════════════════════════════════════
-`WSC/STATUS.md` and `WSC/Props/P1_Transfer.lean` record P1 as
+`docs/RESULTS.md` and `WSC/Props/P1_Transfer.lean` record P1 as
 **NOT-REACHABLE-AT-UPLC**: the containment-carrying accepting runs cost 3,262 and
 3,726 CEK steps, symbolic `#prep_uplc` of this validator costs 2,143 s at budget
 1,600 already, and the extrapolation to 3,300 was **7 to 182 YEARS**
@@ -53,7 +53,7 @@ hand-transcribed SOURCE MODEL, bridged by the whole-validator faithfulness axiom
 RETRACTED at task R1** (`WSC/Model/GlobalModelRefuted.lean`). The theorems below
 are the reason nothing was lost when it went.
 
-Shaped prep is budget-independent (WSC/SHAPING-RESULTS.md §2.5). Measured in this
+Shaped prep is budget-independent (`docs/METHOD.md` §2). Measured in this
 task: **0.97 s at budget 2700 and 1.00 s at budget 4400**. The prep barrier is
 gone, and the theorems below are the first statements of P1 that hold **against
 the production bytecode with NO faithfulness axiom** — `#print axioms` in
@@ -91,18 +91,20 @@ WSC/Shaped/GlobalShapedP1.lean's header. In one line each:
 **Bound 2b — ONE CONTAINMENT DISPATCH PATH.** SHAPE T1/T2's expected value is a
 single currency symbol with a single token name, so the dispatch at
 ProgrammableLogicBase.hs:676-699 takes **PATH A**, the single-asset
-accumulate-scan `hasAtLeastAssetInProgOutputs` (:604-618). ARCHITECTURE.md Tier
+accumulate-scan `hasAtLeastAssetInProgOutputs` (:604-618). `docs/METHOD.md` Tier
 3.1 wants all three paths; the other two arms (wholesale `Data` equality, Path B
 :648-674, and builtin `valueContains`, Path C :619-647) are reached by SHAPE T3
 (WSC/Shaped/GlobalShapedP1.lean), whose prep is **blocked by an upstream Blaster
 codegen defect** — reproduced in WSC/Shaped/Probe/T3PrepFAILS.lean and recorded
-verbatim in WSC/status-fragments/V1-P1-shaped.md, NOT silently omitted. Path C is
+verbatim there, NOT silently omitted. (The defect was later fixed upstream and
+both arms are now PROVED over the re-cut SHAPES T3R/T4R — see
+WSC/Props/Shaped/P1ShapedBC.lean and docs/RESULTS.md §3.) Path C is
 however PROVED at Lean level, unconditionally and without `sorry`, in
 WSC/Props/P1_Transfer.lean (`pathC_sound`).
 
 **Bound 2c — ONE PROOF INDEX AT A TIME.** SHAPE T1/T2 pin the transfer proof's
 node index to 1 and the params index to 0, exactly as SHAPE G1 does for P5, and
-for the same reason (SHAPING-RESULTS §6.2: for THIS validator a symbolic index
+for the same reason (`docs/METHOD.md` §2: for THIS validator a symbolic index
 puts `dropList`'s branch structure back into the residual). The theorems are
 about the node index the redeemer actually witnesses.
 
@@ -117,7 +119,7 @@ conjunct (`WSC/Props/P1_Transfer.lean` `DirWF_partition_conjunct_missing`), so
 this is exactly the trust surface P5 already has, and closing it is deferred unit
 U10. `dirCS` is named through the redeemer's own `paramsRefIdx = 0`, never
 through a chosen reference position — the lesson of the SHAPE G2 falsification
-(SHAPING-RESULTS §6.1).
+(`docs/METHOD.md` §2).
 
 ════════════════════════════════════════════════════════════════════════════
 WHY THIS IS NOT TRUE BY CONSTRUCTION — the design point of SHAPE T1
@@ -149,14 +151,14 @@ bytecode is what closes it:
 ════════════════════════════════════════════════════════════════════════════
 FINDING — SIGNED, not `mintPos`, and it is refuted against real bytecode
 ════════════════════════════════════════════════════════════════════════════
-ARCHITECTURE.md §3-P1 states the inequality with `mintPos` (the positive part).
+`docs/METHOD.md` §3-P1 states the inequality with `mintPos` (the positive part).
 `P1ShapedWitness.mintPos_form_REFUTED` below is a machine-checked refutation of
 that form against the PRODUCTION BYTECODE: a SHAPE-T2 context that burns 4 of a
 registered policy out of a mini-ledger input holding 5, leaving 1 at the
 mini-ledger output, is ledger-legal, is ACCEPTED by the real CEK at budget 4400
 (K = 3572), and has `outSum = 1 < 5 = inSum + mintPos`. The signed form
 `outSum ≥ inSum + mintSigned` — `1 ≥ 5 + (−4)` — holds. The signed form is also
-the one ARCHITECTURE.md §5.2's Preservation reduction consumes.
+the one `docs/METHOD.md` §5.2's Preservation reduction consumes.
 
 ════════════════════════════════════════════════════════════════════════════
 PRECONDITION AUDIT (arch §4.1)
@@ -179,7 +181,7 @@ import WSC.Shaped.GlobalShapedP1OutPrep
 import WSC.Props.P1_Transfer
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 
@@ -664,7 +666,7 @@ theorem exec_accepts_burn_at_4400 :
         50) :=
   isHaltB_sound _ (by native_decide)
 
-/-- **ARCHITECTURE.md §3-P1's `mintPos` FORM IS REFUTED AGAINST REAL BYTECODE.**
+/-- **`docs/METHOD.md` §3-P1's `mintPos` FORM IS REFUTED AGAINST REAL BYTECODE.**
 On the burn witness — which the real CEK ACCEPTS (`exec_accepts_burn_at_4400`)
 and which is ledger-legal (`ctxBurn_valid`) and carries no covering node
 (`ctxBurn_no_covering_node`) — the SIGNED requirement is met and the `mintPos`
@@ -775,9 +777,10 @@ EXIT (`currentQty #>= requiredQty`, tested before the list is destructured at
 WHY NOT TWO MINI-LEDGER INPUTS (the task's preferred growth step): two
 contributing inputs put `pvalueFromCred` into PHASE 3, whose accumulator is the
 CIP-153 builtin `punionValue`, and `#prep_uplc` then emits a kernel-ill-typed
-term. Measured and reproducible — see the module header's Bound 2b note and
-WSC/status-fragments/V1-P1-shaped.md; the failing probe is kept at
-WSC/Shaped/Probe/T4PrepFAILS.lean. -/
+term. Measured and reproducible — see the module header's Bound 2b note; the
+failing probe is kept at WSC/Shaped/Probe/T4PrepFAILS.lean, which now BUILDS
+(the defect was fixed upstream) and is retained as a regression test. The input
+side is proved over the re-cut SHAPE T4R (WSC/Props/Shaped/P1ShapedBC.lean). -/
 
 /-- **P1 over SHAPE T6** (two mini-ledger outputs, empty mint). -/
 def P1_T6_stmt : Prop :=

@@ -63,7 +63,7 @@ L1.2-L1.6 are open), so the B3 route never produced a proved statement about the
 bytecode for P1 or P6 in the first place, and P1/P5/P6 are all proved AT UPLC
 against the compiled program with no faithfulness axiom at all
 (`WSC/Props/Shaped/P1Shaped.lean`, `P1ShapedR.lean`, `P1ShapedBC.lean`,
-`P5ShapedR.lean`, `P6ShapedR.lean`).  See `WSC/AUDIT.md` entry **R1**.
+`P5ShapedR.lean`, `P6ShapedR.lean`).  See `docs/LIMITATIONS.md` entry **R1**.
 -/
 import WSC.Props.Shaped.P1ShapedR
 import WSC.Model.GlobalGoldens

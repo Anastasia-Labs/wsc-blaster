@@ -16,7 +16,7 @@ needs only (1): they run their OWN `#prep_uplc` over their OWN shaped inputs
 function and never mention `appliedGlobal1600`.
 
 Against the PR #112 bytecode step (2) FAILS — defect **D8**, reported by unit N1
-(WSC/IMPACT-PR112.md §6.2): after ~8 minutes the Blaster optimizer emits a
+(`docs/RESULTS.md` §7): after ~8 minutes the Blaster optimizer emits a
 kernel-ill-typed `Blaster.dite'` whose branch polarities disagree
 (`Bool.true = eqDataMap …` supplied where `¬ Bool.true = eqDataMap … → State`
 is expected). Because (1) and (2) shared a module, that failure took the entire

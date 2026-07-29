@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedP1MintPrep.lean — the SHAPED `#prep_uplc` over **SHAPE
 T2** (SHAPE T1 plus a nonzero symbolic mint of unconstrained sign, `Member`

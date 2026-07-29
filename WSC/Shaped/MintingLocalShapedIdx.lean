@@ -3,7 +3,7 @@ WSC/Shaped/MintingLocalShapedIdx.lean — **SHAPE L2**: SHAPE L1 with the
 registration witness's REFERENCE-INPUT INDEX left SYMBOLIC, at CEK budget 2500
 (task V3 loosening rung).
 
-WHY. WSC/SHAPING-RESULTS.md §2.4 and §6.2 record that the two validators behave
+WHY. `docs/METHOD.md` §2 and §6.2 record that the two validators behave
 DIFFERENTLY under index loosening: for the ISSUANCE policy the concrete redeemer
 index is dispensable (SHAPE M2 closes in 2.1 s with the withdrawal index free),
 while for the GLOBAL validator it is load-bearing (SHAPE G3 returns
@@ -23,7 +23,7 @@ The postconditions proved against this prep must be INDEX-FREE, and both of the
 interesting ones already are: `noEscape` never mentions an index at all, and
 `anyRefInputHasNodeNFT` is the ∃-over-reference-inputs form. So — unlike SHAPE G2,
 where an index-free postcondition NAMED THE WRONG OBJECT and was genuinely
-falsified (WSC/SHAPING-RESULTS.md §6.1) — there is no naming hazard here: the
+falsified (`docs/METHOD.md` §2) — there is no naming hazard here: the
 params record is still named through `mrParamsRefIdx`, which stays pinned to 0.
 
 Note `pcheckedDrop` (Issuance.hs:126-130) explicitly rejects a NEGATIVE index

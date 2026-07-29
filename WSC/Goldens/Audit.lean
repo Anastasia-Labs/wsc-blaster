@@ -1,6 +1,6 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
-WSC/Goldens/Audit.lean — machine-checked backing for `WSC/LR-CTX-AUDIT.md`
+WSC/Goldens/Audit.lean — machine-checked backing for `docs/METHOD.md` §7
 (task Y4 RESULT A; ADDENDUM E5 axiom LR-CTX).
 
 E5 posits: *for every real script invocation, the ledger-constructed
@@ -8,7 +8,7 @@ E5 posits: *for every real script invocation, the ledger-constructed
 that predicate as its hypothesis, so if E5 were false for real transactions the
 theorems would be partly vacuous in practice.  This module evaluates the
 predicate on all 13 REAL goldens and records the outcome as theorems, so the
-audit table in `WSC/LR-CTX-AUDIT.md` cannot drift from the code.
+audit table in `docs/METHOD.md` §7 cannot drift from the code.
 
 HEADLINE (stated loudly, per the task's instruction not to paper over a FALSE):
 **all 13 goldens FAIL their matching `validXContext`.**  Every failure is
@@ -34,7 +34,7 @@ predicted.
   breaking `validWithdrawals` and also `validRedeemerMap` at a
   `(Rewarding script, Rewarding script)` pair.  HARNESS artifact: within script
   credentials CLAB's and `cardano-ledger`'s `Credential` orders agree
-  (`WSC/STATUS.md` §3 D2), so the context really is mis-ordered.
+  (`docs/RESULTS.md` D2), so the context really is mis-ordered.
 * **A3 lovelace-free outputs** — 2/13 (the two accepting seize goldens' residual
   seized-token outputs).  HARNESS artifact: Cardano's min-UTxO-ada rule makes an
   output with no lovelace impossible.
@@ -50,7 +50,7 @@ predicted.
   therefore was unsatisfiable on P4's target class, making every
   `validMintingContext`-hypothesised theorem vacuous there.  This was found
   independently by task Y3 against the `cardano-ledger` sources, recorded as
-  defect D1 in `WSC/STATUS.md` §3, and REPAIRED by task Z1.
+  defect D1 in `docs/RESULTS.md` REPAIRED by task Z1.
   The goldens were ledger-CORRECT here; CLAB was what needed fixing.
 * **T1/T2 tamper-intrinsic** — `isBalanced` on the two rejecting goldens that
   tamper by DELETING an output; `validScriptInfo` on the rejecting golden that
@@ -470,7 +470,7 @@ theorem extra_redeemers_in_mint_local_empty_withdrawals :
   native_decide
 
 /-- The measured `(needed purposes, redeemer entries)` pair for every golden, in
-`all` order.  This pins `WSC/AUDIT.md` §8 F2's redeemer-count table to the code:
+`all` order.  This pins `docs/LIMITATIONS.md` F2's redeemer-count table to the code:
 the two counts agree on 12 of 13, and the one disagreement is the
 `ExtraRedeemers` outlier above. -/
 theorem redeemer_needed_and_present_counts :

@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
 WSC/Composition.lean — the composition layer (task V4): the ledger-level
 objects the per-validator leaves cannot express, the per-transaction
@@ -182,7 +182,7 @@ def sumHoldU (cs : CurrencySymbol) (tn : TokenName) : Ledger → Int
 /-- `u` does NOT sit at the mini-ledger base payment credential. -/
 def offBase (base : Credential) (u : UTxO) : Bool := !(WSC.payCred u.utxoOut == base)
 
-/-- **`OutOfBase(L, cs, tn)`** (ARCHITECTURE.md §5.1): the total amount of the
+/-- **`OutOfBase(L, cs, tn)`** (`docs/METHOD.md` §5.1): the total amount of the
 asset slot `(cs, tn)` held OUTSIDE the mini-ledger.
 
 DEVIATION FROM §5.1, stated: §5.1 writes `hold(u,cs) = Σ_tn valueOf cs tn`, a sum
@@ -195,13 +195,13 @@ def OutOfBase (base : Credential) (cs : CurrencySymbol) (tn : TokenName)
     (L : Ledger) : Int :=
   sumHoldU cs tn (L.filter (offBase base))
 
-/-- **`R(L)`** (ARCHITECTURE.md §5.1): `cs` is a REGISTERED programmable policy in
+/-- **`R(L)`** (`docs/METHOD.md` §5.1): `cs` is a REGISTERED programmable policy in
 ledger state `L` — some UTxO of `L` is an authentic directory node keyed `cs`.
 Ground truth: `WSC/Honest.lean`'s `registeredIn` over the ledger snapshot. -/
 def RegisteredIn (hp : WSC.HonestParams) (L : Ledger) (cs : CurrencySymbol) : Prop :=
   WSC.registeredIn hp.directoryNodeCS cs (ledgerOuts L)
 
-/-- **THE INVARIANT `I(L)`** (ARCHITECTURE.md §5.1): *no registered programmable
+/-- **THE INVARIANT `I(L)`** (`docs/METHOD.md` §5.1): *no registered programmable
 token exists outside the mini-ledger.*
 
 **FINDING — why the `cs ≠ adaSymbol` side condition is MANDATORY.** §5.1 writes
@@ -223,7 +223,7 @@ def I (hp : WSC.HonestParams) (L : Ledger) : Prop :=
 
 The four quantities the branch analysis moves value between. All are ground
 truth: CLAB `valueOf` over `ScriptContext` fields, filtered by the payment
-credential (ARCHITECTURE.md Tier 0.1 — no validator accumulator appears
+credential (`docs/METHOD.md` Tier 0.1 — no validator accumulator appears
 anywhere). -/
 
 /-- `o` sits at the mini-ledger base payment credential. -/
@@ -272,7 +272,7 @@ def NonEscape (base : Credential) (cs : CurrencySymbol) (tn : TokenName)
   outOff base cs tn ctx = 0
 
 /-- **`CONTAIN(tx, cs, tn)`** — the per-slot containment inequality the leaves
-actually produce. ARCHITECTURE.md §5.2 calls it `B_out(cs) ≥ B_in(cs) + mint(cs)`.
+actually produce. `docs/METHOD.md` §5.2 calls it `B_out(cs) ≥ B_in(cs) + mint(cs)`.
 
 SIGNED, not `mintPos` — the correction recorded in `WSC/Props/P1_Transfer.lean`'s
 `P1_model` docstring: §3-P1's `mintPos` form is REFUTED for burns (with
@@ -766,7 +766,7 @@ authentic node keyed `cs`.
 WHY UNAVOIDABLE / LEDGER RULE: `L' ⊆ (L \ inputs) ∪ outputs`, so any UTxO of `L'`
 is a surviving UTxO of `L` or a produced output. This is the half of UTxO
 semantics that makes the quantifier over the GROWING registry `R(L)` sound
-(ARCHITECTURE.md §5.1 `L-monotone`). -/
+(`docs/METHOD.md` §5.1 `L-monotone`). -/
 axiom lr_registration_source :
   ∀ (hp : WSC.HonestParams) (L : Ledger) (ctx : ScriptContext) (L' : Ledger)
     (cs : CurrencySymbol),
@@ -924,7 +924,7 @@ meta-theorem the whole `LR_BUDGET_*` family needs. -/
 E1 is binding: the invariant, Preservation and the top claim are scoped to the
 bounded-transaction class, and the top theorem's docstring must say so. -/
 
-/-- Two contexts are views of the SAME transaction. ARCHITECTURE.md Tier 5.1: the
+/-- Two contexts are views of the SAME transaction. `docs/METHOD.md` Tier 5.1: the
 composition instantiates every per-validator theorem at ONE shared `TxInfo`, never
 at independently quantified contexts. `WSC.withPurpose` is the constructor that
 respects this by definition. -/
@@ -1166,7 +1166,7 @@ structure LeafSet (hp : WSC.HonestParams) (Shape : ScriptContext → Prop) : Pro
   Both declarations were DELETED with the axiom, which is FALSE of the post-#112
   bytecode (`WSC/Model/SeizeModelRefuted.lean`).
 
-  It also inherits ARCHITECTURE.md's L2.5: P2 does NOT claim the directory node
+  It also inherits `docs/METHOD.md`'s L2.5: P2 does NOT claim the directory node
   the seize redeemer points at is authentic. -/
   p2 : ∀ (ctx ctx' : ScriptContext) (cs : CurrencySymbol) (tn : TokenName),
     WSC.Deployed hp → WSC.OnChain ctx → Shape ctx → WithinBudget hp ctx →
@@ -1176,7 +1176,7 @@ structure LeafSet (hp : WSC.HonestParams) (Shape : ScriptContext → Prop) : Pro
     cs ≠ adaSymbol →
       Contain hp.progLogicCred cs tn ctx
 
-  /-- **LEAF-NOPRE (`L-mint-needs-reg`, ARCHITECTURE.md §5.1).** *A policy cannot
+  /-- **LEAF-NOPRE (`L-mint-needs-reg`, `docs/METHOD.md` §5.1).** *A policy cannot
   hold tokens outside the mini-ledger before it is registered.* Needed because the
   invariant quantifies over the GROWING registry: a `cs` registered by THIS
   transaction was not covered by `I L`, so something must rule out tokens of `cs`
@@ -1213,7 +1213,7 @@ theorem LeafSet.narrow {hp : WSC.HonestParams} {Shape Shape' : ScriptContext →
 
 /-! # §7 Preservation
 
-The branch analysis of ARCHITECTURE.md §5.2, proved from `LeafSet` and the
+The branch analysis of `docs/METHOD.md` §5.2, proved from `LeafSet` and the
 axioms. Nothing in this section is `blaster`-closed or `native_decide`d. -/
 
 /-- Non-vacuity of the base validator at `K_base` — DISCHARGED, as a theorem, from
@@ -1312,7 +1312,7 @@ both classes the library composes over (SHAPES T1R and S1R both have exactly
 that map), and the requirement is threaded upward — `nonEscape_of_registered`,
 `preservation`, `top_claim` — as `WdrlPairShaped Shape`, so the narrowing is in
 the type of the top claim and cannot be forgotten. **This is a genuine loss of
-reach and is reported as one** (`WSC/AUDIT.md`, `WSC/IMPACT-PR112.md` §N6).
+reach and is reported as one** (`docs/LIMITATIONS.md`, `docs/RESULTS.md` §7).
 
 **RE-PLUMBED BY TASK A1, and this is the one place in the library where the
 `prop`-vs-`exec` residual (audit F8) is actually REMOVED rather than relocated.**
@@ -1581,7 +1581,7 @@ theorem coveringRaw_false_of_registered
 nothing: conservation (`LR_BALANCE_SLOT`) turns the containment inequality into
 `outOff ≤ 0`, and non-negativity of the outputs turns that into `outOff = 0`.
 
-This is the arithmetic core of ARCHITECTURE.md §5.2's reduction, and it is where
+This is the arithmetic core of `docs/METHOD.md` §5.2's reduction, and it is where
 `WSC.NONNEG` (ADDENDUM E6) is consumed. -/
 theorem nonEscape_of_contain (hp : WSC.HonestParams) (ctx : ScriptContext)
     (cs : CurrencySymbol) (tn : TokenName)
@@ -1612,7 +1612,7 @@ theorem inOff_zero (hp : WSC.HonestParams) (L : Ledger) (ctx : ScriptContext)
   exact sumHoldU_elim cs tn _
     (fun u hu => hnn u (List.mem_filter.mp hu).1) hI _ hmem
 
-/-- **THE BRANCH ANALYSIS (ARCHITECTURE.md §5.2).** For a policy already
+/-- **THE BRANCH ANALYSIS (`docs/METHOD.md` §5.2).** For a policy already
 registered in the pre-state ledger, every in-scope transaction satisfies the
 NON-ESCAPE obligation.
 
@@ -1631,7 +1631,7 @@ is the pair ADDENDUM E3 requires, and the reason P5 does not appear as a `LeafSe
 field: P5's role in the composition is to make the exemption UNAVAILABLE to a
 registered policy, and the bridge does that once the interval conjunct exists.
 
-NON-CIRCULARITY (ARCHITECTURE.md Tier 5.3): branch B's delegate arms only witness
+NON-CIRCULARITY (`docs/METHOD.md` Tier 5.3): branch B's delegate arms only witness
 that the global/seize validator RAN; they never bound outputs themselves. Branch
 C rests on `WSC.LR_SPEND_RUNS_VALIDATOR`, a ledger rule independent of every
 P-theorem. Every context handed to a leaf is `WSC.withPurpose ctx _ _`, so
@@ -1696,7 +1696,7 @@ theorem nonEscape_of_registered (hp : WSC.HonestParams) (Shape : ScriptContext �
       exact nonEscape_of_contain hp ctx cs tn hoc hcs hin
         (int_contain_trivial hinAtB hmint' hout)
 
-/-- **PRESERVATION (ARCHITECTURE.md §5.2)** — *one in-scope transaction cannot
+/-- **PRESERVATION (`docs/METHOD.md` §5.2)** — *one in-scope transaction cannot
 break the invariant.*
 
 PROVED, unconditionally, from: the `LeafSet` hypotheses, the §4 ledger axioms, and
@@ -1836,7 +1836,7 @@ slot at every UTxO whose payment credential is not `hp.progLogicCred`.
 8. **NOT COVERED AT ALL:** collateral inputs (PlutusV3 `TxInfo` has no collateral
    field — `WSC/Honest.lean`, §5.3 `lr_collateral_pubkey_only` "NOT
    EXPRESSIBLE"); per-holder ownership inside the mini-ledger (this is aggregate
-   containment at the base PAYMENT credential — ARCHITECTURE.md Tier 3.3); and
+   containment at the base PAYMENT credential — `docs/METHOD.md` Tier 3.3); and
    the P2′ obligation (a seized-policy mint bypassing the seize), which is
    DEFERRED. -/
 theorem top_claim (hp : WSC.HonestParams) (Shape : ScriptContext → Prop)
@@ -1896,7 +1896,7 @@ instantiation still owes. -/
 `WSC.Model.outSum base` and `sumOutsIf (atBaseB base)` are the same fold: the
 model's guard is `WSC.payCred o == base`, and `atBaseB base o` unfolds to exactly
 that (`atBaseB`, §2). The inductions below are therefore trivial, and that is the
-point — the two task-independent transcriptions of ARCHITECTURE.md §3's
+point — the two task-independent transcriptions of `docs/METHOD.md` §3's
 `outAtBase`/`inAtBase` agree on the nose, with no side condition. -/
 
 theorem outSum_eq_sumOutsIf (base : Credential) (cs : CurrencySymbol) (tn : TokenName) :
@@ -2129,7 +2129,7 @@ Vocabulary: CLOSED (§10.1, §7.1). `Shape` must be
 at four PAIRWISE DISJOINT shapes (L1 @2500 K=1681, DT1 @2500 K=1257, DS1 @2500
 K=1466, M1/M2 @900 K=784), so the field's `Shape` must be their disjunction and
 there is no single theorem over a symbolic redeemer tag
-(`WSC/SHAPING-RESULTS.md` §7); (b) a MINTING BUDGET BRIDGE AT 2500 — task U2
+(`docs/METHOD.md` §2); (b) a MINTING BUDGET BRIDGE AT 2500 — task U2
 repointed `WSC.LR_BUDGET_minting` from the vacuous 600 prep to `appliedMinting900`
 and DISCHARGED its non-vacuity, but 900 does not cover K = 1,257/1,466/1,681, so
 the three non-burn arms need a bridge at the 2500 prep and `WithinBudget`'s
@@ -2152,7 +2152,7 @@ conclusion is stated over SHAPE S1's scalars rather than over a `ScriptContext`'
 
 **`LeafSet.nopre`.** UNCHANGED — STILL-OPEN, and it is not a vocabulary problem.
 It needs the FULL `LeafSet.p4` disjunction over a symbolic redeemer plus trace
-induction (ARCHITECTURE.md §5.1 `L-mint-needs-reg`); no shaped theorem addresses
+induction (`docs/METHOD.md` §5.1 `L-mint-needs-reg`); no shaped theorem addresses
 it. Nothing in this task moves it. -/
 
 /-! # §11 A CONSTRUCTED `LeafSet` — audit finding **F1**, closed over one class
@@ -2353,7 +2353,7 @@ theorem p2_on_containedTx (hp : WSC.HonestParams) :
 
 /-- **`LeafSet.nopre` ON THE CLASS** — by the `NoRegistration` clause, the
 hypothesis "this transaction registers `cs`" is contradictory. This is an EXCLUSION,
-not a discharge of ARCHITECTURE.md §5.1's `L-mint-needs-reg`: that argument (a
+not a discharge of `docs/METHOD.md` §5.1's `L-mint-needs-reg`: that argument (a
 policy holds nothing before its first registration) is untouched and still open, and
 §11.6's variant is the honest way to see how much of the claim rests on it. -/
 theorem nopre_on_containedTx (hp : WSC.HonestParams) :
@@ -2526,7 +2526,7 @@ audit calls the weakest link, with the other three discharged.
 
 `nopre` is NOT dischargeable here and the reason is not vocabulary: it quantifies
 over a LEDGER state and asserts that a policy holds nothing off-base BEFORE its
-first registration, which needs ARCHITECTURE.md §5.1's `L-mint-needs-reg` (every
+first registration, which needs `docs/METHOD.md` §5.1's `L-mint-needs-reg` (every
 positive-mint arm of the issuance policy requires a directory NFT proof, arm 4
 forbids positive mint) lifted over the trace — i.e. the FULL `LeafSet.p4` over a
 symbolic redeemer, which §11.0's finding puts out of reach of the shaped layer. -/
@@ -2552,7 +2552,7 @@ theorem containment_on_inert_class_of_nopre (hp : WSC.HonestParams) (hdep : WSC.
 
 /-! # §9 DISCHARGE STATUS — what the library actually supplies, per hypothesis
 
-Vocabulary (as `WSC/STATUS.md` §1): `PROVED-UNSHAPED` = a `by blaster` theorem over
+Vocabulary (as `docs/RESULTS.md`): `PROVED-UNSHAPED` = a `by blaster` theorem over
 the real bytecode quantified over `ScriptContext`, at a published budget, with a
 non-vacuity witness; `PROVED-SHAPED(scope)` = the same but quantified over the
 scalar leaves of a named SHAPE (BOTH bounds binding); `MODEL+AXIOM` = proved about a
@@ -2687,7 +2687,7 @@ differential incl. the rejecting vector, and NOT budget-bounded), but the step
 lemma.
 ALSO REQUIRED: `LR_SEIZE_HALTS` (§4's note).
 
-**`LeafSet.nopre` — STILL-OPEN.** ARCHITECTURE.md §5.1's `L-mint-needs-reg`. The
+**`LeafSet.nopre` — STILL-OPEN.** `docs/METHOD.md` §5.1's `L-mint-needs-reg`. The
 route: before registration every positive-mint arm of the issuance policy fails
 (arms 1-3 need a directory NFT proof, arm 4 forbids positive mint), so no token of
 `cs` can exist; with `ts_genesis` and trace induction this gives
@@ -2777,7 +2777,7 @@ Three consequences:
 * **The named TODO `LR_BUDGET_global_shaped` is WITHDRAWN**: the bridge exists at
   every budget. What a shaped leaf still owes is the SHAPE BRIDGE of §9.4 —
   `ShapeBridge.bridge_{G1,GIdx,GNIdx,G6,T1,T2,T6,T7}`, `blaster`-verified, Tier B,
-  carrying `WSC/SHAPE-BRIDGE.md` §5.2's health warning — plus shape COVERAGE,
+  carrying `docs/METHOD.md` §4's health warning — plus shape COVERAGE,
   which nothing in this library supplies. Neither is closed by A1.
 
 **§9.5c `LR_BALANCE_SLOT` — DERIVED, axiom retained pending two residues.**
@@ -2823,7 +2823,7 @@ Read the build log. Expected:
   `WSC.LR_BUDGET_base`, `WSC.LR_CTX`, `WSC.NodeAcceptsBase`, `WSC.nodeStepsBase`
   — and **`sorryAx`**, because `WSC.P3_base_requires_global_or_seize` is closed by
   `blaster`, which discharges a `Valid` goal via `admit`
-  (`WSC/SPIKE-FINDINGS.md`; the `sorry` warnings on blaster-proved theorems are
+  (`docs/METHOD.md` §2; the `sorry` warnings on blaster-proved theorems are
   expected and whitelisted). Every theorem below that consumes P3 inherits it.
   This is the standing property of the whole library, not something introduced
   here, but it must be stated wherever a composed result is quoted.
@@ -2842,9 +2842,10 @@ TASK U2 CHANGES TO THE CENSUS, before/after:
   (§9.5b). It did NOT appear in `top_claim`'s list, because nothing in §7 uses the
   global budget bridge. **TASK A1 DELETED IT** (§9.5b), so `WSC/Honest.lean`'s
   `axiom` count goes **38 → 37** and the library's **51 → 50**, measured by
-  `grep -c '^axiom '`. (`WSC/AUDIT.md` §2's "47 / Honest 35 / P1_Transfer 1" is 4
-  low against that grep at the audited revision; the audit's per-file split and its
-  "no axiom hides in the shaped layer" conclusion both reproduce.)
+  `grep -c '^axiom '`. (That grep once over-counted by matching prose lines inside
+  docstrings that begin with the word "axiom"; the anchored form CI runs is the one
+  to trust — `docs/LIMITATIONS.md` §6. The current count is 45, and the "no axiom
+  hides in the shaped layer" conclusion reproduces.)
 * `mintingNonVacuous` (§7) adds `Lean.ofReduceBool` / `Lean.trustCompiler`
   (`native_decide` on `P4Witness.ctx_valid`) — the same two `baseNonVacuous`
   already contributes. It used to add `sorryAx` as well (`blaster`'s `admit` on

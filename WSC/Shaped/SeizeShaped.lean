@@ -1,5 +1,4 @@
--- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See WSC/IMPACT-PR112.md §N5.
-/-
+-- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See `docs/RESULTS.md` §7
 WSC/Shaped/SeizeShaped.lean — SHAPED prep of the production clawback validator
 `programmableSeize` (task Z6).
 
@@ -17,7 +16,7 @@ SHAPE S1 — "one mini-ledger seize with a wallet input and a second
 base-or-not output".
 ════════════════════════════════════════════════════════════════════════════
 Two design findings, recorded because both are places a lazier shape would have
-handed over the postcondition (cf. WSC/SHAPING-RESULTS.md §3):
+handed over the postcondition (cf. `docs/METHOD.md` §2):
 
 * **A one-input/one-output shape is USELESS for conjunct 2.** With exactly one
   input and one output the ledger balance rule (`isBalanced`, a conjunct of
@@ -106,8 +105,7 @@ such a condition, and there are three of them on this path:
 3. `inputRest == outputRest` inside `goOuter` (:1795) — the currency entries
    after the seized one, reached when the seized policy is ada.
 
-Reducing each to ONE free leaf pair makes the prep succeed in ~1 s. The full
-ladder of measured variants is in WSC/status-fragments/z6-p2shaped.md. **The
+Reducing each to ONE free leaf pair makes the prep succeed in ~1 s. **The
 three resulting by-construction equalities are honest scope loss and are listed
 above rather than hidden.** Note what is NOT lost: the STAKING credential of the
 pair stays two independent variables (`inStk` vs `oStk`), and that is the

@@ -11,7 +11,7 @@ and therefore inheriting its solver results.
 Against the PR #112 bytecode that stopped being harmless: four of `P6Shaped`'s
 stanzas now die with `Unexpected smt error: (error "… Overflow encountered when
 expanding vector")` from the SMT backend (defect **D9**, recorded in
-WSC/IMPACT-PR112.md). Those are failures of the INVALIDATED shape, and there is
+`docs/RESULTS.md` §7). Those are failures of the INVALIDATED shape, and there is
 no reason for the realizable result to be held hostage to them.
 
 Keeping the definitions here rather than duplicating them in `P6ShapedR` matters

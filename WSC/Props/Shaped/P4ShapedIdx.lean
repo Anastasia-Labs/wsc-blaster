@@ -10,7 +10,7 @@ is **no**: with `pboMintingLogicWdrlIdx` a free `Integer` — so that the `dropL
 inside `pcheckedDrop` (Issuance.hs:126-130) cannot be reduced at prep time —
 `blaster` still returns `✅ Valid` in ≈1 s.
 
-Consequence for the method (recorded in WSC/SHAPING-RESULTS.md): for this
+Consequence for the method (recorded in `docs/METHOD.md` §2): for this
 validator the SMT wall is broken by fixing the `Data` SKELETON (list lengths,
 constructor tags, `Option`s) alone. Concrete redeemer indices are a convenience,
 not a load-bearing part of the technique. The theorems here therefore SUPERSEDE

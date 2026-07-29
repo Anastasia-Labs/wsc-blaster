@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShapedIdx.lean — SHAPE G2 = SHAPE G1 with BOTH redeemer index
 fields loosened to symbolic integers (task Z2, loosening rung).
@@ -148,7 +148,7 @@ def globalShapedInputsIdx
 WHY G3 EXISTS AND G2 DOES NOT CLOSE (task Z2, measured): over SHAPE G2 the
 index-free obligation `accept ⟹ hasCoveringNode dirCS cs refInputs` is
 **FALSIFIED**, with the counterexample `pIdx = 1, nIdx = 1` (full assignment in
-WSC/SHAPING-RESULTS.md). It is not a validator defect: with a free
+`docs/METHOD.md` §2). It is not a validator defect: with a free
 `paramsRefIdx` the validator resolves its params UTxO at reference index 1 — the
 directory node — and authenticates it by `phasCSH ppCS` (satisfied there because
 `nCS = ppCS` in the counterexample), then reads position 0 of THAT datum as

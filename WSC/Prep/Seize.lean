@@ -1,5 +1,4 @@
--- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See WSC/IMPACT-PR112.md §N5.
-/-
+-- ✅ RE-PROVED AT PR #112 (task N5, wsc-poc main 2306678). Current. See `docs/RESULTS.md` §7
 WSC/Prep/Seize.lean — import + prep of the programmableSeize validator.
 Split into its own module so the `#prep_uplc` elaboration is cached
 per-validator. Provenance: WSC/flats/PROVENANCE.md.
@@ -12,7 +11,7 @@ probe proved there is NO accepting context within 600 steps, so no P-theorem
 may be stated against `appliedSeize` from this module — P2 uses SHAPED
 contexts (fixed input/output spines, concrete SeizeAct redeemer skeleton,
 symbolic scalars) with per-shape measured budgets; see WSC/props/P2_Seize.lean
-and ARCHITECTURE.md ADDENDUM E1/E2.
+and `docs/METHOD.md` ADDENDUM E1/E2.
 -/
 import PlutusCore.UPLC
 import CardanoLedgerApi.V3

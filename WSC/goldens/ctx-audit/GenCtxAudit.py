@@ -10,7 +10,7 @@
 #   python3 WSC/goldens/ctx-audit/GenCtxAudit.py > /dev/null      # writes ./CtxAudit.lean
 #   lake env lean CtxAudit.lean
 #
-# MEASURED RESULT (2026-07-25, all 13 goldens, recorded in WSC/STATUS.md §3 D3
+# MEASURED RESULT (2026-07-25, all 13 goldens, recorded in `docs/RESULTS.md` D3
 # and in WSC/Honest.lean's LR_CTX audit table):
 #   * validXContext = FALSE for all 13 -- every golden has txInfoFee = 0
 #     (CLAB Contexts.lean:1201). Builder artifact: the goldens are produced by

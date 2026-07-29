@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
 /-
 WSC/Model/GlobalGoldens.lean — DIFFERENTIAL TEST of `WSC/Model/GlobalModel.lean`
 against the real compiled `programmableLogicGlobal` bytecode (task Z4 step 2).
@@ -28,7 +28,7 @@ EVALUATION STRATEGY.  `native_decide`, for the reasons given in
 
 SCOPE NOTE (honest).  The goldens are run AS THEY ARE.  They are
 benchmark-harness-built, not chain-captured, so they carry the four artifacts
-catalogued in `WSC/LR-CTX-AUDIT.md` / `WSC/STATUS.md` §3 D3 (`txInfoFee = 0`
+catalogued in `docs/METHOD.md` §7 / `docs/RESULTS.md` D3 (`txInfoFee = 0`
 above all).  That is a statement about CLAB's `validRewardingContext`, not about
 the bytecode: the real script accepted/rejected these contexts anyway, which is
 precisely what makes them usable as a differential oracle for the model.
@@ -143,7 +143,7 @@ theorem model_agrees_with_bytecode_on_all_global_goldens :
     globals.all agrees = true := by
   native_decide
 
-/-! ## Model-level positive witness (ARCHITECTURE.md Tier 0.2)
+/-! ## Model-level positive witness (`docs/METHOD.md` Tier 0.2)
 
 The accepting goldens double as the model's non-vacuity witnesses: the model does
 accept something, so `globalModel … = true → POST` theorems are not vacuous. -/

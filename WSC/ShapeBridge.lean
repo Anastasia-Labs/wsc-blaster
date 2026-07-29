@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
 WSC/ShapeBridge.lean — **THE SHAPE BRIDGE** (task U1).
 
@@ -81,7 +81,7 @@ Two different residuals, and they must not be confused:
    `K_mint` (900) and `K_global_nonmember` (1600), i.e. exactly the preps
    `LR_BUDGET_base` / `LR_BUDGET_minting` / `LR_BUDGET_global`-at-1600 name after
    task U2's hygiene repairs.  `K_global` itself is now 4400 and has NO unshaped
-   prep — see §UNSHAPED-PREP-REACH and `WSC/SHAPE-BRIDGE.md` §8.
+   prep — see §UNSHAPED-PREP-REACH and `docs/METHOD.md` §4
 
 2. **Tier B — shapes at budgets where NO unshaped prep exists** (2500 minting,
    3300/4400 global, 3800 seize; see §UNSHAPED-PREP-REACH for why one cannot be
@@ -93,7 +93,7 @@ Two different residuals, and they must not be confused:
          ↔ isSuccessful (Runs.XRun K (paramsOf leaves) (σ leaves))
 
    `blaster` proves these too (§LEVEL 3′), but READ THE HEALTH WARNING in
-   `WSC/SHAPE-BRIDGE.md` §5: `blaster` discharges them by re-running the SAME
+   `docs/METHOD.md` §4: `blaster` discharges them by re-running the SAME
    `Optimize.main` on both sides, so the verdict is evidence that the optimizer is
    DETERMINISTIC and IDEMPOTENT, not independent evidence that it is FAITHFUL.
    The precisely-stated residual is `PropExecFaithful` (§RESIDUAL) — deliberately
@@ -914,13 +914,13 @@ theorem bridge_G1
 
 /-! ### F22 — READ BEFORE QUOTING `bridge_GIdx` OR `bridge_GNIdx`
 
-Audit finding **F22** (informational, `WSC/AUDIT.md` §8) about the next two
+Audit finding **F22** (informational, `docs/LIMITATIONS.md`) about the next two
 theorems, recorded here so nobody meets them without it:
 
 * **They are the only results over their two terms.** Nothing else in the library
   mentions `appliedGlobalShapedIdx1600` or `appliedGlobalShapedNIdx1600`, and
   **neither is load-bearing** — grep finds them cited only in
-  `WSC/SHAPE-BRIDGE.md` and in §RESIDUAL's own narrative below. No property, no
+  `docs/METHOD.md` §4 and in §RESIDUAL's own narrative below. No property, no
   `LeafSet` and no composed result consumes either one.
 * **An `↔` between two unsatisfiable statements is true.** So the bare
   biconditional is not by itself evidence that anything accepts.
@@ -1600,7 +1600,7 @@ budget.  Measured cost of building one (this session unless stated):
 | `programmableTokenMinting` | 1700 | **never completed in 48.6 min** (K-MEASUREMENTS §5.1) | 2500 unreachable |
 | `programmableLogicGlobal` | 1600 | **39 s** (measured; `lake build WSC.Prep.Global1600`) | Tier A |
 | `programmableLogicGlobal` | 3300 | **did not complete in 10 min**, killed (`WSC/Shaped/Probe/UnshapedCost.lean`) | 3300 / 4400 not reached |
-| `programmableSeize` | 2000 | never completed in 77 min (SPIKE-FINDINGS) | 3800 unreachable |
+| `programmableSeize` | 2000 | never completed in 77 min (`docs/METHOD.md` §2) | 3800 unreachable |
 
 By contrast every SHAPED prep is cheap — measured here: B1 0.7 s, M1 0.75 s,
 M2 0.81 s, G1 0.83 s, G6 1.1 s, L1 1.2 s, DT1/DS1 1.2 s, S1 3.5 s,
@@ -1631,7 +1631,7 @@ A coverage argument would require ONE of:
    finiteness argument is conceivable (a `K`-step run can only traverse boundedly
    many list cells, so only boundedly many skeletons are distinguishable), but it
    is a meta-theorem about the CEK machine that the substrate does not have
-   (SPIKE-FINDINGS: "budget monotonicity is a meta-theorem SMT doesn't have"), and
+   (`docs/METHOD.md` §2: "budget monotonicity is a meta-theorem SMT doesn't have"), and
    the bound it would give is astronomically larger than sixteen.
 2. **A shape-generalization lemma** — e.g. "if the validator accepts a context
    with `n` inputs then it accepts the projection onto the relevant one", which

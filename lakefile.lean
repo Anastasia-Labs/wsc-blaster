@@ -7,7 +7,7 @@ open Lake DSL
 The library is `WSC` (root module `WSC.lean`).  It is proved against the **real
 compiled production bytecode** of wsc-poc `main` @ `2306678`, carried in this
 repository as four `.flat` files under `WSC/flats/` whose sha256 matches the
-`cborHex` of the deployed unapplied scripts.  See `README.md` and `WSC/AUDIT.md`.
+`cborHex` of the deployed unapplied scripts.  See `README.md` and `docs/LIMITATIONS.md`.
 
 ## SUBSTRATE PINS — machine-enforced
 
@@ -39,7 +39,7 @@ Three branch pins, and **all three are load-bearing**:
   branch — carries the ledger-API ordering fix (`ScriptPurpose`/`Credential`
   compared in the ledger's order, not the Plutus constructor order) and the
   transcription of Conway UTXOW's `hasExactSetOfRedeemers`.  Both are prerequisites
-  for every realizability result here; see `WSC/README.md` §5.1.
+  for every realizability result here; see `README.md`
 
 `Blaster` is required FIRST on purpose: `PlutusCore`'s own lakefile requires
 `Blaster` from `input-output-hk/Lean-blaster` @ `"main"`, and lake resolves a
@@ -75,7 +75,7 @@ require CardanoLedgerApi from git
 Root module `WSC.lean`.  `lake build WSC WSC.ShapeBridge` is the full check —
 `WSC.ShapeBridge` is NOT reachable from `WSC.lean` and must be named separately.
 Expected clean-room result is in `README.md` §"How to build" and in
-`WSC/REPRODUCE.md`. -/
+`docs/REPRODUCE.md`. -/
 @[default_target]
 lean_lib «WSC» where
   -- srcDir is the package root: `WSC.lean` + the `WSC/` subtree.

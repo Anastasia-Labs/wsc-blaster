@@ -58,5 +58,5 @@ match can be produced by two compensating errors.
 
 ## If this weakens or removes a claim
 
-Say so in those words, here and in `WSC/AUDIT.md`. Deleting a refuted result is
+Say so in those words, here and in `docs/LIMITATIONS.md`. Deleting a refuted result is
 better than relabelling it; both are better than leaving it.

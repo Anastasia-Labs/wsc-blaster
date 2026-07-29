@@ -156,7 +156,7 @@ open CardanoLedgerApi.V3 (Credential CurrencySymbol ScriptContext ScriptHash
                           credentialInWithdrawals)
 open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 -- `#prep_uplc`/optimize at this budget exceed the default heartbeat cap.
@@ -231,7 +231,7 @@ The next lever is not a bigger timeout (296 s, 1,748 s and 3,300 s of Z3 all end
 in the same place, on a problem whose budget-600 sibling takes 2.1 s) and not a
 smaller budget (800 behaves exactly like 900): it is SHAPING the context — fixed list
 spines and concrete redeemer indices with symbolic scalars — exactly the
-Stage-3b route ARCHITECTURE.md prescribes for P1/P2, now shown to be required
+Stage-3b route `docs/METHOD.md` prescribes for P1/P2, now shown to be required
 for P4 as well. Unlike the prep-side shaping the E2 spike tried (which did not
 help, because prep cost is budget-driven), shaping attacks the term the SOLVER
 sees, which is where the cost actually is.
@@ -348,7 +348,7 @@ def P4a_tightness : Prop :=
 
 -- #blaster (gen-cex: 0) (solve-result: 1) [P4a_tightness]
 
-/-- MANDATORY vacuity probe at 900 (SPIKE-FINDINGS / E9). Expected result:
+/-- MANDATORY vacuity probe at 900 (`docs/METHOD.md` §2 / E9). Expected result:
 Falsified (accepting contexts exist inside 900 steps). MEASURED: **Undetermined**
 at Z3 caps of 300 s and 3,300 s, and no progress in 1,748 s uncapped.
 

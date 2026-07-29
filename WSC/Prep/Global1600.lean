@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Prep/Global1600.lean — SECOND prep of the SAME imported
 `programmableLogicGlobal` (transfer) validator, at CEK step budget **1600**.
@@ -55,7 +55,7 @@ import WSC.Prep.GlobalImport
 import Blaster
 
 -- The 1600-step symbolic unrolling is a ~36-minute elaboration; the default
--- 200k-heartbeat cap kills it in seconds (SPIKE-FINDINGS: `#prep_uplc` dies on
+-- 200k-heartbeat cap kills it in seconds (`docs/METHOD.md` §2: `#prep_uplc` dies on
 -- `maxHeartbeats` before it dies on wall clock).
 set_option maxHeartbeats 0
 

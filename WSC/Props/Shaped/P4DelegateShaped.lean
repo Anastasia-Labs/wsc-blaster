@@ -20,7 +20,7 @@ PROVED": the disjunction is proved SHAPE BY SHAPE because a shape fixes the
 redeemer's constructor tag and the tag selects the arm. Four shaped theorems whose
 shapes differ only in the redeemer are strictly weaker than one theorem over a
 symbolic redeemer, and no shape-coverage argument exists
-(WSC/SHAPING-RESULTS.md §7).
+(`docs/METHOD.md` §2).
 
 ════════════════════════════════════════════════════════════════════════════
 PLAIN ENGLISH
@@ -115,7 +115,7 @@ NOT TRUE BY CONSTRUCTION
   (ProgrammableLogicBase.hs:832) has to be cleared by the accept path — the
   params record the postconditions name is the one the validator actually read at
   `mrParamsRefIdx = 0` (the lesson of the SHAPE G2 falsification,
-  WSC/SHAPING-RESULTS.md §6.1).
+  `docs/METHOD.md` §2).
 
 ════════════════════════════════════════════════════════════════════════════
 SOURCE FIDELITY (Issuance.hs, wsc-poc worktree `new-session-3c417d`, read
@@ -238,7 +238,7 @@ arm. All four arms are now covered — L1, DT1, DS1, M1/M2 — but by four separ
 theorems over four separate (and pairwise disjoint) shape classes, NOT by one
 theorem over a symbolic redeemer. Making the tag symbolic is what re-introduces
 the branch structure that shaping removes; that is the shape-coverage gap of
-WSC/SHAPING-RESULTS.md §7 and it is NOT closed here.
+`docs/METHOD.md` §2 and it is NOT closed here.
 
 MEASURED: `✅ Valid`. -/
 theorem P4_disjunction_at_DT1 :

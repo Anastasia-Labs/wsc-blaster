@@ -44,7 +44,7 @@ WHAT THIS DOES AND DOES NOT BUY THE CAMPAIGN — READ BEFORE QUOTING
 **RETRACTED.** The previous version of this docstring ended:
 
 > CONSEQUENCE FOR THE CAMPAIGN: PATHS B and C of the containment dispatch are
-> NOT reachable at UPLC with this substrate, at any shape […] ARCHITECTURE.md
+> NOT reachable at UPLC with this substrate, at any shape […] `docs/METHOD.md`
 > Tier 3.1's "all three paths" therefore stands at 1 of 3 at UPLC.
 
 **That claim is now FALSE and is withdrawn.** The prep completes, the residual is
@@ -81,7 +81,7 @@ SHAPE T4R does the same for `T4PrepFAILS.lean`'s shape.
 **THIS MODULE IS THEREFORE A REGRESSION TEST AND NOTHING ELSE.** Nothing here is
 a P1 result; the probe below is retained because it is the historical measurement
 that the accept class was non-empty BEFORE the re-cut existed, and because a
-returning D6 must go red somewhere. Quote `WSC/AUDIT.md` entry **H2**, not this
+returning D6 must go red somewhere. Quote `docs/LIMITATIONS.md` entry **H2**, not this
 file, for the dispatch-path status.
 -/
 import WSC.Shaped.GlobalShapedP1

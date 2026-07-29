@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Prep/Global.lean — import + prep of the programmableLogicGlobal
 (transfer) validator. Split into its own module so the `#prep_uplc`
@@ -8,7 +8,7 @@ CIP-153 NOTE (X4, 2026-07-25): this validator uses the CIP-153 Value builtins
 (insertCoin/lookupCoin/unionValue/valueContains/valueData/unValueData —
 flat builtin tags 94-99). It therefore decodes/preps ONLY against the
 CIP-153-capable PlutusCoreBlaster (branch `cip153-value-builtins` @ 9f9ca8c;
-see ADDENDUM E11 "Substrate pins" in WSC/ARCHITECTURE.md). Against PCB `main`
+see ADDENDUM E11 "Substrate pins" in `docs/METHOD.md`). Against PCB `main`
 @ 4ef4860 the same flat fails with "Decoding error … Could not decode
 program!" (negative control re-verified 2026-07-25 against that checkout's
 own build).
@@ -30,7 +30,7 @@ the budget as vacuous (no accepting context within 600 steps — the cheapest
 golden accept, transfer-nonmember-covering-node, costs 29,160,036 CPU units,
 so 600 raw CEK steps cannot reach accept). No P-theorem may be stated against
 `appliedGlobal` from this module — P1 uses SHAPED contexts with per-shape
-measured budgets (ARCHITECTURE.md ADDENDUM, Stage-3b).
+measured budgets (`docs/METHOD.md` ADDENDUM, Stage-3b).
 -/
 import PlutusCore.UPLC
 import CardanoLedgerApi.V3

@@ -42,9 +42,9 @@ in 77 min and at 9,000 unfinished in 62 min; the budgets whose prep DOES
 complete (600, 1,000) have vacuity probes returning `Valid` for "no accepting
 context exists"; and task Y1 showed the binding wall is Z3 SEARCH over a fully
 symbolic `Data` context, not prep (`WSC/goldens/K-MEASUREMENTS.md` §5.1/§5.2,
-`WSC/STATUS.md` P2 row).
+`docs/RESULTS.md` P2 row).
 
-D3 (TAUTOLOGY RISK) COMPLIANCE.  ARCHITECTURE.md's hard gate is that no P2
+D3 (TAUTOLOGY RISK) COMPLIANCE.  `docs/METHOD.md`'s hard gate is that no P2
 postcondition may mention the validator's own `expectedValue` /
 `deltaAccumulator`.  Conjunct 1's postcondition is `WSC.Spec`'s
 `seizeStructurePreserved`, a function of `txInfoInputs` and `txInfoOutputs`
@@ -290,7 +290,7 @@ mini-ledger: for every token name, the total held at base outputs is at least th
 total held at base inputs plus the (SIGNED) net mint of that asset.*
 
 The mint is signed, not `mintPos`: a legitimate burn of the seized policy lowers
-the requirement (ARCHITECTURE.md §3-P2 note).
+the requirement (`docs/METHOD.md` §3-P2 note).
 
 WHY THIS IS THE RIGHT `≥` AND NOT `=`.  The validator's containment check only
 bounds the RESIDUAL base outputs (those after the paired ones —
@@ -387,7 +387,7 @@ yet `-5 ≥ -3` is false.  So the ladder genuinely needs the values to be
 CS-sorted and token-name-sorted, which on chain they are: it is the ledger rule
 `validTxOutValue` (CardanoLedgerApi/V1/Contexts.lean:769-789, a conjunct of
 `validRewardingContext`).  This is exactly the load-bearing precondition
-ARCHITECTURE.md §3-P2 flags ("`validTxOutValue` on every value — load-bearing
+`docs/METHOD.md` §3-P2 flags ("`validTxOutValue` on every value — load-bearing
 since the seize walk assumes well-formed sorted values").
 
 **(B2) sortedness must be propagated through the walk.**
@@ -405,7 +405,7 @@ evidence that stands in for the missing general proof today. -/
 
 /-! ## 6. Controls
 
-Four controls, as ARCHITECTURE.md's Tier-0 gates require:
+Four controls, as `docs/METHOD.md`'s Tier-0 gates require:
 a **model-level positive witness** (the real accepting golden), a **negative
 control** (the model does not accept everything), a **tightness stanza** (each
 hypothesis of conjunct 1 is load-bearing), and a **concrete check of conjunct 2**

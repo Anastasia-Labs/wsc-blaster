@@ -15,7 +15,7 @@
 --   `P1RShapedWitness.K_T1R_is_2343` / `K_T2R_is_2567` / `K_T6R_is_2777` /
 --   `K_T7R_is_2567` / `K_T8R_is_2288`, `P5RShapedWitness.K_is_1402` and
 --   `P6RShapedWitness.K_is_2196`. Each stale number is flagged in place below.
--- See WSC/IMPACT-PR112.md and WSC/AUDIT.md F23.
+-- See `docs/RESULTS.md` §7 and `docs/LIMITATIONS.md` F23.
 /-
 WSC/Props/Shaped/GlobalRealizability.lean — **the REALIZABILITY theorems for the
 re-cut global shapes, and the emptiness theorems for the ones they replace**
@@ -1194,7 +1194,7 @@ counterparts do. -/
 #print axioms WSC.t2_class_is_empty
 #print axioms WSC.t6_class_is_empty
 #print axioms WSC.t7_class_is_empty
--- the five re-proved headlines: `sorryAx` is blaster's `admit` (SPIKE-FINDINGS),
+-- the five re-proved headlines: `sorryAx` is blaster's `admit` (`docs/METHOD.md` §2),
 -- and the point of the census is that NO project axiom appears in any of them.
 #print axioms WSC.P1R_T1
 #print axioms WSC.P1R_T2

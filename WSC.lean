@@ -1,10 +1,10 @@
 -- Root of the `WSC` library: UPLC-level containment proofs for the WSC
 -- (CIP-113 programmable tokens) production validators.
--- See WSC/ARCHITECTURE.md and WSC/flats/PROVENANCE.md.
+-- See `docs/METHOD.md` and WSC/flats/PROVENANCE.md.
 import WSC.Imports
 -- Explicit (also reached via WSC.Imports): the global/transfer validator's
 -- prep only decodes on the CIP-153-capable PlutusCoreBlaster pinned by
--- lakefile.lean — see ARCHITECTURE.md ADDENDUM E11 "Substrate pins".
+-- lakefile.lean — see `docs/METHOD.md` ADDENDUM E11 "Substrate pins".
 import WSC.Prep.Global
 -- Second prep of the SAME global validator at CEK budget 1600 (task Y1): the
 -- 600 prep above is provably VACUOUS (its own probe returns Valid), while 1600
@@ -55,7 +55,7 @@ import WSC.Shaped.Probe.P3WdrlLadder
 -- in that file for what is and is not closed.
 import WSC.Props.P4_Minting
 -- Golden→Lean bridge + the three Y4 fidelity results (LR-CTX audit, real-suite
--- positive witness, redeemer/datum mirror gate). See WSC/LR-CTX-AUDIT.md.
+-- positive witness, redeemer/datum mirror gate). See `docs/METHOD.md` §7.
 import WSC.Goldens
 -- P5 (escape-critical, NonMember/covering-node) at budget 1600: statement,
 -- source-cited mirror of the three PNonMember checks, and the pure-Lean
@@ -69,7 +69,7 @@ import WSC.Props.P5_NonMember
 -- theorems over the fully applied golden flat, was deleted as redundant with it —
 -- nothing in Lean ever depended on them.  The golden's own K = 1554 remains
 -- recorded in WSC/goldens/K-MEASUREMENTS.md §3.)
--- ── THE SOURCE-MODEL LAYER (ARCHITECTURE.md §2 route B3) — **DEAD ROUTE, KEPT
+-- ── THE SOURCE-MODEL LAYER (`docs/METHOD.md` §2 route B3) — **DEAD ROUTE, KEPT
 -- ── AS DOCUMENTATION.  NO AXIOM.  NO BRIDGE TO THE BYTECODE.**
 --
 -- These modules hand-transcribe the PRE-#112 `mkProgrammableLogicGlobal` and
@@ -108,7 +108,7 @@ import WSC.Model.SeizeModel
 import WSC.Model.SeizeDiff
 import WSC.Props.P2_Seize
 -- ── SHAPED-CONTEXT layer (task Z2) ──────────────────────────────────────────
--- Read WSC/SHAPING-RESULTS.md first.  These modules prove P4a, P4's BurnOnly arm
+-- Read `docs/METHOD.md` §2 first.  These modules prove P4a, P4's BurnOnly arm
 -- and P5 against the SAME bytecode at the SAME budgets as the UPLC modules above,
 -- but over a fixed `Data` SKELETON with symbolic scalar leaves ("shaped
 -- contexts").  That breaks the Z3 wall WSC/Props/P4_Minting.lean and
@@ -177,7 +177,8 @@ import WSC.Shaped.Probe.S1K
 -- Each shape's concrete witness reproduces its production golden's CEK step count
 -- exactly: L1 = 1681, DT1 = 1257 (M1 = 784).  P6's shape needed budget 3300 — at
 -- 2500 its vacuity probe was Valid, i.e. genuinely vacuous (witness K = 2837).
--- Read WSC/status-fragments/V3.md for the full ladder including that failure.
+-- The failure is preserved as WSC/Shaped/Probe/G6Vacuous2500.lean; docs/METHOD.md
+-- §5 says why the probe that caught it is mandatory.
 import WSC.Shaped.MintingLocalShaped
 import WSC.Shaped.MintingLocalShapedIdx
 import WSC.Shaped.MintingDelegateShaped
@@ -204,7 +205,7 @@ import WSC.Props.Shaped.NonVacuity
 -- (`XRun K`, no optimizer, `rfl`).  It was NOT in this root module when U1 landed
 -- it, so `lake build WSC` did not check it; the U3 clean-room rebuild measured the
 -- cost of including it at 36 s and 25 of the 98 solver verdicts, so it is imported
--- here rather than left to a separate invocation.  READ §5 of WSC/SHAPE-BRIDGE.md
+-- here rather than left to a separate invocation.  READ §5 of `docs/METHOD.md` §4
 -- before quoting Tier B rows: they are stated against `Runs.XRun K`, and the
 -- residual `PropExecFaithful` is NOT discharged.
 -- TASK A1: the §RUN definitions moved from this module to WSC/Runs.lean and the
@@ -252,7 +253,7 @@ import WSC.Props.Shaped.ShapeRealizability
 -- ── task H2: the RE-CUTS that reach the OTHER containment dispatch paths ─────
 -- SHAPES T1R/T2R/T6R/T7R/T8R above all carry a SINGLE-asset expected value, so
 -- every one takes containment PATH A (the single-asset accumulate-scan).
--- ARCHITECTURE.md Tier 3.1 asks for all three dispatch paths.  SHAPE T3R (two
+-- `docs/METHOD.md` Tier 3.1 asks for all three dispatch paths.  SHAPE T3R (two
 -- token names per policy) leaves PATH A and runs `checkWholesaleThenBuiltin` —
 -- PATH B's wholesale `Data` equality falling through to PATH C's CIP-153
 -- `pvalueContains`; SHAPE T4R (two mini-ledger inputs) drives `pvalueFromCred`
@@ -364,7 +365,7 @@ import WSC.Props.Shaped.RealizableLeavesS1R
 -- It also records the one property that needs NO coverage argument (P3, proved
 -- over a fully symbolic context) and the enumeration arithmetic that rules the
 -- enumeration route out (3.05 × 10^14 skeletons at that bound).  Prose,
--- costings and the recommendation: `WSC/COVERAGE.md`.
+-- costings and the recommendation: `docs/LIMITATIONS.md` §1.
 import WSC.Coverage
 
 -- ═══════════════════════════════════════════════════════════════════════════

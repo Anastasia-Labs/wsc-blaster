@@ -15,12 +15,12 @@ explicit `Prop` definitions with their status, exactly as `WSC/Props/P4_Minting.
 and `WSC/Props/P5_NonMember.lean` record their un-discharged bytecode
 obligations.  Nothing is claimed that is not machine-checked.
 
-WHY A MODEL AT ALL (ADDENDUM E2/E10, `WSC/STATUS.md` §1 P1 row).  P1 is
+WHY A MODEL AT ALL (ADDENDUM E2/E10, `docs/RESULTS.md` P1 row).  P1 is
 unreachable at UPLC: the containment-carrying accepting runs cost 3,262 and 3,726
 CEK steps, symbolic `#prep_uplc` at 3,300 never completes, and at the affordable
 budget 1,600 every bytecode obligation over a fully symbolic `Data`
 ScriptContext comes back Undetermined even with 3,300 s of Z3
-(`WSC/Props/P5_NonMember.lean`).  ARCHITECTURE.md §2 B3 was the sanctioned
+(`WSC/Props/P5_NonMember.lean`).  `docs/METHOD.md` §2 B3 was the sanctioned
 fallback, with **one** explicit `_faithful` axiom and golden cross-checks — which
 is what this file used to ship.  **That premise is now obsolete and the route is
 dead.**  Shaped-context UPLC (task V1 onward) broke the wall it was a fallback
@@ -50,7 +50,7 @@ open PlutusCore.Value (ValueRep valueSorted lookupCoin lookupDataOuter lookupDat
 
 /-! ## L1.1 — CONTAINMENT SOUNDNESS
 
-ARCHITECTURE.md Tier 3.1 (binding): `poutputsContainExpectedValueAtCred` has
+`docs/METHOD.md` Tier 3.1 (binding): `poutputsContainExpectedValueAtCred` has
 THREE dispatch paths and each must INDEPENDENTLY imply the aggregate per-asset
 containment, because the source comment at `ProgrammableLogicBase.hs:560`
 asserting their equivalence is not a theorem.  The three sub-results below are
@@ -195,7 +195,7 @@ def L1_1b_pathB_sound : Prop :=
     lookupDataOuter cs tn expected ≤ outSumLk base cs tn outs
 
 
-/-! ## Ground-truth mint quantities (ARCHITECTURE.md §3) -/
+/-! ## Ground-truth mint quantities (`docs/METHOD.md` §3) -/
 
 /-- Signed minted quantity of `(cs, tn)` — ground truth, `txInfoMint` lookup.
 (Same as `WSC.mintOf`; restated here so the P1 statement reads in one
@@ -203,7 +203,7 @@ vocabulary.) -/
 def mintSigned (cs : CurrencySymbol) (tn : TokenName) (mint : MintValue) : Integer :=
   valueOf cs tn mint
 
-/-- Positive part of the minted quantity (ARCHITECTURE.md §3 `mintPos`). -/
+/-- Positive part of the minted quantity (`docs/METHOD.md` §3 `mintPos`). -/
 def mintPosOf (cs : CurrencySymbol) (tn : TokenName) (mint : MintValue) : Integer :=
   let m := mintSigned cs tn mint
   if m > 0 then m else 0
@@ -258,7 +258,7 @@ now a proved implication from the axiom base instead of a missing conjunct.
 
 ORIGINAL FINDING (historical). `WSC/Honest.lean`'s `DirWF` (ADDENDUM E4) had
 three conjuncts — insert-only, key-uniqueness, NFT-name/datum binding — but did
-NOT state the INTERVAL-PARTITION property that ARCHITECTURE.md §5.3's
+NOT state the INTERVAL-PARTITION property that `docs/METHOD.md` §5.3's
 `directory_partition` row describes ("(key,next) intervals partition the key
 space; hence an authentic node with `key < cs < next` witnesses `cs ∉ keys`").
 Key-uniqueness alone does not forbid a covering node for a registered `cs` — the
@@ -349,13 +349,13 @@ Formally: for every asset slot of a policy that cannot be exempted (no covering
 directory node), the amount at mini-ledger outputs is at least the amount that
 came from mini-ledger inputs plus the SIGNED minted amount.
 
-**FINDING — why SIGNED and not `mintPos`.**  ARCHITECTURE.md §3-P1 states the
+**FINDING — why SIGNED and not `mintPos`.**  `docs/METHOD.md` §3-P1 states the
 inequality with `mintPos` (the positive part).  That form is REFUTED by any
 transaction that burns a registered asset out of a mini-ledger input: with
 `inSum = 5` and `mintSigned = -3` the validator's expected value is
 `5 + (-3) = 2` (`pcurrencyPairsUnionFast` then `pfilterPositiveCurrencyPairs`,
 :1235-1251), so `outSum = 2 < 5 = inSum + mintPos`.  The SIGNED form below is the
-one that is true, and it is also the one ARCHITECTURE.md §5.2's Preservation
+one that is true, and it is also the one `docs/METHOD.md` §5.2's Preservation
 reduction actually consumes ("`B_out(cs) ≥ B_in(cs) + mint(cs)`").  Where they
 differ the signed form is weaker, and where the escape risk lives — positive mint
 — the two coincide (`P1_model_mintPos_form` below). -/
@@ -453,10 +453,10 @@ WHAT SURVIVES IN THIS FILE, and in which category.  `pathC_sound` and
 model's Path-C accumulation — true of the model, not claims about the bytecode.
 `mintSigned`, `mintPosOf`, `coveringNodeExists` and `paramsPinned` are
 SPECIFICATION VOCABULARY consumed by the live shaped P1/P6 theorems and by
-`WSC/Composition.lean`.  Neither category needs a bridge.  See `WSC/AUDIT.md`
+`WSC/Composition.lean`.  Neither category needs a bridge.  See `docs/LIMITATIONS.md`
 entry **R1**. -/
 
-/-! ## Controls (ARCHITECTURE.md Tier 0.2 / 0.3, ADDENDUM E9)
+/-! ## Controls (`docs/METHOD.md` Tier 0.2 / 0.3, ADDENDUM E9)
 
 * **Model-level POSITIVE witness**: `WSC.Model.Goldens.model_is_non_vacuous` —
   the model accepts a real off-chain-produced golden, so the
@@ -468,7 +468,7 @@ entry **R1**. -/
 * **Anti-tautology**: every quantity in `P1_model`/`P6_model` is `outSum`/`inSum`/
   `mintSigned`/`mintPosOf`, i.e. CLAB `valueOf` over `ScriptContext` fields.  No
   postcondition mentions `expectedProgrammableOutputValue`,
-  `totalProgTokenValue`, or any other validator accumulator (ARCHITECTURE.md D3 /
+  `totalProgTokenValue`, or any other validator accumulator (`docs/METHOD.md` D3 /
   Tier 0.1). -/
 
 /-- The negative control, restated locally so it is visible next to the theorem it

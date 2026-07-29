@@ -105,7 +105,7 @@ at `2306678`; the 812-changed-line diff of that one file is PR #112's payload):
 
 Consequence for the library: **every UPLC result about base, global or seize is
 about bytecode that no longer exists on `main`.** The classification, module by
-module, is `WSC/IMPACT-PR112.md`. The minting results (P4/P4a and their six
+module, is `docs/RESULTS.md` §7. The minting results (P4/P4a and their six
 shapes) are unaffected and keep running against exactly the same bytes.
 
 ## Re-verification
@@ -168,7 +168,7 @@ path dependency. The substrate actually used:
 | `programmableTokenMinting` | ✅ (bytes unchanged) | ✅ (unchanged) |
 
 Two NEW blockers, both in the substrate rather than in this library, both handed
-to the reprove units and recorded in `WSC/IMPACT-PR112.md`:
+to the reprove units and recorded in `docs/RESULTS.md` §7:
 
 * **The new seize flat does not decode at all.** PR #112's seize path calls
   `pscaleValue`, which is `punsafeBuiltin PLC.ScaleValue`

@@ -1,9 +1,9 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
 /-
 PROBE (task U1) — `isSuccessful X.prop ↔ isSuccessful X.exec` via `blaster` at
 budget 600.  MEASURED `Valid` in ~1 s; that cheapness is the evidence that
 `blaster` discharges it by re-normalising both sides with the same optimizer
-(WSC/SHAPE-BRIDGE.md §5.2 health warning).
+(`docs/METHOD.md` §4 health warning).
 -/
 import WSC.Shaped.BaseShaped
 set_option maxHeartbeats 0

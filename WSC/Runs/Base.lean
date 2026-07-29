@@ -4,7 +4,7 @@ WSC/Runs/Base.lean — `Runs.baseRun`, SPLIT OUT AS ITS OWN LEAF (task N3).
 WHY THE SPLIT. `WSC/Runs.lean` holds all four `XRun` definitions and therefore
 imports all four preps — `Prep.Base`, `Prep.Minting900`, `Prep.Global1600`,
 `Prep.Seize`. After wsc-poc PR #112 two of those four are BROKEN at the
-substrate level (`WSC/IMPACT-PR112.md` §6: the new seize flat does not decode
+substrate level (`docs/RESULTS.md` §7: the new seize flat does not decode
 without a `ScaleValue` tag in PCB; the new global flat does not prep at 1600),
 so `WSC/Runs.lean` — and with it `WSC/Honest.lean` and every run-form
 theorem — could not be built at all. That is an ACCIDENTAL dependency: the base

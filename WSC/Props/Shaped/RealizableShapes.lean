@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read WSC/IMPACT-PR112.md for the split before quoting anything here.
+-- ⚠️ PRE-#112 (PARTIAL): part of this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Read `docs/RESULTS.md` §7 for the split before quoting anything here.
 /-
 WSC/Props/Shaped/RealizableShapes.lean — **the task-C2 acceptance ledger: every
 re-cut minting/seize shape's realizability theorem in one place, next to the
@@ -188,7 +188,7 @@ SYMBOLIC quantification in `WSC.P4_local_noEscape_RIdx` and the REJECTING witnes
 at `regIdx = 0` (`L2RWitness.exec_rejects_regIdx0`), neither of which is a
 realizability fact. Deliberately NOT given a `#print axioms` line in §3: it is a
 definitional alias, and this hygiene pass does not move the sealed axiom census of
-`WSC/AUDIT.md` §3. -/
+`docs/LIMITATIONS.md` -/
 theorem l2r_realizable : Realizability.Realizable WSC.L2RWitness.ctx :=
   WSC.L2RWitness.ctx_realizable
 

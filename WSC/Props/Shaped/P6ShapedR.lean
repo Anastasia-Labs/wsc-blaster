@@ -1,4 +1,4 @@
--- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-PROVED against wsc-poc main @ 2306678 (PR #112) by task N4. Shapes re-cut with the 5-field TransferAct; K re-measured two-sided. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/Shaped/P6ShapedR.lean — **P6 (the `Member` claim is self-penalizing)
 re-proved over the NODE-REALIZABLE re-cut SHAPE G6R** (task C1).
@@ -43,7 +43,7 @@ import WSC.Shaped.GlobalMemberShapedRPrep
 import WSC.Props.Shaped.P6Vocab
 import Blaster
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): expected `sorry`s.
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): expected `sorry`s.
 set_option warn.sorry false
 set_option maxHeartbeats 0
 

@@ -9,7 +9,7 @@ WSC/Prep/Minting900.lean (`programmableTokenMinting900`); only the budget and th
 context argument differ. The budget is raised because the `Local` arm's cheapest
 accepting golden, `mint-local-registered-by-ref`, needs **1,681** CEK steps
 (WSC/goldens/K-MEASUREMENTS.md §3) — far above the 900 that SHAPE M1/M2 use — and
-shaped prep is essentially budget-independent (WSC/SHAPING-RESULTS.md §2.5:
+shaped prep is essentially budget-independent (`docs/METHOD.md` §2:
 1.2–1.3 s at 900/1600/1700/2500/4000), so the budget is free to raise.
 
 ════════════════════════════════════════════════════════════════════════════
@@ -292,7 +292,7 @@ def localShapedParams (dirCS plc glc slc : ByteString) : GlobalParams :=
                   (.ScriptCredential slc)
 
 /-- AUDIT: `localShapedParams` really is the inline datum of reference input 0.
-This is the analogue of SHAPE G2's lesson (WSC/SHAPING-RESULTS.md §6.1): the
+This is the analogue of SHAPE G2's lesson (`docs/METHOD.md` §2): the
 params record the postcondition names must be the one the validator reads
 through the redeemer's own `mrParamsRefIdx`, which SHAPE L1 pins to 0. -/
 theorem localShapedParams_isDatum

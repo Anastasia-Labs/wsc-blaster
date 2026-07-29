@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalMemberShaped.lean — SHAPED prep of the production transfer
 validator `programmableLogicGlobal` on a **`Member` mint classification**, at CEK
@@ -13,7 +13,7 @@ Mechanism (i) (WSC/Shaped/Shape.lean): the shape is baked into the `#prep_uplc`
 inputs function. Same flat and same imported program object as
 WSC/Prep/Global1600.lean (`programmableLogicGlobal1600`); only the budget and the
 context argument differ. Shaped prep is essentially budget-independent
-(WSC/SHAPING-RESULTS.md §2.5), so 3300 costs the same as 1600.
+(`docs/METHOD.md` §2), so 3300 costs the same as 1600.
 
 ════════════════════════════════════════════════════════════════════════════
 SHAPE G6 — "a transfer whose only programmable value is a NONZERO MINT that the

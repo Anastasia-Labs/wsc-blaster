@@ -1,4 +1,4 @@
--- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See WSC/IMPACT-PR112.md.
+-- ⚠️ PRE-#112: this module is about wsc-poc bytecode SUPERSEDED by PR #112 (main @ 2306678). Do NOT quote its results as statements about production. See `docs/RESULTS.md` §7.
 /-
 WSC/Props/P5_NonMember.lean — P5, the ESCAPE-CRITICAL property
 (arch §3-P5, ADDENDUM E3, unit U6).
@@ -197,7 +197,7 @@ import Blaster
 -- The 1600-step prep is a large residual term; blaster's solve on it must not
 -- be cut short by the default heartbeat cap.
 set_option maxHeartbeats 0
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 
@@ -219,7 +219,7 @@ namespace P5
 negative index behaves as `drop 0` and an out-of-range index leaves `[]`, on
 which the validator's `phead` `perror`s. `nthFrom l i.toNat` is exactly
 `(l.drop i.toNat).head?`, written as a pattern-match recursion because blaster
-does not digest the stdlib list combinators (SPIKE-FINDINGS, F row). -/
+does not digest the stdlib list combinators (`docs/METHOD.md` §2, F row). -/
 def nthFrom : List TxInInfo → Nat → Option TxInInfo
   | [], _ => none
   | t :: _, 0 => some t
@@ -547,7 +547,7 @@ def P5_tightness : Prop :=
     ¬(dirNodeAuthH dirCS node.txInInfoResolved = true
       ∧ coversCS cs node.txInInfoResolved = true)
 
-/-- MANDATORY vacuity probe (SPIKE-FINDINGS / ADDENDUM E9) — ATTEMPTED, NO
+/-- MANDATORY vacuity probe (`docs/METHOD.md` §2 / ADDENDUM E9) — ATTEMPTED, NO
 VERDICT. "No accepting context exists within 1600 CEK steps" must be FALSIFIED
 for any `accept → POST` theorem at this budget to be non-vacuous.
 

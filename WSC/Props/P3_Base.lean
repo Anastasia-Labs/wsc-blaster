@@ -120,7 +120,7 @@ open PlutusCore.Data (Data)
 open PlutusCore.ByteString (ByteString)
 open PlutusCore.UPLC.Utils (isSuccessful isUnsuccessful)
 
--- Blaster closes Valid goals via `admit` (SPIKE-FINDINGS): the `sorry`
+-- Blaster closes Valid goals via `admit` (`docs/METHOD.md` §2): the `sorry`
 -- warnings on blaster-proved theorems are expected and whitelisted.
 set_option warn.sorry false
 

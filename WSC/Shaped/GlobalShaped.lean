@@ -1,4 +1,4 @@
--- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See WSC/IMPACT-PR112.md APPENDIX N4.
+-- ✅ RE-BASED on wsc-poc main @ 2306678 (PR #112) by task N4: redeemer widened to 5 fields, prep re-run green. See `docs/RESULTS.md` §7.
 /-
 WSC/Shaped/GlobalShaped.lean — SHAPED prep of the production transfer validator
 `programmableLogicGlobal` at CEK step budget **1600** (task Z2 rung 4).
@@ -20,7 +20,7 @@ directory node".
 ════════════════════════════════════════════════════════════════════════════
 This is the shape P5 (ADDENDUM E3) is actually about, and it is NOT the shape of
 the `transfer-nonmember-covering-node` golden. FINDING (task Z2, recorded in
-WSC/SHAPING-RESULTS.md): that golden's redeemer is
+`docs/METHOD.md` §2): that golden's redeemer is
 `d8799f9f01ff9f01ff808000ff` = `TransferAct [1] [1] [] [] 0` (the hex is the
 POST-#112 regenerated golden; it was `d8799f9f01ff9f01ff8000ff` before), i.e. **`mintProofs = []`**
 — its covering-node check happens in the INPUT-side transfer walk

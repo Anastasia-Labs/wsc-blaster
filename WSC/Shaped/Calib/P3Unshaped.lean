@@ -34,7 +34,7 @@ just not built.
 
 CROSS-REFERENCES: `WSC/Props/P3_Base.lean` §MEASUREMENT (the full table,
 including two further escalations that also fail — a redeemer-only shape, and a
-smaller prep budget), `WSC/IMPACT-PR112.md` APPENDIX N3.
+smaller prep budget), `docs/RESULTS.md` §7.
 -/
 import WSC.Prep.Base
 

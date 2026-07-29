@@ -21,7 +21,7 @@ MEASURED at that commit, warm: `lake build WSC.Shaped.Probe.T4PrepFAILS` →
 **RETRACTED.** This docstring used to say:
 
 > Phase 3 of `pvalueFromCred` is therefore unreachable at UPLC with this
-> substrate, and with it ARCHITECTURE.md §3-P1's lemma L1.3 on shapes with more
+> substrate, and with it `docs/METHOD.md` §3-P1's lemma L1.3 on shapes with more
 > than one mini-ledger input.
 
 That is now FALSE and is withdrawn: phase 3 preps. What is still true, and is
@@ -36,7 +36,8 @@ and the source-model cross-check in `WSC/Shaped/Probe/T4Probe.lean` build and
 pass (SHAPE T4 K = 3001, SHAPE T5 burn K = 3970). The OUTPUT-side aggregation
 dimension does not go through any builtin (Path A adds with plain Integer
 addition) and IS proved — SHAPES T6/T7, `WSC/Props/Shaped/P1Shaped.lean` §5.
-Recorded in `WSC/status-fragments/V1-P1-shaped.md`.
+The input side is now proved too, over the re-cut SHAPE T4R
+(`WSC/Props/Shaped/P1ShapedBC.lean`; `docs/RESULTS.md` §3).
 -/
 import WSC.Shaped.GlobalShapedP1Agg
 import WSC.Prep.Global1600

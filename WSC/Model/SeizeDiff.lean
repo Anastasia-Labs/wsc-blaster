@@ -35,8 +35,7 @@ that got `perror` polarity backwards in `checkBalanceInvariant`
 (ProgrammableLogicBase.hs:1508), would still pass the two accepting goldens and
 would be caught only here.
 
-GOLDEN ARTEFACTS ARE NOT CANONICALISED (`WSC/LR-CTX-AUDIT.md`, `WSC/STATUS.md`
-§3 D3).  All 13 goldens have `txInfoFee = 0`; the 3 seize goldens emit their two
+GOLDEN ARTEFACTS ARE NOT CANONICALISED (`docs/METHOD.md` §7, `docs/RESULTS.md` D3).  All 13 goldens have `txInfoFee = 0`; the 3 seize goldens emit their two
 script withdrawal credentials DESCENDING; the 2 accepting seize goldens have a
 residual output with no ada entry at all.  The goldens are run here EXACTLY AS
 THEY ARE, because that is what the bytecode was executed on.  Consequently these
@@ -306,7 +305,7 @@ theorem off_purpose_goldens_all_rejected :
    `P2_seize_relocates_only_seized` to re-derive its postcondition.  The
    REJECTING golden still fails, but only on `isBalanced`, which is intrinsic to
    its tamper (it deletes the residual output).  See
-   `WSC/LR-CTX-AUDIT.md` and `WSC/Goldens/Audit.lean`.
+   `docs/METHOD.md` §7 and `WSC/Goldens/Audit.lean`.
 2. **What the goldens do NOT exercise.**  Enumerated in
    `seizeModel_faithful`'s docstring: the constructor fall-through is exercised
    only by the 4 minting goldens (and only into a too-short field list, never

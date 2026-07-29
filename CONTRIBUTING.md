@@ -7,8 +7,9 @@ repository, was caught by a control, and is preserved in the tree as a cautionar
 tale. So the contribution protocol *is* the bar that catches those, and it is not
 negotiable for a result that is going to be quoted.
 
-Read [`WSC/AUDIT.md`](WSC/AUDIT.md) first; it is authoritative and it is where
-the reasoning behind each rule below is recorded.
+Read [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) first; it is authoritative and it
+is where the reasoning behind each rule below is recorded. [`docs/METHOD.md`](docs/METHOD.md)
+explains the machinery the rules are about.
 
 ---
 
@@ -117,7 +118,7 @@ makes them strictly easier to falsify and therefore evidence of nothing.
 **The single most important finding of this campaign was that every shape in the
 library was unrealizable.** A one-entry redeemer map cannot coexist with two
 script withdrawals under Conway UTXOW, so six already-proved properties were, at
-that moment, true statements about the empty set. All 13 shapes were re-cut and
+that moment, true statements about the empty set. All 16 shapes were re-cut and
 the repair verified in both directions.
 
 So: a new shape must come with a **certified inhabitant**, and that inhabitant
@@ -192,7 +193,8 @@ reason. Do not add a seventh without the side condition.
    **110 `✅ Valid` + 65 `✅ Expected Falsified` = 175**, 0 `⚠️`, 0 `❌`, 0
    `error:`. **Reconcile every verdict delta to a source line**, not to a total —
    a totals match can be produced by two compensating errors.
-4. If you delete or weaken a claim, say so in those words, in `WSC/AUDIT.md`. The
+4. If you delete or weaken a claim, say so in those words, in
+   [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). The
    two `*_faithful` axioms were deleted rather than relabelled the moment they
    were refuted, and the loss that caused (no unbounded statement about the seize
    path survives) is reported as a loss in four separate documents. That is the
@@ -242,7 +244,7 @@ These are the genuinely open items, in rough order of accessibility.
   is a `native_decide` counterexample in the tree. Canonicity plus the two
   existing `lookupDataOuter ≡ valueOf` theorems should discharge it.
 * **Shape coverage.** Open, critical, and **known to be false** — see
-  `WSC/COVERAGE.md`. Brute force is not the route (≈ 9.27 × 10⁹ `Data` skeletons
+  [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) §1. Brute force is not the route (≈ 9.27 × 10⁹ `Data` skeletons
   at the smallest realistic size ≈ 971 CPU-years for one property). Anything that
   makes a *symbolic, unshaped* obligation tractable attacks the real problem;
   another shape does not.
